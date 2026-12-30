@@ -277,12 +277,24 @@ describe("v1.2.1 P1-17. 권리 문서 · 공개 저장소 제외 목록", () => 
     for (const rule of ["data/raw/", "data/review/", "review/", "preview/", ".env", "node_modules/", "dist/"]) {
       expect(gi, rule).toContain(rule);
     }
-    expect(existsSync("review/genrank_together_v12_changes_2026-12-26.md")).toBe(true);
-    expect(existsSync("review/genrank_together_v11_changes_2026-12-26.md")).toBe(true);
-    expect(existsSync("data/review/queue.json")).toBe(true);
-    expect(existsSync("data/review/approved.json")).toBe(true);
-    expect(existsSync("data/review/rejected.json")).toBe(true);
-    expect(existsSync("data/raw")).toBe(true);
+    // 로컬 검수 파일은 삭제하지 않는다 — 로컬 작업 폴더에 원본이 있을 때만 확인한다.
+    // (공개 저장소를 CI에서 받아 빌드할 때는 이 파일들이 의도적으로 없는 것이 정상)
+    if (existsSync("data/raw") && existsSync("review")) {
+      expect(existsSync("review/genrank_together_v12_changes_2026-12-26.md")).toBe(true);
+      expect(existsSync("review/genrank_together_v11_changes_2026-12-26.md")).toBe(true);
+      expect(existsSync("data/review/queue.json")).toBe(true);
+      expect(existsSync("data/review/approved.json")).toBe(true);
+      expect(existsSync("data/review/rejected.json")).toBe(true);
+    }
+    // git 저장소가 있으면(GitHub Actions 포함) 공개 저장소에 실제로 올라가지 않았는지 확인한다.
+    try {
+      const tracked = execFileSync("git", ["ls-files"], { cwd: process.cwd(), encoding: "utf8" }).split(/\r?\n/);
+      for (const p of ["data/raw/", "data/review/", "review/", "preview/"]) {
+        expect(tracked.some((line) => line.startsWith(p)), p).toBe(false);
+      }
+    } catch {
+      // git 이 없는 압축본에서는 건너뛴다.
+    }
   });
 
   it("배포 안내 문서(README · release-checklist)에도 공개 제외 목록이 있다", () => {
