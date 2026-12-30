@@ -1,0 +1,16 @@
+---
+import Icon from "./Icon.astro";
+import { BADGE_ICON } from "../lib/format";
+import type { Badge } from "../lib/types";
+
+interface Props {
+  badge: Badge;
+  label: string;
+  small?: boolean;
+}
+const { badge, label, small = false } = Astro.props;
+---
+<span class={`badge badge--${badge}`} data-badge={badge} style={small ? "font-size:0.875rem;padding:2px 10px 2px 8px" : undefined}>
+  <Icon name={BADGE_ICON[badge]} size={small ? 15 : 18} />
+  <span>{label}</span>
+</span>

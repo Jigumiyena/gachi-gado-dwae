@@ -1,0 +1,187 @@
+---
+import Icon from "./Icon.astro";
+import SourceBlock from "./SourceBlock.astro";
+import { snapshot, withCompanion } from "../lib/data";
+import { conditionChips } from "../lib/chips";
+import { BADGE_ICON, COMPANION_LABEL, regionLabel } from "../lib/format";
+import { HOMEPAGE_LINK_LABEL, HOMEPAGE_NONE_TEXT, validHomepage } from "../lib/homepage";
+import { mapUrl, placePath } from "../lib/links";
+import type { Companion, Place } from "../lib/types";
+
+interface Props {
+  place: Place;
+  companion: Companion;
+  variant?: "home" | "place";
+  idPrefix?: string;
+}
+const { place, companion, variant = "home", idPrefix = "ticket" } = Astro.props;
+const a = place.assessments[companion];
+const titleId = `${idPrefix}-title`;
+const inquiryId = `${idPrefix}-inquiry`;
+
+// 제한·주의(restrictions)는 홈·상세 모두 전문을 그대로 보여 준다 — 생략 없음 (GPT 87회차 P0-B).
+const restrictionsShown = a.restrictions;
+// 조건부 이용 안내(conditions)는 짧은 칩으로 요약하고, 원문 전문은 <details> 안에 자르지 않고 그대로 둔다 (v1.2 가독성 개편).
+const conditionsShown = a.conditions;
+const conditionChipList = conditionChips(conditionsShown);
+// 확인 근거(confirmed)는 홈에서 2개 + "N개 더 보기" 토글, 상세 페이지에서는 전부 펼쳐 보여 준다 (GPT 88회차 P1-3).
+const confirmedShown = variant === "home" ? a.confirmed.slice(0, 2) : a.confirmed;
+const confirmedMore = variant === "home" ? a.confirmed.slice(2) : [];
+// 방문 전에 확인할 점(missing)은 홈에서도 자르지 않는다 (GPT 88회차 P1-3).
+const missingShown = a.missing;
+const detailHref = withCompanion(placePath(place.slug), companion);
+// 홈페이지 링크와 '없음' 안내를 항상 함께 두고 hidden 으로만 전환한다 — 장소를 바꿔도 이전 장소의 링크가 남지 않는다 (GPT 87회차 P0-A).
+const hp = validHomepage(place.homepage, place.homepageVerified);
+// 모바일 홈에서는 '출발 전 한마디 복사'를 화면 하단 고정 바로 항상 첫 화면에 둔다 (v1.2 가독성 개편).
+const quickCopy = variant === "home";
+---
+<article
+  class="ticket"
+  data-ticket
+  data-place={place.slug}
+  data-companion={companion}
+  data-variant={variant}
+  aria-labelledby={titleId}
+>
+  <div class="ticket__head">
+    <span data-field="ticket-label">동행 승차권 · {COMPANION_LABEL[companion]}</span>
+    <span>v{snapshot.methodologyVersion} · {snapshot.weekStart}</span>
+  </div>
+  <h2 class="ticket__place" id={titleId} data-field="name" tabindex="-1">{place.name}</h2>
+  <p class="ticket__loc" data-field="location">{regionLabel(place)}</p>
+
+  <div class="ticket__verdict">
+    <span class={`badge badge--${a.badge}`} data-field="badge" data-badge={a.badge}>
+      <Icon name={BADGE_ICON[a.badge]} size={18} />
+      <span data-field="badgeLabel">{a.badgeLabel}</span>
+    </span>
+    {a.scopeLabel && <span class="scope-chip" data-field="scope">{a.scopeLabel}</span>}
+    <p class="headline" data-field="headline">{a.headline}</p>
+  </div>
+  <p class="badge-note small" data-field="badge-note" hidden={companion === "dog"}>시설 내부의 모든 이동 경로까지 확인된 것은 아니에요.</p>
+
+  <div data-field="restrictions-wrap" hidden={restrictionsShown.length === 0}>
+    <p class="ticket__section-title ticket__section-title--limit" data-field="restrictions-title">먼저 확인할 제한·주의</p>
+    <ul class="fact-list fact-list--limits" data-field="restrictions">
+      {restrictionsShown.map((r) => (
+        <li><Icon name="ban" size={20} /><span>{r}</span></li>
+      ))}
+    </ul>
+  </div>
+
+  <div data-field="conditions-wrap" hidden={conditionsShown.length === 0}>
+    <p class="ticket__section-title" data-field="conditions-title">조건부 이용 안내</p>
+    <ul class="chip-row" data-field="condition-chips" aria-label="조건부 이용 안내 요약">
+      {conditionChipList.map((chip) => (
+        <li class="chip">{chip}</li>
+      ))}
+    </ul>
+    <details class="cond-details" data-field="conditions-details">
+      <summary data-field="conditions-summary">이용 조건 {conditionsShown.length}개 자세히 보기</summary>
+      <ul class="fact-list fact-list--missing" data-field="conditions">
+        {conditionsShown.map((c) => (
+          <li><Icon name="alert" size={20} /><span>{c}</span></li>
+        ))}
+      </ul>
+    </details>
+  </div>
+
+  <hr class="perforation" />
+
+  <section class="ticket__action" aria-labelledby={inquiryId}>
+    <p class="ticket__section-title" id={inquiryId}>출발 전 한마디</p>
+    <p class="inquiry-text" data-field="inquiry">{a.inquiry}</p>
+    <button type="button" class="primary" data-copy data-copy-inline>
+      <Icon name="copy" size={20} /> 방문 전에 물어볼 문장 복사
+    </button>
+    <p class="official-link" data-field="homepage-wrap" hidden={!hp}>
+      <a href={hp ?? undefined} target="_blank" rel="noopener" data-field="homepage-link">
+        {HOMEPAGE_LINK_LABEL} <Icon name="external" size={14} />
+      </a>
+      <span class="small official-link__note">공공자료에 등록된 주소예요. 방문 전에 최신 운영 안내를 확인해 주세요.</span>
+    </p>
+    <p class="official-link small" data-field="homepage-none" hidden={!!hp}>{HOMEPAGE_NONE_TEXT}</p>
+    <p class="copy-status" role="status" aria-live="polite" data-copy-status></p>
+  </section>
+
+  <hr class="perforation" />
+
+  <div data-field="confirmed-wrap" hidden={confirmedShown.length === 0 && a.reference.length === 0}>
+    <p class="ticket__section-title" data-field="confirmed-title">공공자료에 나온 내용</p>
+    <ul class="fact-list" data-field="confirmed">
+      {confirmedShown.map((c) => (
+        <li><Icon name="check" size={20} /><span>{c}</span></li>
+      ))}
+    </ul>
+    <details class="more-details" data-field="confirmed-more-wrap" hidden={confirmedMore.length === 0}>
+      <summary data-field="confirmed-more-summary">확인된 내용 {confirmedMore.length}개 더 보기</summary>
+      <ul class="fact-list" data-field="confirmed-more">
+        {confirmedMore.map((c) => (
+          <li><Icon name="check" size={20} /><span>{c}</span></li>
+        ))}
+      </ul>
+    </details>
+    <div class="reference-block" data-field="reference-wrap" hidden={a.reference.length === 0}>
+      <p class="ticket__section-title">출입구 참고 정보 (휠체어 기준)</p>
+      <ul class="fact-list fact-list--reference" data-field="reference">
+        {a.reference.map((r) => (
+          <li><Icon name="info" size={20} /><span>{r}</span></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <div data-field="missing-wrap" hidden={missingShown.length === 0}>
+    <p class="ticket__section-title" data-field="missing-title">방문 전에 확인할 점</p>
+    <ul class="fact-list fact-list--missing" data-field="missing">
+      {missingShown.map((m) => (
+        <li><Icon name="alert" size={20} /><span>{m}</span></li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="actions-secondary">
+    <a class="btn-secondary" data-link="map" href={mapUrl(place.name, place.address)} target="_blank" rel="noopener">
+      <Icon name="map-pin" size={18} /> 지도 열기
+    </a>
+    <button type="button" class="btn-secondary" data-share>
+      <Icon name="share" size={18} /> 공유
+    </button>
+    <a class="btn-secondary" data-link="place" href={detailHref}>
+      <Icon name="info" size={18} /> 장소 자세히 보기
+    </a>
+  </div>
+
+  <details class="visit-plan" data-visit-plan>
+    <summary><Icon name="calendar" size={18} /> 일정 담기 — 방문 전날 확인할 일 (.ics)</summary>
+    <div class="visit-plan__row">
+      <div>
+        <label for={`${idPrefix}-date`}>방문 예정일</label>
+        <input type="date" id={`${idPrefix}-date`} data-visit-date />
+      </div>
+      <button type="button" class="btn-secondary" data-ics style="flex:0 1 auto">
+        <Icon name="calendar" size={18} /> 캘린더 파일 받기
+      </button>
+    </div>
+    <p class="small" style="margin-top:8px">
+      방문 <strong>전날</strong>에 “출발 전 한마디”를 확인하는 종일 일정을 만듭니다. 여행지 예약이 아닙니다.
+    </p>
+    <p class="copy-status" role="status" aria-live="polite" data-ics-status></p>
+  </details>
+
+  {variant === "place" && (
+    <p class="small" style="margin-top:14px" data-field="note">{a.note}</p>
+  )}
+
+  <SourceBlock place={place} companion={companion} compact={variant === "home"} />
+
+  {quickCopy && (
+    <div class="quick-copy" data-quick-copy>
+      {/* 화면 표시용 — 음성 안내용 상태 영역은 티켓 안 [data-copy-status] 하나만 쓴다 (GPT 89회차 P1-14) */}
+      <p class="quick-copy__status" data-copy-status></p>
+      <button type="button" class="primary" data-copy data-quick-copy-btn data-mode="view">
+        <Icon name="copy" size={20} /> <span data-quick-copy-label>출발 전 한마디 보기</span>
+      </button>
+    </div>
+  )}
+</article>

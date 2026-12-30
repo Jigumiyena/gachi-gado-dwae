@@ -1,0 +1,663 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import PlaceTicket from "../components/PlaceTicket.astro";
+import {
+  DEFAULT_DOG_SLUG,
+  DEFAULT_SLUG,
+  findings,
+  hasCompanionData,
+  homeSummary,
+  placeBySlug,
+  places,
+  placesForCompanion,
+  primaryQuestionUrl,
+  questionBySlug,
+  snapshot,
+  weekShort,
+  placeCategory,
+  withCompanion,
+} from "../lib/data";
+import { COMPANION_LABEL, COMPANIONS, regionLabel } from "../lib/format";
+import { categoryPath, categoryUrl, mapUrl, placePath, questionUrl, withBase } from "../lib/links";
+import { jsonForScript } from "../lib/safeJson";
+import type { Companion, Place } from "../lib/types";
+
+const defaultPlace = placeBySlug.get(DEFAULT_SLUG) ?? places[0];
+const entrance = findings.find((f) => f.id === "entrance-coverage")!;
+const rental = findings.find((f) => f.id === "rental-route-gap")!;
+const strollerGap = findings.find((f) => f.id === "stroller-rental-gap")!;
+const pet = findings.find((f) => f.id === "pet-conditions")!;
+const aiGap = findings.find((f) => f.id === "ai-context-gap")!;
+// 홈 첫 화면 소형 사례 링크 — 발견 ⑤ 사례 이름에서 파생한다 (GPT 89회차 P1-14 부록 · 9-4).
+const caseName = aiGap.case?.badgeLabel?.replace(/\s*사례$/, "") ?? "";
+
+const summaryByCompanion: Record<Companion, string> = {
+  wheelchair: homeSummary("wheelchair"),
+  stroller: homeSummary("stroller"),
+  dog: homeSummary("dog"),
+};
+
+// 원하는 여행지 직접 선택 — 공개 30곳을 이름 가나다순으로 보여 준다 (v1.2, GPT 88회차 P1-4).
+const sortedPlaces = [...places].sort((a, b) => a.name.localeCompare(b.name, "ko"));
+
+function clientEntry(p: Place) {
+  const firstMention = p.genrank.questionMentions[0];
+  const cat = placeCategory(p);
+  const a: Record<string, unknown> = {};
+  for (const c of COMPANIONS) {
+    const x = p.assessments[c];
+    a[c] = {
+      badge: x.badge, badgeLabel: x.badgeLabel, scopeLabel: x.scopeLabel, headline: x.headline,
+      restrictions: x.restrictions, conditions: x.conditions, confirmed: x.confirmed,
+      reference: x.reference, missing: x.missing, inquiry: x.inquiry,
+    };
+  }
+  return {
+    slug: p.slug,
+    name: p.name,
+    location: regionLabel(p),
+    address: p.address,
+    mapUrl: mapUrl(p.name, p.address),
+    placePath: placePath(p.slug),
+    entityUrl: p.genrank.entityUrl,
+    questionUrl: firstMention ? questionUrl(firstMention.questionSlug) : "https://www.genrank.com/ko-kr",
+    questionText: firstMention?.questionText ?? "",
+    categoryUrl: cat ? categoryUrl(cat.key) : "",
+    categoryPath: cat ? categoryPath(cat.key) : "",
+    categoryName: cat ? cat.name : "",
+    homepage: p.homepage,
+    homepageVerified: p.homepageVerified,
+    has: { wheelchair: hasCompanionData(p, "wheelchair"), stroller: hasCompanionData(p, "stroller"), dog: hasCompanionData(p, "dog") },
+    a,
+  };
+}
+
+const clientData = {
+  weekStart: snapshot.weekStart,
+  methodologyVersion: snapshot.methodologyVersion,
+  total: entrance.denominator,
+  entranceKnown: entrance.numerator,
+  petKnown: pet.denominator,
+  summary: summaryByCompanion,
+  defaultSlug: { wheelchair: DEFAULT_SLUG, stroller: DEFAULT_SLUG, dog: DEFAULT_DOG_SLUG },
+  order: {
+    wheelchair: placesForCompanion("wheelchair").map((p) => p.slug),
+    stroller: placesForCompanion("stroller").map((p) => p.slug),
+    dog: placesForCompanion("dog").map((p) => p.slug),
+  },
+  otherCount: {
+    wheelchair: placesForCompanion("wheelchair").length,
+    stroller: placesForCompanion("stroller").length,
+    dog: placesForCompanion("dog").length,
+  },
+  places: Object.fromEntries(places.map((p) => [p.slug, clientEntry(p)])),
+};
+---
+<Base
+  title="같이 가도 돼? | 휠체어·유모차·반려견 여행지 확인"
+  description="AI 답변에 등장한 국내 여행지를 한국관광공사 자료와 대조합니다. 휠체어 접근로, 유모차 이용 정보, 반려견 동반 조건과 방문 전에 물어볼 문장을 확인하세요."
+  ogPath="/og/home.png"
+>
+  <p class="data-date">{weekShort(snapshot.weekStart)} 측정 주 · AI 서비스 {snapshot.modelCount}곳 · 한국어 지수 v{snapshot.methodologyVersion}</p>
+  <h1>AI가 추천한 곳,<br />우리 가족도 갈 수 있을까?</h1>
+
+  <section class="picker" aria-labelledby="picker-label">
+    <p class="picker__label" id="picker-label">누구와 함께 가세요?</p>
+    <div class="companions" role="group" aria-label="동행 선택">
+      {COMPANIONS.map((c, i) => (
+        <button type="button" class="companion-btn" data-companion-btn={c} aria-pressed={i === 0 ? "true" : "false"}>
+          <Icon name={c === "dog" ? "paw" : c} size={24} />
+          {COMPANION_LABEL[c]}
+        </button>
+      ))}
+    </div>
+  </section>
+
+  <section class="place-search" aria-labelledby="place-search-label">
+    <div class="place-search__head">
+      <label class="picker__label" id="place-search-label" for="place-search">어디로 가세요?</label>
+      {caseName && (
+        <a class="case-link" href={withBase("/findings/#ai-context-gap")}>비 오는 날, 반려견과 {caseName}에 갈 수 있을까요? →</a>
+      )}
+    </div>
+    <input
+      type="search"
+      id="place-search"
+      class="place-search__input"
+      data-place-search
+      role="combobox"
+      aria-expanded="false"
+      aria-controls="place-results"
+      aria-autocomplete="list"
+      placeholder={`공개 ${places.length}곳 중 여행지 이름·지역으로 찾기`}
+      autocomplete="off"
+      value={defaultPlace.name}
+    />
+    <ul class="place-results" id="place-results" role="listbox" aria-label="여행지 검색 결과" data-place-results hidden></ul>
+    <p class="visually-hidden" role="status" aria-live="polite" data-place-live></p>
+    <noscript>
+      <p class="small"><a href={withBase("/with/wheelchair/")}>동행별 목록에서 전체 여행지 보기 →</a></p>
+    </noscript>
+  </section>
+
+  <p class="summary-line" data-summary aria-live="polite">{summaryByCompanion.wheelchair}</p>
+
+  <div data-ticket-slot>
+    <PlaceTicket place={defaultPlace} companion="wheelchair" variant="home" idPrefix="home" />
+  </div>
+
+  <p class="other-option" data-other-option hidden>
+    <span data-other-text></span>
+    <button type="button" class="btn-secondary" data-goto-other></button>
+  </p>
+
+  <p style="margin-top:12px">
+    <button type="button" class="btn-secondary" data-next style="width:100%">
+      다른 여행지 보기 <Icon name="arrow-right" size={18} />
+    </button>
+  </p>
+
+  <section aria-labelledby="findings-heading">
+    <h2 id="findings-heading">공공데이터와 대조해 찾은 것</h2>
+    <ul class="stat-row">
+      <li><a class="stat" href={withBase("/findings/#entrance-coverage")}><span class="stat__num">{entrance.numerator}/{entrance.denominator}</span><span class="stat__label">출입구 안내를 확인한 국내 여행지</span></a></li>
+      <li><a class="stat" href={withBase("/findings/#rental-route-gap")}><span class="stat__num">{rental.numerator}/{rental.denominator}</span><span class="stat__label">대여 안내가 있어도 출입구·접근로를 더 확인해야 한 곳</span></a></li>
+      <li><a class="stat" href={withBase("/findings/#stroller-rental-gap")}><span class="stat__num">{strollerGap.numerator}/{strollerGap.denominator}</span><span class="stat__label">유모차 대여 안내는 있지만 '접근로' 항목에 통행 조건이 없는 곳</span></a></li>
+      <li><a class="stat" href={withBase("/findings/#pet-conditions")}><span class="stat__num">{pet.numerator}/{pet.denominator}</span><span class="stat__label">반려견 동반 자료에 별도 조건이 적힌 곳</span></a></li>
+    </ul>
+    <p class="finding-callout"><a href={withBase("/findings/#ai-context-gap")}><strong>발견 ⑤</strong> {aiGap.title}</a></p>
+    <p class="small"><a href={withBase("/findings/")}>발견 자세히 보기 →</a></p>
+  </section>
+
+  <section aria-labelledby="how-heading">
+    <h2 id="how-heading">어떻게 쓰나요?</h2>
+    <ol class="prose">
+      <li><strong>동행과 여행지를 고릅니다.</strong> 휠체어·유모차·반려견 중 함께 갈 사람을 선택하고, 위 검색칸에서 공개된 여행지를 바로 찾아보세요.</li>
+      <li><strong>제한·주의와 조건부 이용 안내를 먼저 봅니다.</strong> 제한·주의는 전문을 그대로 보여드리고, 조건부 이용 안내는 짧은 칩으로 요약한 뒤 “이용 조건 자세히 보기”에서 원문을 확인할 수 있어요.</li>
+      <li><strong>“출발 전 한마디”를 복사합니다.</strong> 아직 모르는 조건을 예약처·관리소에 그대로 물어볼 수 있는 문장으로 바꿔 복사해 드립니다. 모바일에서는 화면 아래 고정 버튼으로 문의 문장을 먼저 확인한 뒤 복사할 수 있어요.</li>
+    </ol>
+    <p class="small">
+      내부 이동 조건·근거 원문까지 자세히 보려면 <a href={withBase("/places/gyeongbokgung/")}>장소 상세 페이지</a>를,
+      판정 기준은 <a href={withBase("/method/")}>방법론</a>을 보세요.
+    </p>
+  </section>
+
+  <script type="application/json" id="places-data" is:inline set:html={jsonForScript(clientData)}></script>
+  <script>
+    import { buildIcs } from "../lib/ics";
+    import { validHomepage } from "../lib/homepage";
+    import { conditionChips } from "../lib/chips";
+
+    type C = "wheelchair" | "stroller" | "dog";
+    type A = {
+      badge: string; badgeLabel: string; scopeLabel: string; headline: string;
+      restrictions: string[]; conditions: string[]; confirmed: string[]; reference: string[];
+      missing: string[]; inquiry: string;
+    };
+    type P = {
+      slug: string; name: string; location: string; address: string; mapUrl: string; placePath: string;
+      entityUrl: string; questionUrl: string; questionText: string; categoryUrl: string; categoryPath: string;
+      categoryName: string;
+      homepage: string; homepageVerified: boolean; has: Record<C, boolean>; a: Record<C, A>;
+    };
+    type Data = {
+      weekStart: string; methodologyVersion: string; total: number; entranceKnown: number; petKnown: number;
+      summary: Record<C, string>; defaultSlug: Record<C, string>; order: Record<C, string[]>;
+      otherCount: Record<C, number>; places: Record<string, P>;
+    };
+    const dataEl = document.getElementById("places-data");
+    if (!dataEl) throw new Error("missing places-data");
+    const DATA = JSON.parse(dataEl.textContent || "{}") as Data;
+
+    const BADGE_ICONS: Record<string, string> = {
+      confirmed: '<path d="m5 12.5 4.2 4.2L19 7" fill="none"/>',
+      partial: '<circle cx="12" cy="12" r="8.5" fill="none"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17Z" fill="currentColor" stroke="none"/>',
+      unknown: '<circle cx="12" cy="12" r="8.5" fill="none"/><path d="M9.4 9.4a2.7 2.7 0 1 1 3.8 2.5c-.9.4-1.2.9-1.2 1.8" fill="none"/><circle cx="12" cy="16.8" r=".6" fill="currentColor"/>',
+      restricted: '<circle cx="12" cy="12" r="8.5" fill="none"/><path d="m6.2 6.2 11.6 11.6" fill="none"/>',
+    };
+    const ICON_CHECK = '<svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>';
+    const ICON_ALERT = '<svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M12 4 2.8 19.5h18.4L12 4Z" fill="none"/><path d="M12 9.5v4.7" fill="none"/><circle cx="12" cy="16.6" r=".6" fill="currentColor"/></svg>';
+    const ICON_QUESTION = '<svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.4 9.4a2.7 2.7 0 1 1 3.8 2.5c-.9.4-1.2.9-1.2 1.8"/><circle cx="12" cy="16.8" r=".6" fill="currentColor"/></svg>';
+    const ICON_BAN = '<svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m6.2 6.2 11.6 11.6"/></svg>';
+    const ICON_INFO = '<svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.6" r=".7" fill="currentColor"/></svg>';
+
+    const state: { companion: C; slug: string } = { companion: "wheelchair", slug: DATA.defaultSlug.wheelchair };
+    const params = new URLSearchParams(location.search);
+    const pWith = params.get("with") as C | null;
+    const pPlace = params.get("place");
+    if (pWith && ["wheelchair", "stroller", "dog"].includes(pWith)) state.companion = pWith;
+    if (pPlace && DATA.places[pPlace]) state.slug = pPlace;
+
+    const $ = <T extends Element>(sel: string) => document.querySelector(sel) as T | null;
+    function setStatus(el: HTMLElement | null, msg: string) {
+      if (!el) return;
+      el.textContent = msg;
+      window.setTimeout(() => { if (el.textContent === msg) el.textContent = ""; }, 5000);
+    }
+    function setAllCopyStatus(msg: string) {
+      document.querySelectorAll<HTMLElement>("[data-copy-status]").forEach((el) => setStatus(el, msg));
+    }
+    function escapeHtml(s: string) {
+      return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c] as string));
+    }
+    function listHtml(items: string[], icon: string) {
+      return items.map((x) => `<li>${icon}<span>${escapeHtml(x)}</span></li>`).join("");
+    }
+    function withWith(link: string, c: C) {
+      return `${link}${link.includes("?") ? "&" : "?"}with=${c}`;
+    }
+
+    // ── 원하는 여행지 직접 선택 (v1.2, GPT 88회차 P1-4): 공개 30곳을 검색해 바로 고른다. 서버 호출 없음. ──
+    type PlaceIndex = { slug: string; name: string; location: string; hay: string };
+    const PLACE_INDEX: PlaceIndex[] = Object.values(DATA.places)
+      .map((p) => ({
+        slug: p.slug, name: p.name, location: p.location,
+        hay: `${p.name} ${p.location} ${p.address}`.toLowerCase().replace(/\s+/g, ""),
+      }))
+      .sort((a, b) => a.name.localeCompare(b.name, "ko"));
+    const searchEl = $<HTMLInputElement>("[data-place-search]");
+    const resultsEl = $<HTMLUListElement>("[data-place-results]");
+    const placeLiveEl = $<HTMLElement>("[data-place-live]");
+    let searchResults: PlaceIndex[] = [];
+    let activeIdx = -1;
+    let inquiryRevealed = false;
+
+    function normQ(s: string) { return s.trim().toLowerCase().replace(/\s+/g, ""); }
+    function currentName() { return DATA.places[state.slug]?.name ?? ""; }
+    function prefersReducedMotion() { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
+    function quickCopyBar() { return document.querySelector<HTMLElement>("[data-quick-copy]"); }
+
+    // 검색 목록이 열려 있는 동안에는 고정 복사 바를 숨긴다 — 검색 중 기존 장소 문의가 복사되지 않게 (GPT 89회차 P1-13·P1-14).
+    function setQuickCopyHidden(hidden: boolean) {
+      const bar = quickCopyBar();
+      if (bar) bar.hidden = hidden;
+    }
+
+    // 검색을 취소하면 입력값을 '현재 선택된 장소'로 되돌린다 (GPT 89회차 P1-13).
+    function cancelPlaceSearch(announce = true) {
+      closeSearchList();
+      if (searchEl) searchEl.value = currentName();
+      if (announce && placeLiveEl) placeLiveEl.textContent = `${currentName()} 선택 유지`;
+      updateQuickCopyLabel();
+    }
+
+    function closeSearchList() {
+      if (!resultsEl || !searchEl) return;
+      resultsEl.hidden = true;
+      resultsEl.innerHTML = "";
+      searchEl.setAttribute("aria-expanded", "false");
+      searchEl.removeAttribute("aria-activedescendant");
+      activeIdx = -1;
+      setQuickCopyHidden(false);
+      updateQuickCopyLabel();
+    }
+
+    // 공개 30곳 전체를 그대로 렌더한다 — 결과 상한 없음 (GPT 89회차 P1-12).
+    function updateSearchList() {
+      if (!searchEl || !resultsEl) return;
+      const raw = searchEl.value.trim();
+      const q = normQ(raw);
+      const currentNm = currentName();
+      const showAll = q === "" || q === normQ(currentNm);
+      const pool = showAll ? PLACE_INDEX : PLACE_INDEX.filter((p) => p.hay.includes(q));
+      searchResults = pool;
+      activeIdx = -1;
+      searchEl.removeAttribute("aria-activedescendant");
+      if (!searchResults.length) {
+        resultsEl.innerHTML = `<li class="place-results__note" role="presentation">‘${escapeHtml(raw)}’ 검색 결과가 없어요. 다른 이름이나 지역으로 찾아보세요.</li>`;
+      } else {
+        const head = showAll
+          ? `공개 ${PLACE_INDEX.length}곳 · 이름이나 지역을 입력하면 좁혀져요`
+          : `‘${escapeHtml(raw)}’ 검색 결과 ${pool.length}곳`;
+        resultsEl.innerHTML =
+          `<li class="place-results__note" role="presentation">${head}</li>` +
+          searchResults.map((p, i) => `<li class="place-results__item" role="option" id="place-opt-${i}" data-place-option="${p.slug}" aria-selected="false"><span class="place-results__name">${escapeHtml(p.name)}</span><span class="place-results__loc">${escapeHtml(p.location)}</span></li>`).join("");
+      }
+      resultsEl.hidden = false;
+      searchEl.setAttribute("aria-expanded", "true");
+      setQuickCopyHidden(true);
+      // 결과 수를 보조기술에 알린다 (GPT 89회차 P1-16).
+      if (placeLiveEl) placeLiveEl.textContent = showAll ? `공개 여행지 ${pool.length}곳` : pool.length ? `검색 결과 ${pool.length}곳` : "검색 결과가 없어요";
+    }
+
+    function selectPlace(slug: string) {
+      if (!Object.hasOwn(DATA.places, slug)) return;
+      state.slug = slug;
+      renderTicket();
+      closeSearchList();
+      const p = DATA.places[slug];
+      if (searchEl) { searchEl.value = p.name; searchEl.blur(); }
+      if (placeLiveEl) placeLiveEl.textContent = `${p.name} 선택됨 · ${p.a[state.companion].badgeLabel}`;
+      // 화면 이동과 별개로 키보드 포커스도 선택된 장소 제목으로 옮긴다 (GPT 89회차 P1-16).
+      const heading = document.querySelector<HTMLElement>("[data-ticket] [data-field='name']");
+      heading?.focus({ preventScroll: true });
+      $("[data-ticket]")?.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
+    }
+
+    searchEl?.addEventListener("focus", () => { searchEl.select(); updateSearchList(); });
+    searchEl?.addEventListener("input", () => updateSearchList());
+    searchEl?.addEventListener("keydown", (ev) => {
+      // 한글 입력기(IME) 조합 중 Enter·화살표는 검색 결과 선택으로 처리하지 않는다 (GPT 89회차 P1-16).
+      if (ev.isComposing) return;
+      const open = !!resultsEl && !resultsEl.hidden;
+      if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
+        if (!open) updateSearchList();
+        if (!searchResults.length) return;
+        ev.preventDefault();
+        const count = searchResults.length;
+        // 첫 ↑ 는 마지막 항목(count - 1)으로 들어간다 — (-1 - 1 + count) % count 오류 수정 (GPT 89회차 P1-16).
+        if (activeIdx === -1) activeIdx = ev.key === "ArrowUp" ? count - 1 : 0;
+        else activeIdx = ev.key === "ArrowDown" ? (activeIdx + 1) % count : (activeIdx - 1 + count) % count;
+        resultsEl!.querySelectorAll<HTMLElement>("[data-place-option]").forEach((el, i) => {
+          el.classList.toggle("is-active", i === activeIdx);
+          el.setAttribute("aria-selected", i === activeIdx ? "true" : "false");
+        });
+        const act = resultsEl!.querySelector<HTMLElement>(`#place-opt-${activeIdx}`);
+        if (act) { searchEl.setAttribute("aria-activedescendant", act.id); act.scrollIntoView({ block: "nearest" }); }
+      } else if (ev.key === "Enter") {
+        if (activeIdx >= 0 && searchResults[activeIdx]) { ev.preventDefault(); selectPlace(searchResults[activeIdx].slug); }
+        else if (open && searchResults.length === 1) { ev.preventDefault(); selectPlace(searchResults[0].slug); }
+      } else if (ev.key === "Escape") {
+        ev.preventDefault();
+        cancelPlaceSearch();
+        searchEl?.select();
+      } else if (ev.key === "Tab") {
+        // Tab 으로 검색을 빠져나가면 입력값을 현재 선택 장소로 복원한다.
+        if (open) cancelPlaceSearch(false);
+      }
+    });
+
+    // ── 하단 고정 바: 문의가 보이기 전에는 '보기'(스크롤), 보이면 '복사' (GPT 89회차 P1-14) ──
+    function quickBarVisibleBottom() {
+      const bar = quickCopyBar();
+      if (bar && !bar.hidden && bar.getBoundingClientRect().height > 0) return bar.getBoundingClientRect().top;
+      return window.innerHeight;
+    }
+    function inquiryIsReadable() {
+      const inquiry = document.querySelector<HTMLElement>("[data-ticket] [data-field='inquiry']");
+      if (!inquiry) return false;
+      const r = inquiry.getBoundingClientRect();
+      const bottomLimit = quickBarVisibleBottom();
+      return r.top >= 0 && r.top < bottomLimit && r.bottom <= bottomLimit;
+    }
+    function updateQuickCopyLabel() {
+      const label = document.querySelector<HTMLElement>("[data-quick-copy-label]");
+      const btn = document.querySelector<HTMLButtonElement>("[data-quick-copy-btn]");
+      if (!label || !btn) return;
+      const copyMode = inquiryRevealed || inquiryIsReadable();
+      label.textContent = copyMode ? "출발 전 한마디 복사" : "출발 전 한마디 보기";
+      btn.setAttribute("data-mode", copyMode ? "copy" : "view");
+    }
+
+    function renderTicket() {
+      const ticket = $("[data-ticket]");
+      if (!ticket) return;
+      const p = DATA.places[state.slug];
+      const a = p.a[state.companion];
+      ticket.setAttribute("data-place", p.slug);
+      ticket.setAttribute("data-companion", state.companion);
+      // 장소·동행을 바꾸면 이전 복사 안내와 '문의 확인' 상태를 초기화한다 (GPT 89회차 P1-14).
+      inquiryRevealed = false;
+      document.querySelectorAll<HTMLElement>("[data-copy-status]").forEach((el) => { el.textContent = ""; });
+      const f = (name: string) => ticket.querySelector(`[data-field="${name}"]`) as HTMLElement | null;
+      const show = (name: string, on: boolean) => { const el = f(name); if (el) el.hidden = !on; };
+
+      f("ticket-label")!.textContent = `동행 승차권 · ${{ wheelchair: "휠체어", stroller: "유모차", dog: "반려견" }[state.companion]}`;
+      f("name")!.textContent = p.name;
+      f("location")!.textContent = p.location;
+      const badge = f("badge")!;
+      badge.className = `badge badge--${a.badge}`;
+      badge.setAttribute("data-badge", a.badge);
+      badge.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">${BADGE_ICONS[a.badge] ?? BADGE_ICONS.unknown}</svg><span data-field="badgeLabel">${escapeHtml(a.badgeLabel)}</span>`;
+      const scope = f("scope");
+      if (scope) { scope.textContent = a.scopeLabel; scope.hidden = !a.scopeLabel; }
+      f("headline")!.textContent = a.headline;
+
+      // 우선순위: 제한(무생략) > 조건부(칩 요약 + 원문 전문 토글) > 출발 전 한마디(복사) > 확인 근거(2개 + 더 보기) > 방문 전에 확인할 점(무생략)
+      // 홈에서도 restrictions·conditions·missing 을 자르지 않는다 (GPT 87회차 P0-B · 88회차 P1-3).
+      f("restrictions")!.innerHTML = listHtml(a.restrictions, ICON_BAN);
+      show("restrictions-wrap", a.restrictions.length > 0);
+      const cond = a.conditions;
+      const chips = conditionChips(cond);
+      f("condition-chips")!.innerHTML = chips.map((c) => `<li class="chip">${escapeHtml(c)}</li>`).join("");
+      f("conditions")!.innerHTML = listHtml(cond, ICON_ALERT);
+      const condSummary = f("conditions-summary");
+      if (condSummary) condSummary.textContent = `이용 조건 ${cond.length}개 자세히 보기`;
+      const condDetails = f("conditions-details") as HTMLDetailsElement | null;
+      if (condDetails) condDetails.open = false;
+      show("conditions-wrap", cond.length > 0);
+      const badgeNote = f("badge-note");
+      if (badgeNote) badgeNote.hidden = state.companion === "dog";
+      const conf = a.confirmed.slice(0, 2);
+      const confMore = a.confirmed.slice(2);
+      f("confirmed")!.innerHTML = conf.length ? listHtml(conf, ICON_CHECK) : "";
+      f("confirmed-more")!.innerHTML = confMore.length ? listHtml(confMore, ICON_CHECK) : "";
+      const moreWrap = f("confirmed-more-wrap") as HTMLDetailsElement | null;
+      if (moreWrap) { moreWrap.hidden = confMore.length === 0; moreWrap.open = false; }
+      const moreSummary = f("confirmed-more-summary");
+      if (moreSummary) moreSummary.textContent = `확인된 내용 ${confMore.length}개 더 보기`;
+      const refEl = f("reference");
+      if (refEl) refEl.innerHTML = listHtml(a.reference, ICON_INFO);
+      const refWrap = f("reference-wrap");
+      if (refWrap) refWrap.hidden = a.reference.length === 0;
+      show("confirmed-wrap", conf.length > 0 || confMore.length > 0 || a.reference.length > 0);
+      const miss = a.missing;
+      f("missing")!.innerHTML = listHtml(miss, ICON_ALERT);
+      show("missing-wrap", miss.length > 0);
+
+      f("inquiry")!.textContent = a.inquiry;
+      const mapLink = ticket.querySelector('[data-link="map"]') as HTMLAnchorElement | null;
+      if (mapLink) mapLink.href = p.mapUrl;
+      const placeLink = ticket.querySelector('[data-link="place"]') as HTMLAnchorElement | null;
+      if (placeLink) placeLink.href = withWith(p.placePath, state.companion);
+      const evLink = ticket.querySelector("[data-evidence-link]") as HTMLAnchorElement | null;
+      if (evLink) evLink.href = withWith(p.placePath, state.companion) + (state.companion === "dog" ? "#evidence-pet" : "#evidence");
+      const entityLink = ticket.querySelector("[data-entity-link]") as HTMLAnchorElement | null;
+      if (entityLink) entityLink.href = p.entityUrl;
+      const qLink = ticket.querySelector("[data-question-link]") as HTMLAnchorElement | null;
+      if (qLink) qLink.href = p.questionUrl;
+      const catLink = ticket.querySelector("[data-category-link]") as HTMLAnchorElement | null;
+      if (catLink) { catLink.href = p.categoryUrl; catLink.hidden = !p.categoryUrl; }
+      const catPath = ticket.querySelector("[data-category-path]") as HTMLAnchorElement | null;
+      if (catPath) {
+        catPath.href = p.categoryPath ? withWith(p.categoryPath, state.companion) : "";
+        // 장소를 바꾸면 카테고리 링크 문구도 그 장소의 카테고리 이름으로 함께 바꾼다 (GPT 87회차 7-2).
+        catPath.textContent = p.categoryPath ? `${p.categoryName} 모아 보기` : "";
+        catPath.setAttribute("aria-label", p.categoryPath ? `${p.categoryName} 모아 보기` : "");
+        catPath.hidden = !p.categoryPath;
+      }
+      const detailLink = ticket.querySelector("[data-place-detail-link]") as HTMLAnchorElement | null;
+      if (detailLink) detailLink.href = withWith(p.placePath, state.companion);
+
+      // 공식 안내 링크와 '없음' 안내를 항상 함께 두고 hidden 으로만 전환한다 — 장소를 바꿔도 이전 장소의 링크가 남지 않는다 (GPT 87회차 P0-A).
+      const hp = ticket.querySelector("[data-field='homepage-link']") as HTMLAnchorElement | null;
+      const hpWrap = ticket.querySelector("[data-field='homepage-wrap']") as HTMLElement | null;
+      const hpNone = ticket.querySelector("[data-field='homepage-none']") as HTMLElement | null;
+      const hpUrl = validHomepage(p.homepage, p.homepageVerified);
+      if (hp) {
+        if (hpUrl) { hp.href = hpUrl; hp.hidden = false; } else { hp.removeAttribute("href"); hp.hidden = true; }
+      }
+      if (hpWrap) hpWrap.hidden = !hpUrl;
+      if (hpNone) hpNone.hidden = !!hpUrl;
+
+      document.querySelectorAll<HTMLButtonElement>("[data-companion-btn]").forEach((b) => {
+        b.setAttribute("aria-pressed", b.dataset.companionBtn === state.companion ? "true" : "false");
+      });
+      const summary = $("[data-summary]");
+      if (summary) summary.textContent = DATA.summary[state.companion];
+      if (searchEl && document.activeElement !== searchEl) searchEl.value = p.name;
+
+      // 동행을 바꿔도 장소를 유지한다. 이 장소에 그 동행 자료가 없으면 안내 + 직접 옮기는 선택지를 보여 준다.
+      const other = $("[data-other-option]") as HTMLElement | null;
+      if (other) {
+        const hasData = p.has[state.companion];
+        other.hidden = hasData;
+        if (!hasData) {
+          const label = { wheelchair: "휠체어", stroller: "유모차", dog: "반려견" }[state.companion];
+          const txt = $("[data-other-text]");
+          if (txt) {
+            // 항목에 맞는 표현으로 '자료 없음'을 알린다 — 이용 제한으로 읽히지 않게 한다 (GPT 87회차 7-3).
+            // 유모차 필터(대여 또는 수유실)와 같은 기준의 문구로 맞춘다 (GPT 88회차 P1-3).
+            const missingText: Record<C, string> = {
+              wheelchair: "이번 자료에서는 이 장소의 출입구와 접근로 안내를 확인하지 못했어요.",
+              stroller: "이번 자료에서는 이 장소의 유모차 대여와 수유실 안내를 확인하지 못했어요.",
+              dog: "이번 자료에서는 이 장소의 반려견 동반 조건을 확인하지 못했어요.",
+            };
+            txt.textContent = `${missingText[state.companion]} 이용이 제한된다는 뜻은 아니에요.`;
+          }
+          const btn = $("[data-goto-other]") as HTMLButtonElement | null;
+          if (btn) btn.textContent = `${label} 안내가 있는 다른 여행지 ${DATA.otherCount[state.companion]}곳 보기`;
+        }
+      }
+
+      const url = new URL(location.href);
+      url.searchParams.set("with", state.companion);
+      url.searchParams.set("place", state.slug);
+      history.replaceState(null, "", url.toString());
+      updateQuickCopyLabel();
+    }
+
+    document.addEventListener("click", (ev) => {
+      const t = ev.target as HTMLElement;
+      // 여행지 검색 결과 선택 / 바깥 클릭 시 닫기
+      const opt = t.closest("[data-place-option]") as HTMLElement | null;
+      if (opt) {
+        selectPlace(opt.dataset.placeOption as string);
+        return;
+      }
+      if (resultsEl && !resultsEl.hidden && !t.closest("[data-place-search]") && !resultsEl.contains(t)) {
+        // 바깥 클릭으로 검색을 닫으면 입력값을 현재 선택 장소로 복원한다 (GPT 89회차 P1-13).
+        cancelPlaceSearch(false);
+      }
+      const compBtn = t.closest("[data-companion-btn]") as HTMLButtonElement | null;
+      if (compBtn) {
+        state.companion = compBtn.dataset.companionBtn as C;
+        renderTicket();
+        return;
+      }
+      const gotoOther = t.closest("[data-goto-other]");
+      if (gotoOther) {
+        state.slug = DATA.defaultSlug[state.companion];
+        renderTicket();
+        $("[data-ticket]")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+      const nextBtn = t.closest("[data-next]");
+      if (nextBtn) {
+        const order = DATA.order[state.companion];
+        const idx = order.indexOf(state.slug);
+        state.slug = order[(idx + 1) % order.length];
+        renderTicket();
+        const ticket = $("[data-ticket]");
+        ticket?.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+      const quickBtn = t.closest("[data-quick-copy-btn]");
+      if (quickBtn) {
+        const inquiryEl = document.querySelector<HTMLElement>("[data-ticket] [data-field='inquiry']");
+        // 문의를 아직 못 봤으면 먼저 문의로 이동한다 — 복사는 문의를 본 뒤에 (GPT 89회차 P1-14).
+        if (!inquiryRevealed && inquiryEl && !inquiryIsReadable()) {
+          inquiryRevealed = true;
+          inquiryEl.setAttribute("tabindex", "-1");
+          inquiryEl.focus({ preventScroll: true });
+          inquiryEl.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "center" });
+          updateQuickCopyLabel();
+          return;
+        }
+      }
+      const copyBtn = t.closest("[data-copy]");
+      if (copyBtn) {
+        // 검색 목록이 열려 있으면 복사하지 않고 검색을 먼저 취소한다 (검색 중 기존 장소 문의 오복사 차단).
+        if (resultsEl && !resultsEl.hidden) { cancelPlaceSearch(); return; }
+        const inquiry = ($("[data-ticket]")?.querySelector('[data-field="inquiry"]')?.textContent) ?? "";
+        copyText(inquiry).then((ok) => {
+          setAllCopyStatus(ok ? "문의 문장을 복사했어요. 예약처나 문의 창에 붙여 넣어 보세요." : "복사하지 못했어요. 문장을 길게 눌러 직접 복사해 주세요.");
+        });
+        return;
+      }
+      const shareBtn = t.closest("[data-share]");
+      if (shareBtn) {
+        const p = DATA.places[state.slug];
+        const url = new URL(location.href);
+        url.searchParams.set("with", state.companion);
+        url.searchParams.set("place", state.slug);
+        if (navigator.share) {
+          navigator.share({ title: `${p.name} — 같이 가도 돼?`, url: url.toString() }).catch(() => {});
+        } else {
+          copyText(url.toString()).then((ok) => setAllCopyStatus(ok ? "공유 링크를 복사했어요." : "링크를 복사하지 못했어요."));
+        }
+        return;
+      }
+      const icsBtn = t.closest("[data-ics]") as HTMLButtonElement | null;
+      if (icsBtn) {
+        const dateInput = document.querySelector("[data-visit-date]") as HTMLInputElement | null;
+        const statusEl = document.querySelector("[data-ics-status]");
+        if (!dateInput || !dateInput.value) {
+          setStatus(statusEl as HTMLElement | null, "방문 예정일을 먼저 골라 주세요.");
+          dateInput?.focus();
+          return;
+        }
+        const p = DATA.places[state.slug];
+        const a = p.a[state.companion];
+        const ics = buildIcs({
+          placeName: p.name,
+          companionLabel: { wheelchair: "휠체어", stroller: "유모차", dog: "반려견" }[state.companion],
+          visitDate: dateInput.value,
+          inquiry: a.inquiry,
+          url: `${new URL(p.placePath, location.origin).toString()}?with=${state.companion}`,
+          weekStart: DATA.weekStart,
+          methodologyVersion: DATA.methodologyVersion,
+        });
+        const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = `${p.slug}-${state.companion}-${dateInput.value}.ics`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setStatus(statusEl as HTMLElement | null, "방문 전날 확인 일정 파일을 만들었어요.");
+      }
+    });
+
+    async function copyText(text: string): Promise<boolean> {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch { /* fall through */ }
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text; ta.setAttribute("readonly", "true"); ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        const ok = document.execCommand("copy");
+        ta.remove();
+        return ok;
+      } catch { return false; }
+    }
+
+    // 스크롤·크기 변화에 따라 고정 바 문구('보기' ↔ '복사')를 갱신하고, 바 높이를 CSS 변수로 반영한다 (GPT 89회차 P1-14).
+    let quickScrollRaf = 0;
+    window.addEventListener("scroll", () => {
+      if (quickScrollRaf) return;
+      quickScrollRaf = requestAnimationFrame(() => { quickScrollRaf = 0; updateQuickCopyLabel(); });
+    }, { passive: true });
+    window.addEventListener("resize", () => updateQuickCopyLabel());
+    {
+      const bar = quickCopyBar();
+      if (bar && "ResizeObserver" in window) {
+        new ResizeObserver(() => {
+          const h = Math.ceil(bar.getBoundingClientRect().height);
+          if (h > 0) document.documentElement.style.setProperty("--quick-copy-h", `${h}px`);
+        }).observe(bar);
+      }
+      if (bar) {
+        const h = Math.ceil(bar.getBoundingClientRect().height);
+        if (h > 0) document.documentElement.style.setProperty("--quick-copy-h", `${h}px`);
+      }
+    }
+
+    renderTicket();
+  </script>
+</Base>

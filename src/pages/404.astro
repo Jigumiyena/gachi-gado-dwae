@@ -1,0 +1,20 @@
+---
+import Base from "../layouts/Base.astro";
+import { withBase } from "../lib/links";
+---
+<Base
+  title="장소를 찾지 못했어요 | 같이 가도 돼?"
+  description="요청하신 주소의 장소나 질문을 찾지 못했습니다. 첫 화면으로 돌아가 동행을 골라 다시 확인해 보세요."
+  ogPath="/og/404.png"
+  noindex
+>
+  <h1>장소를 찾지 못했어요</h1>
+  <p>주소가 바뀌었거나 아직 공개하지 않은 장소입니다. 확인된 장소만 공개합니다.</p>
+  <p><a class="primary" href={withBase("/")}>첫 화면으로 돌아가기</a></p>
+  <ul>
+    <li><a href={withBase("/with/wheelchair/")}>휠체어로 갈 수 있는 곳</a></li>
+    <li><a href={withBase("/with/stroller/")}>유모차와 함께 갈 수 있는 곳</a></li>
+    <li><a href={withBase("/with/dog/")}>반려견 동반 자료가 있는 곳</a></li>
+    <li><a href={withBase("/findings/")}>AI 추천 여행지에서 찾은 것</a></li>
+  </ul>
+</Base>

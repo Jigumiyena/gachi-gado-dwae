@@ -1,0 +1,1554 @@
+[
+ {
+  "slug": "accommodations-best-family-resort",
+  "text": "부모님 모시고 가기 좋은 가족 리조트 추천해 줘",
+  "intent": "best",
+  "topic": "family-resort",
+  "categories": [
+   "places-accommodations"
+  ],
+  "genrankUrl": "https://www.genrank.com/ko-kr/q/accommodations-best-family-resort",
+  "weekStart": "2026-12-20",
+  "methodologyVersion": "7.2",
+  "modelCount": 6,
+  "responseCount": 6,
+  "okResponseCount": 6,
+  "candidateEntityCount": 15,
+  "candidateEntitySlugs": [
+   "라카이-샌드파인",
+   "롯데리조트-속초",
+   "서머셋-제주신화월드",
+   "설악-포유리조트",
+   "소노벨-청송",
+   "소노펠리체-델피노-및-소노캄-델피노",
+   "소노펠리체-빌리지-델피노",
+   "쏠비치-삼척",
+   "충주-유원재",
+   "테르메덴-미네랄-온천-리조트",
+   "파라다이스시티",
+   "파크로쉬-리조트",
+   "포레스트-리솜",
+   "한화리조트-거제-벨버디어",
+   "현대수-리조트"
+  ],
+  "candidates": [
+   {
+    "slug": "lakai-sandpine",
+    "entitySlug": "라카이-샌드파인",
+    "name": "라카이 샌드파인",
+    "status": "published"
+   },
+   {
+    "slug": "lotte-resort-sokcho",
+    "entitySlug": "롯데리조트-속초",
+    "name": "롯데리조트 속초",
+    "status": "published"
+   },
+   {
+    "slug": "서머셋-제주신화월드",
+    "entitySlug": "서머셋-제주신화월드",
+    "name": "서머셋 제주신화월드",
+    "status": "unmatched"
+   },
+   {
+    "slug": "설악-포유리조트",
+    "entitySlug": "설악-포유리조트",
+    "name": "설악 포유리조트",
+    "status": "unmatched"
+   },
+   {
+    "slug": "소노벨-청송",
+    "entitySlug": "소노벨-청송",
+    "name": "소노벨 청송",
+    "status": "unmatched"
+   },
+   {
+    "slug": "소노펠리체-델피노-및-소노캄-델피노",
+    "entitySlug": "소노펠리체-델피노-및-소노캄-델피노",
+    "name": "소노펠리체 델피노 및 소노캄 델피노",
+    "status": "excluded",
+    "reason": "복합 시설명"
+   },
+   {
+    "slug": "소노펠리체-빌리지-델피노",
+    "entitySlug": "소노펠리체-빌리지-델피노",
+    "name": "소노펠리체 빌리지 델피노",
+    "status": "unmatched"
+   },
+   {
+    "slug": "solbeach-samcheok",
+    "entitySlug": "쏠비치-삼척",
+    "name": "쏠비치 삼척",
+    "status": "published"
+   },
+   {
+    "slug": "충주-유원재",
+    "entitySlug": "충주-유원재",
+    "name": "충주 유원재",
+    "status": "unmatched"
+   },
+   {
+    "slug": "테르메덴-미네랄-온천-리조트",
+    "entitySlug": "테르메덴-미네랄-온천-리조트",
+    "name": "테르메덴 (미네랄 온천 리조트)",
+    "status": "unmatched"
+   },
+   {
+    "slug": "paradise-city",
+    "entitySlug": "파라다이스시티",
+    "name": "파라다이스시티",
+    "status": "published"
+   },
+   {
+    "slug": "파크로쉬-리조트",
+    "entitySlug": "파크로쉬-리조트",
+    "name": "파크로쉬 리조트",
+    "status": "review",
+    "grade": "C"
+   },
+   {
+    "slug": "포레스트-리솜",
+    "entitySlug": "포레스트-리솜",
+    "name": "포레스트 리솜",
+    "status": "unmatched"
+   },
+   {
+    "slug": "한화리조트-거제-벨버디어",
+    "entitySlug": "한화리조트-거제-벨버디어",
+    "name": "한화리조트 거제 벨버디어",
+    "status": "unmatched"
+   },
+   {
+    "slug": "현대수-리조트",
+    "entitySlug": "현대수-리조트",
+    "name": "현대수 리조트",
+    "status": "unmatched"
+   }
+  ],
+  "excludedCount": 1,
+  "comparisonTargetCount": 14,
+  "publishedCount": 4,
+  "reviewCount": 1,
+  "unmatchedCount": 9,
+  "publishedPlaceSlugs": [
+   "lotte-resort-sokcho",
+   "lakai-sandpine",
+   "paradise-city",
+   "solbeach-samcheok"
+  ]
+ },
+ {
+  "slug": "accommodations-best-family-resort-2",
+  "text": "아이랑 가기 좋은 키즈 리조트 추천해 줘",
+  "intent": "best",
+  "topic": "family-resort",
+  "categories": [
+   "places-accommodations"
+  ],
+  "genrankUrl": "https://www.genrank.com/ko-kr/q/accommodations-best-family-resort-2",
+  "weekStart": "2026-12-20",
+  "methodologyVersion": "7.2",
+  "modelCount": 6,
+  "responseCount": 6,
+  "okResponseCount": 6,
+  "candidateEntityCount": 15,
+  "candidateEntitySlugs": [
+   "jw-marriott-jeju-resort-spa",
+   "가평-마이다스-호텔-앤-리조트",
+   "덕구온천호텔-콘도",
+   "레고랜드-코리아-리조트",
+   "롯데리조트-속초",
+   "롯데호텔-월드",
+   "모나용평",
+   "서머셋-제주신화월드",
+   "소노벨-비발디파크-숙박시설",
+   "쏠비치-삼척",
+   "오크밸리",
+   "켄싱턴-호텔-평창",
+   "켄싱턴리조트-설악밸리",
+   "파라다이스시티",
+   "휘닉스-리조트-평창"
+  ],
+  "candidates": [
+   {
+    "slug": "jw-marriott-jeju-resort-spa",
+    "entitySlug": "jw-marriott-jeju-resort-spa",
+    "name": "JW Marriott Jeju Resort & Spa",
+    "status": "unmatched"
+   },
+   {
+    "slug": "가평-마이다스-호텔-앤-리조트",
+    "entitySlug": "가평-마이다스-호텔-앤-리조트",
+    "name": "가평 마이다스 호텔 앤 리조트",
+    "status": "unmatched"
+   },
+   {
+    "slug": "덕구온천호텔-콘도",
+    "entitySlug": "덕구온천호텔-콘도",
+    "name": "덕구온천호텔&콘도",
+    "status": "unmatched"
+   },
+   {
+    "slug": "legoland-korea-resort",
+    "entitySlug": "레고랜드-코리아-리조트",
+    "name": "레고랜드 코리아 리조트",
+    "status": "published"
+   },
+   {
+    "slug": "lotte-resort-sokcho",
+    "entitySlug": "롯데리조트-속초",
+    "name": "롯데리조트 속초",
+    "status": "published"
+   },
+   {
+    "slug": "lotte-hotel-world",
+    "entitySlug": "롯데호텔-월드",
+    "name": "롯데호텔 월드",
+    "status": "published"
+   },
+   {
+    "slug": "mona-yongpyong",
+    "entitySlug": "모나용평",
+    "name": "모나용평",
+    "status": "published"
+   },
+   {
+    "slug": "서머셋-제주신화월드",
+    "entitySlug": "서머셋-제주신화월드",
+    "name": "서머셋 제주신화월드",
+    "status": "unmatched"
+   },
+   {
+    "slug": "소노벨-비발디파크-숙박시설",
+    "entitySlug": "소노벨-비발디파크-숙박시설",
+    "name": "소노벨 비발디파크 (숙박시설)",
+    "status": "unmatched"
+   },
+   {
+    "slug": "solbeach-samcheok",
+    "entitySlug": "쏠비치-삼척",
+    "name": "쏠비치 삼척",
+    "status": "published"
+   },
+   {
+    "slug": "oak-valley",
+    "entitySlug": "오크밸리",
+    "name": "오크밸리",
+    "status": "published"
+   },
+   {
+    "slug": "kensington-hotel-pyeongchang",
+    "entitySlug": "켄싱턴-호텔-평창",
+    "name": "켄싱턴 호텔 평창",
+    "status": "published"
+   },
+   {
+    "slug": "켄싱턴리조트-설악밸리",
+    "entitySlug": "켄싱턴리조트-설악밸리",
+    "name": "켄싱턴리조트 설악밸리",
+    "status": "unmatched"
+   },
+   {
+    "slug": "paradise-city",
+    "entitySlug": "파라다이스시티",
+    "name": "파라다이스시티",
+    "status": "published"
+   },
+   {
+    "slug": "휘닉스-리조트-평창",
+    "entitySlug": "휘닉스-리조트-평창",
+    "name": "휘닉스 리조트 평창",
+    "status": "unmatched"
+   }
+  ],
+  "excludedCount": 0,
+  "comparisonTargetCount": 15,
+  "publishedCount": 8,
+  "reviewCount": 0,
+  "unmatchedCount": 7,
+  "publishedPlaceSlugs": [
+   "legoland-korea-resort",
+   "lotte-resort-sokcho",
+   "mona-yongpyong",
+   "kensington-hotel-pyeongchang",
+   "paradise-city",
+   "oak-valley",
+   "solbeach-samcheok",
+   "lotte-hotel-world"
+  ]
+ },
+ {
+  "slug": "accommodations-best-pet-friendly",
+  "text": "애견 동반 숙소 추천해 줘",
+  "intent": "best",
+  "topic": "pet-friendly",
+  "categories": [
+   "places-accommodations"
+  ],
+  "genrankUrl": "https://www.genrank.com/ko-kr/q/accommodations-best-pet-friendly",
+  "weekStart": "2026-12-20",
+  "methodologyVersion": "7.2",
+  "modelCount": 6,
+  "responseCount": 6,
+  "okResponseCount": 6,
+  "candidateEntityCount": 10,
+  "candidateEntitySlugs": [
+   "강릉-세인트존스-호텔",
+   "고성-델피노",
+   "더펫텔",
+   "멍멍포레스트",
+   "비발디파크",
+   "소노펫-비발디파크-소노펫-클럽앤리조트",
+   "소노펫-클럽앤리조트-리조트-브랜드",
+   "수와래",
+   "카스타나",
+   "휘닉스-리조트-평창"
+  ],
+  "candidates": [
+   {
+    "slug": "강릉-세인트존스-호텔",
+    "entitySlug": "강릉-세인트존스-호텔",
+    "name": "강릉 세인트존스 호텔",
+    "status": "unmatched"
+   },
+   {
+    "slug": "고성-델피노",
+    "entitySlug": "고성-델피노",
+    "name": "고성 델피노",
+    "status": "unmatched"
+   },
+   {
+    "slug": "더펫텔",
+    "entitySlug": "더펫텔",
+    "name": "더펫텔",
+    "status": "unmatched"
+   },
+   {
+    "slug": "멍멍포레스트",
+    "entitySlug": "멍멍포레스트",
+    "name": "멍멍포레스트",
+    "status": "unmatched"
+   },
+   {
+    "slug": "비발디파크",
+    "entitySlug": "비발디파크",
+    "name": "비발디파크",
+    "status": "unmatched"
+   },
+   {
+    "slug": "소노펫-비발디파크-소노펫-클럽앤리조트",
+    "entitySlug": "소노펫-비발디파크-소노펫-클럽앤리조트",
+    "name": "소노펫 비발디파크 (소노펫 클럽앤리조트)",
+    "status": "unmatched"
+   },
+   {
+    "slug": "소노펫-클럽앤리조트-리조트-브랜드",
+    "entitySlug": "소노펫-클럽앤리조트-리조트-브랜드",
+    "name": "소노펫 클럽앤리조트 (리조트 브랜드)",
+    "status": "excluded",
+    "reason": "지점 없는 브랜드"
+   },
+   {
+    "slug": "수와래",
+    "entitySlug": "수와래",
+    "name": "수와래",
+    "status": "unmatched"
+   },
+   {
+    "slug": "카스타나",
+    "entitySlug": "카스타나",
+    "name": "카스타나",
+    "status": "unmatched"
+   },
+   {
+    "slug": "휘닉스-리조트-평창",
+    "entitySlug": "휘닉스-리조트-평창",
+    "name": "휘닉스 리조트 평창",
+    "status": "unmatched"
+   }
+  ],
+  "excludedCount": 1,
+  "comparisonTargetCount": 9,
+  "publishedCount": 0,
+  "reviewCount": 0,
+  "unmatchedCount": 9,
+  "publishedPlaceSlugs": []
+ },
+ {
+  "slug": "accommodations-best-hanok-stay",
+  "text": "분위기 좋은 한옥 숙소 추천해 줘",
+  "intent": "best",
+  "topic": "hanok-stay",
+  "categories": [
+   "places-accommodations"
+  ],
+  "genrankUrl": "https://www.genrank.com/ko-kr/q/accommodations-best-hanok-stay",
+  "weekStart": "2026-12-20",
+  "methodologyVersion": "7.2",
+  "modelCount": 6,
+  "responseCount": 6,
+  "okResponseCount": 6,
+  "candidateEntityCount": 17,
+  "candidateEntitySlugs": [
+   "경원재-앰배서더-인천",
+   "까사텔-전주한옥마을점",
+   "당진-아미뜰한옥향기",
+   "락고재-북촌빈관",
+   "락고재-서울-본관",
+   "메종-드-온유-호텔-전주-한옥마을점",
+   "북촌-한옥-공심가",
+   "북촌다미",
+   "서울-북촌-노스텔지어-한옥-호텔",
+   "서울-한옥스테이-jnpstay",
+   "송현다미",
+   "스테이-온담",
+   "스테이-하미",
+   "시우와당",
+   "인사동",
+   "한옥-스테이-오월",
+   "홍시아트하우스"
+  ],
+  "candidates": [
+   {
+    "slug": "경원재-앰배서더-인천",
+    "entitySlug": "경원재-앰배서더-인천",
+    "name": "경원재 앰배서더 인천",
+    "status": "unmatched"
+   },
+   {
+    "slug": "까사텔-전주한옥마을점",
+    "entitySlug": "까사텔-전주한옥마을점",
+    "name": "까사텔 전주한옥마을점",
+    "status": "unmatched"
+   },
+   {
+    "slug": "당진-아미뜰한옥향기",
+    "entitySlug": "당진-아미뜰한옥향기",
+    "name": "당진 아미뜰한옥향기",
+    "status": "unmatched"
+   },
+   {
+    "slug": "락고재-북촌빈관",
+    "entitySlug": "락고재-북촌빈관",
+    "name": "락고재 북촌빈관",
+    "status": "unmatched"
+   },
+   {
+    "slug": "락고재-서울-본관",
+    "entitySlug": "락고재-서울-본관",
+    "name": "락고재 서울 본관",
+    "status": "unmatched"
+   },
+   {
+    "slug": "메종-드-온유-호텔-전주-한옥마을점",
+    "entitySlug": "메종-드-온유-호텔-전주-한옥마을점",
+    "name": "메종 드 온유 호텔 전주 한옥마을점",
+    "status": "unmatched"
+   },
+   {
+    "slug": "북촌-한옥-공심가",
+    "entitySlug": "북촌-한옥-공심가",
+    "name": "북촌 한옥 공심가",
+    "status": "unmatched"
+   },
+   {
+    "slug": "북촌다미",
+    "entitySlug": "북촌다미",
+    "name": "북촌다미",
+    "status": "unmatched"
+   },
+   {
+    "slug": "서울-북촌-노스텔지어-한옥-호텔",
+    "entitySlug": "서울-북촌-노스텔지어-한옥-호텔",
+    "name": "서울 북촌 노스텔지어 한옥 호텔",
+    "status": "unmatched"
+   },
+   {
+    "slug": "서울-한옥스테이-jnpstay",
+    "entitySlug": "서울-한옥스테이-jnpstay",
+    "name": "서울 한옥스테이 jnpstay",
+    "status": "unmatched"
+   },
+   {
+    "slug": "송현다미",
+    "entitySlug": "송현다미",
+    "name": "송현다미",
+    "status": "unmatched"
+   },
+   {
+    "slug": "스테이-온담",
+    "entitySlug": "스테이-온담",
+    "name": "스테이 온담",
+    "status": "unmatched"
+   },
+   {
+    "slug": "스테이-하미",
+    "entitySlug": "스테이-하미",
+    "name": "스테이 하미",
+    "status": "unmatched"
+   },
+   {
+    "slug": "시우와당",
+    "entitySlug": "시우와당",
+    "name": "시우와당",
+    "status": "unmatched"
+   },
+   {
+    "slug": "인사동",
+    "entitySlug": "인사동",
+    "name": "인사동",
+    "status": "excluded",
+    "reason": "지역·도시 명칭"
+   },
+   {
+    "slug": "한옥-스테이-오월",
+    "entitySlug": "한옥-스테이-오월",
+    "name": "한옥 스테이 오월",
+    "status": "unmatched"
+   },
+   {
+    "slug": "홍시아트하우스",
+    "entitySlug": "홍시아트하우스",
+    "name": "홍시아트하우스",
+    "status": "unmatched"
+   }
+  ],
+  "excludedCount": 1,
+  "comparisonTargetCount": 16,
+  "publishedCount": 0,
+  "reviewCount": 0,
+  "unmatchedCount": 16,
+  "publishedPlaceSlugs": []
+ },
+ {
+  "slug": "accommodations-best-pool-villa",
+  "text": "커플 여행 가기 좋은 풀빌라 추천해 줘",
+  "intent": "best",
+  "topic": "pool-villa",
+  "categories": [
+   "places-accommodations"
+  ],
+  "genrankUrl": "https://www.genrank.com/ko-kr/q/accommodations-best-pool-villa",
+  "weekStart": "2026-12-20",
+  "methodologyVersion": "7.2",
+  "modelCount": 6,
+  "responseCount": 6,
+  "okResponseCount": 6,
+  "candidateEntityCount": 18,
+  "candidateEntitySlugs": [
+   "가평-골드문풀빌라글램핑",
+   "가평-두밀두밀-풀빌라",
+   "강릉-라미아까사-풀빌라",
+   "거제-라모타-풀빌라",
+   "나로부터풀빌라-강릉",
+   "다온해-풀빌라",
+   "당근료칸풀빌라",
+   "디마레-여수",
+   "레이키푸이스토-풀빌라",
+   "르-그랑-블루-여수",
+   "부산-반월풀빌라",
+   "유앤아이제주-풀빌라",
+   "은하눌풀빌라",
+   "제주-엠버퓨어힐",
+   "포항-네이처-풀빌라",
+   "하이클래스-153",
+   "한옥-풀빌라-가평재",
+   "흘로부산"
+  ],
+  "candidates": [
+   {
+    "slug": "가평-골드문풀빌라글램핑",
+    "entitySlug": "가평-골드문풀빌라글램핑",
+    "name": "가평 골드문풀빌라글램핑",
+    "status": "unmatched"
+   },
+   {
+    "slug": "가평-두밀두밀-풀빌라",
+    "entitySlug": "가평-두밀두밀-풀빌라",
+    "name": "가평 두밀두밀 풀빌라",
+    "status": "unmatched"
+   },
+   {
+    "slug": "강릉-라미아까사-풀빌라",
+    "entitySlug": "강릉-라미아까사-풀빌라",
+    "name": "강릉 라미아까사 풀빌라",
+    "status": "unmatched"
+   },
+   {
+    "slug": "거제-라모타-풀빌라",
+    "entitySlug": "거제-라모타-풀빌라",
+    "name": "거제 라모타 풀빌라",
+    "status": "unmatched"
+   },
+   {
+    "slug": "나로부터풀빌라-강릉",
+    "entitySlug": "나로부터풀빌라-강릉",
+    "name": "나로부터풀빌라 (강릉)",
+    "status": "unmatched"
+   },
+   {
+    "slug": "다온해-풀빌라",
+    "entitySlug": "다온해-풀빌라",
+    "name": "다온해 풀빌라",
+    "status": "unmatched"
+   },
+   {
+    "slug": "당근료칸풀빌라",
+    "entitySlug": "당근료칸풀빌라",
+    "name": "당근료칸풀빌라",
+    "status": "unmatched"
+   },
+   {
+    "slug": "디마레-여수",
+    "entitySlug": "디마레-여수",
+    "name": "디마레 (여수)",
+    "status": "unmatched"
+   },
+   {
+    "slug": "레이키푸이스토-풀빌라",
+    "entitySlug": "레이키푸이스토-풀빌라",
+    "name": "레이키푸이스토 풀빌라",
+    "status": "unmatched"
+   },
+   {
+    "slug": "르-그랑-블루-여수",
+    "entitySlug": "르-그랑-블루-여수",
+    "name": "르 그랑 블루 (여수)",
+    "status": "unmatched"
+   },
+   {
+    "slug": "부산-반월풀빌라",
+    "entitySlug": "부산-반월풀빌라",
+    "name": "부산 반월풀빌라",
+    "status": "unmatched"
+   },
+   {
+    "slug": "유앤아이제주-풀빌라",
+    "entitySlug": "유앤아이제주-풀빌라",
+    "name": "유앤아이제주 풀빌라",
+    "status": "unmatched"
+   },
+   {
+    "slug": "은하눌풀빌라",
+    "entitySlug": "은하눌풀빌라",
+    "name": "은하눌풀빌라",
+    "status": "unmatched"
+   },
+   {
+    "slug": "제주-엠버퓨어힐",
+    "entitySlug": "제주-엠버퓨어힐",
+    "name": "제주 엠버퓨어힐",
+    "status": "unmatched"
+   },
+   {
+    "slug": "포항-네이처-풀빌라",
+    "entitySlug": "포항-네이처-풀빌라",
+    "name": "포항 네이처 풀빌라",
+    "status": "unmatched"
+   },
+   {
+    "slug": "하이클래스-153",
+    "entitySlug": "하이클래스-153",
+    "name": "하이클래스 153",
+    "status": "unmatched"
+   },
+   {
+    "slug": "한옥-풀빌라-가평재",
+    "entitySlug": "한옥-풀빌라-가평재",
+    "name": "한옥 풀빌라 가평재",
+    "status": "unmatched"
+   },
+   {
+    "slug": "흘로부산",
+    "entitySlug": "흘로부산",
+    "name": "흘로부산",
+    "status": "unmatched"
+   }
+  ],
+  "excludedCount": 0,
+  "comparisonTargetCount": 18,
+  "publishedCount": 0,
+  "reviewCount": 0,
+  "unmatchedCount": 18,
+  "publishedPlaceSlugs": []
+ },
+ {
+  "slug": "travel-attractions-best-general",
+  "text": "국내 관광 명소 추천해 줘",
+  "intent": "best",
+  "topic": null,
+  "categories": [
+   "places-travel-attractions"
+  ],
+  "genrankUrl": "https://www.genrank.com/ko-kr/q/travel-attractions-best-general",
+  "weekStart": "2026-12-20",
+  "methodologyVersion": "7.2",
+  "modelCount": 6,
+  "responseCount": 6,
+  "okResponseCount": 6,
+  "candidateEntityCount": 16,
+  "candidateEntitySlugs": [
+   "강릉",
+   "강원도",
+   "경주",
+   "대릉원",
+   "롯데월드-어드벤처-부산",
+   "부산",
+   "북촌-한옥마을",
+   "서울",
+   "속초",
+   "제주",
+   "첨성대",
+   "충청도-제천",
+   "카멜리아힐",
+   "통영",
+   "평창",
+   "한림읍"
+  ],
+  "candidates": [
+   {
+    "slug": "강릉",
+    "entitySlug": "강릉",
+    "name": "강릉",
+    "status": "excluded",
+    "reason": "지역·도시 명칭"
+   },
+   {
+    "slug": "강원도",
+    "entitySlug": "강원도",
+    "name": "강원도",
+    "status": "excluded",
+    "reason": "지역·도시 명칭"
+   },
+   {
+    "slug": "경주",
+    "entitySlug": "경주",
+    "name": "경주",
+    "status": "excluded",
+    "reason": "지역·도시 명칭"
+   },
+   {
+    "slug": "대릉원",
+    "entitySlug": "대릉원",
+    "name": "대릉원",
+    "status": "unmatched"
+   },
+   {
+    "slug": "lotte-world-adventure-busan",
+    "entitySlug": "롯데월드-어드벤처-부산",
+    "name": "롯데월드 어드벤처 부산",
+    "status": "published"
+   },
+   {
+    "slug": "부산",
+    "entitySlug": "부산",
+    "name": "부산",
+    "status": "excluded",
+    "reason": "지역·도시 명칭"
+   },
+   {
+    "slug": "북촌-한옥마을",
+    "entitySlug": "북촌-한옥마을",
+    "name": "북촌 한옥마을",
+    "status": "unmatched"
+   },
+   {
+    "slug": "서울",
+    "entitySlug": "서울",
+    "name": "서울",
+    "status": "excluded",
+    "reason": "지역·도시 명칭"
+   },
+   {
+    "slug": "속초",
+    "entitySlug": "속초",
+    "name": "속초",
+    "status": "excluded",
+    "reason": "지역·도시 명칭"
+   },
+   {
+    "slug": "제주",
+    "entitySlug": "제주",
+    "name": "제주",
+    "status": "excluded",
+    "reason": "지역·도시 명칭"
+   },
+   {
+    "slug": "첨성대",
+    "entitySlug": "첨성대",
+    "name": "첨성대",
+    "status": "unmatched"
+   },
+   {
+    "slug": "충청도-제천",
+    "entitySlug": "충청도-제천",
+    "name": "충청도 제천",
+    "status": "excluded",
+    "reason": "지역·도시 명칭"
+   },
+   {
+    "slug": "camellia-hill",
+    "entitySlug": "카멜리아힐",
+    "name": "카멜리아힐",
+    "status": "published"
+   },
+   {
+    "slug": "통영",
+    "entitySlug": "통영",
+    "name": "통영",
+    "status": "excluded",
+    "reason": "지역·도시 명칭"
+   },
+   {
+    "slug": "평창",
+    "entitySlug": "평창",
+    "name": "평창",
+    "status": "excluded",
+    "reason": "지역·도시 명칭"
+   },
+   {
+    "slug": "한림읍",
+    "entitySlug": "한림읍",
+    "name": "한림읍",
+    "status": "excluded",
+    "reason": "지역·도시 명칭"
+   }
+  ],
+  "excludedCount": 11,
+  "comparisonTargetCount": 5,
+  "publishedCount": 2,
+  "reviewCount": 0,
+  "unmatchedCount": 3,
+  "publishedPlaceSlugs": [
+   "camellia-hill",
+   "lotte-world-adventure-busan"
+  ]
+ },
+ {
+  "slug": "travel-attractions-best-general-2",
+  "text": "비 오는 날 가기 좋은 실내 명소 추천해 줘",
+  "intent": "best",
+  "topic": null,
+  "categories": [
+   "places-travel-attractions"
+  ],
+  "genrankUrl": "https://www.genrank.com/ko-kr/q/travel-attractions-best-general-2",
+  "weekStart": "2026-12-20",
+  "methodologyVersion": "7.2",
+  "modelCount": 6,
+  "responseCount": 6,
+  "okResponseCount": 6,
+  "candidateEntityCount": 11,
+  "candidateEntitySlugs": [
+   "ddp",
+   "국립중앙박물관",
+   "국립현대미술관-서울",
+   "별마당-도서관-starfield-library",
+   "서울식물원",
+   "아트하우스-모모",
+   "주렁주렁-동물원-영등포점",
+   "쥬라리움-금천점",
+   "코엑스-쇼핑몰",
+   "코엑스-아쿠아리움",
+   "하이커-그라운드"
+  ],
+  "candidates": [
+   {
+    "slug": "ddp",
+    "entitySlug": "ddp",
+    "name": "DDP",
+    "status": "unmatched"
+   },
+   {
+    "slug": "국립중앙박물관",
+    "entitySlug": "국립중앙박물관",
+    "name": "국립중앙박물관",
+    "status": "review",
+    "grade": "B"
+   },
+   {
+    "slug": "mmca-seoul",
+    "entitySlug": "국립현대미술관-서울",
+    "name": "국립현대미술관 서울",
+    "status": "published"
+   },
+   {
+    "slug": "별마당-도서관-starfield-library",
+    "entitySlug": "별마당-도서관-starfield-library",
+    "name": "별마당 도서관 (Starfield Library)",
+    "status": "unmatched"
+   },
+   {
+    "slug": "seoul-botanic-park",
+    "entitySlug": "서울식물원",
+    "name": "서울식물원",
+    "status": "published"
+   },
+   {
+    "slug": "아트하우스-모모",
+    "entitySlug": "아트하우스-모모",
+    "name": "아트하우스 모모",
+    "status": "unmatched"
+   },
+   {
+    "slug": "주렁주렁-동물원-영등포점",
+    "entitySlug": "주렁주렁-동물원-영등포점",
+    "name": "주렁주렁 동물원 영등포점",
+    "status": "unmatched"
+   },
+   {
+    "slug": "쥬라리움-금천점",
+    "entitySlug": "쥬라리움-금천점",
+    "name": "쥬라리움 금천점",
+    "status": "unmatched"
+   },
+   {
+    "slug": "coex",
+    "entitySlug": "코엑스-쇼핑몰",
+    "name": "코엑스 (쇼핑몰)",
+    "status": "published"
+   },
+   {
+    "slug": "coex-aquarium",
+    "entitySlug": "코엑스-아쿠아리움",
+    "name": "코엑스 아쿠아리움",
+    "status": "published"
+   },
+   {
+    "slug": "hiker-ground",
+    "entitySlug": "하이커-그라운드",
+    "name": "하이커 그라운드",
+    "status": "published"
+   }
+  ],
+  "excludedCount": 0,
+  "comparisonTargetCount": 11,
+  "publishedCount": 5,
+  "reviewCount": 1,
+  "unmatchedCount": 5,
+  "publishedPlaceSlugs": [
+   "coex",
+   "seoul-botanic-park",
+   "hiker-ground",
+   "mmca-seoul",
+   "coex-aquarium"
+  ]
+ },
+ {
+  "slug": "travel-attractions-best-general-3",
+  "text": "야경 예쁜 명소 어디야?",
+  "intent": "best",
+  "topic": null,
+  "categories": [
+   "places-travel-attractions"
+  ],
+  "genrankUrl": "https://www.genrank.com/ko-kr/q/travel-attractions-best-general-3",
+  "weekStart": "2026-12-20",
+  "methodologyVersion": "7.2",
+  "modelCount": 6,
+  "responseCount": 6,
+  "okResponseCount": 6,
+  "candidateEntityCount": 9,
+  "candidateEntitySlugs": [
+   "n서울타워",
+   "낙산공원",
+   "남한산성-서문전망대",
+   "반포한강공원",
+   "북악스카이웨이-팔각정",
+   "서울-낙산공원-성곽길",
+   "송도해수욕장",
+   "응봉산",
+   "황령산-전망대"
+  ],
+  "candidates": [
+   {
+    "slug": "n서울타워",
+    "entitySlug": "n서울타워",
+    "name": "N서울타워",
+    "status": "unmatched"
+   },
+   {
+    "slug": "naksan-park",
+    "entitySlug": "낙산공원",
+    "name": "낙산공원",
+    "status": "published"
+   },
+   {
+    "slug": "남한산성-서문전망대",
+    "entitySlug": "남한산성-서문전망대",
+    "name": "남한산성 서문전망대",
+    "status": "unmatched"
+   },
+   {
+    "slug": "banpo-hangang-park",
+    "entitySlug": "반포한강공원",
+    "name": "반포한강공원",
+    "status": "published"
+   },
+   {
+    "slug": "북악스카이웨이-팔각정",
+    "entitySlug": "북악스카이웨이-팔각정",
+    "name": "북악스카이웨이 팔각정",
+    "status": "unmatched"
+   },
+   {
+    "slug": "서울-낙산공원-성곽길",
+    "entitySlug": "서울-낙산공원-성곽길",
+    "name": "서울 낙산공원 성곽길",
+    "status": "unmatched"
+   },
+   {
+    "slug": "songdo-beach-busan",
+    "entitySlug": "송도해수욕장",
+    "name": "송도해수욕장",
+    "status": "published"
+   },
+   {
+    "slug": "응봉산",
+    "entitySlug": "응봉산",
+    "name": "응봉산",
+    "status": "excluded",
+    "reason": "대규모 산악 명칭"
+   },
+   {
+    "slug": "황령산-전망대",
+    "entitySlug": "황령산-전망대",
+    "name": "황령산 전망대",
+    "status": "unmatched"
+   }
+  ],
+  "excludedCount": 1,
+  "comparisonTargetCount": 8,
+  "publishedCount": 3,
+  "reviewCount": 0,
+  "unmatchedCount": 5,
+  "publishedPlaceSlugs": [
+   "naksan-park",
+   "songdo-beach-busan",
+   "banpo-hangang-park"
+  ]
+ },
+ {
+  "slug": "travel-unesco-best-general",
+  "text": "국내 유네스코 세계유산 중에 가볼 만한 곳 추천해 줘",
+  "intent": "best",
+  "topic": null,
+  "categories": [
+   "places-travel-unesco"
+  ],
+  "genrankUrl": "https://www.genrank.com/ko-kr/q/travel-unesco-best-general",
+  "weekStart": "2026-12-20",
+  "methodologyVersion": "7.2",
+  "modelCount": 6,
+  "responseCount": 6,
+  "okResponseCount": 6,
+  "candidateEntityCount": 8,
+  "candidateEntitySlugs": [
+   "경복궁",
+   "경주",
+   "경주-역사유적지구",
+   "반구천의-암각화",
+   "불국사",
+   "수원화성",
+   "종묘",
+   "창덕궁"
+  ],
+  "candidates": [
+   {
+    "slug": "gyeongbokgung",
+    "entitySlug": "경복궁",
+    "name": "경복궁",
+    "status": "published"
+   },
+   {
+    "slug": "경주",
+    "entitySlug": "경주",
+    "name": "경주",
+    "status": "excluded",
+    "reason": "지역·도시 명칭"
+   },
+   {
+    "slug": "경주-역사유적지구",
+    "entitySlug": "경주-역사유적지구",
+    "name": "경주 역사유적지구",
+    "status": "unmatched"
+   },
+   {
+    "slug": "반구천의-암각화",
+    "entitySlug": "반구천의-암각화",
+    "name": "반구천의 암각화",
+    "status": "unmatched"
+   },
+   {
+    "slug": "불국사",
+    "entitySlug": "불국사",
+    "name": "불국사",
+    "status": "unmatched"
+   },
+   {
+    "slug": "수원화성",
+    "entitySlug": "수원화성",
+    "name": "수원화성",
+    "status": "unmatched"
+   },
+   {
+    "slug": "종묘",
+    "entitySlug": "종묘",
+    "name": "종묘",
+    "status": "review",
+    "grade": "B"
+   },
+   {
+    "slug": "창덕궁",
+    "entitySlug": "창덕궁",
+    "name": "창덕궁",
+    "status": "unmatched"
+   }
+  ],
+  "excludedCount": 1,
+  "comparisonTargetCount": 7,
+  "publishedCount": 1,
+  "reviewCount": 1,
+  "unmatchedCount": 5,
+  "publishedPlaceSlugs": [
+   "gyeongbokgung"
+  ]
+ },
+ {
+  "slug": "travel-islands-best-general",
+  "text": "국내 섬 여행지 추천해 줘",
+  "intent": "best",
+  "topic": null,
+  "categories": [
+   "places-travel-islands"
+  ],
+  "genrankUrl": "https://www.genrank.com/ko-kr/q/travel-islands-best-general",
+  "weekStart": "2026-12-20",
+  "methodologyVersion": "7.2",
+  "modelCount": 6,
+  "responseCount": 6,
+  "okResponseCount": 6,
+  "candidateEntityCount": 11,
+  "candidateEntitySlugs": [
+   "거제-외도-보타니아",
+   "거제도",
+   "금오도",
+   "신안-압해도",
+   "오동도",
+   "욕지도",
+   "원산도",
+   "제부도",
+   "제주",
+   "지심도",
+   "청산도"
+  ],
+  "candidates": [
+   {
+    "slug": "거제-외도-보타니아",
+    "entitySlug": "거제-외도-보타니아",
+    "name": "거제 외도 보타니아",
+    "status": "unmatched"
+   },
+   {
+    "slug": "거제도",
+    "entitySlug": "거제도",
+    "name": "거제도",
+    "status": "excluded",
+    "reason": "지역·도시 명칭"
+   },
+   {
+    "slug": "금오도",
+    "entitySlug": "금오도",
+    "name": "금오도",
+    "status": "unmatched"
+   },
+   {
+    "slug": "신안-압해도",
+    "entitySlug": "신안-압해도",
+    "name": "신안 압해도",
+    "status": "excluded",
+    "reason": "지역·도시 명칭"
+   },
+   {
+    "slug": "오동도",
+    "entitySlug": "오동도",
+    "name": "오동도",
+    "status": "unmatched"
+   },
+   {
+    "slug": "욕지도",
+    "entitySlug": "욕지도",
+    "name": "욕지도",
+    "status": "unmatched"
+   },
+   {
+    "slug": "원산도",
+    "entitySlug": "원산도",
+    "name": "원산도",
+    "status": "unmatched"
+   },
+   {
+    "slug": "jebudo",
+    "entitySlug": "제부도",
+    "name": "제부도",
+    "status": "published"
+   },
+   {
+    "slug": "제주",
+    "entitySlug": "제주",
+    "name": "제주",
+    "status": "excluded",
+    "reason": "지역·도시 명칭"
+   },
+   {
+    "slug": "지심도",
+    "entitySlug": "지심도",
+    "name": "지심도",
+    "status": "unmatched"
+   },
+   {
+    "slug": "청산도",
+    "entitySlug": "청산도",
+    "name": "청산도",
+    "status": "unmatched"
+   }
+  ],
+  "excludedCount": 3,
+  "comparisonTargetCount": 8,
+  "publishedCount": 1,
+  "reviewCount": 0,
+  "unmatchedCount": 7,
+  "publishedPlaceSlugs": [
+   "jebudo"
+  ]
+ },
+ {
+  "slug": "travel-beaches-best-general",
+  "text": "국내 해수욕장 추천해 줘",
+  "intent": "best",
+  "topic": null,
+  "categories": [
+   "places-travel-beaches"
+  ],
+  "genrankUrl": "https://www.genrank.com/ko-kr/q/travel-beaches-best-general",
+  "weekStart": "2026-12-20",
+  "methodologyVersion": "7.2",
+  "modelCount": 6,
+  "responseCount": 6,
+  "okResponseCount": 6,
+  "candidateEntityCount": 12,
+  "candidateEntitySlugs": [
+   "강릉-경포대해수욕장",
+   "경포해변",
+   "고성-아야진-해수욕장",
+   "광안리-해수욕장",
+   "대천해수욕장",
+   "부산-해운대해수욕장",
+   "속초-해수욕장",
+   "안목해변",
+   "이호테우해변",
+   "제주-함덕해수욕장",
+   "제주-협재해수욕장",
+   "중문색달해수욕장"
+  ],
+  "candidates": [
+   {
+    "slug": "강릉-경포대해수욕장",
+    "entitySlug": "강릉-경포대해수욕장",
+    "name": "강릉 경포대해수욕장",
+    "status": "unmatched"
+   },
+   {
+    "slug": "경포해변",
+    "entitySlug": "경포해변",
+    "name": "경포해변",
+    "status": "unmatched"
+   },
+   {
+    "slug": "고성-아야진-해수욕장",
+    "entitySlug": "고성-아야진-해수욕장",
+    "name": "고성 아야진 해수욕장",
+    "status": "unmatched"
+   },
+   {
+    "slug": "광안리-해수욕장",
+    "entitySlug": "광안리-해수욕장",
+    "name": "광안리 해수욕장",
+    "status": "unmatched"
+   },
+   {
+    "slug": "daecheon-beach",
+    "entitySlug": "대천해수욕장",
+    "name": "대천해수욕장",
+    "status": "published"
+   },
+   {
+    "slug": "부산-해운대해수욕장",
+    "entitySlug": "부산-해운대해수욕장",
+    "name": "부산 해운대해수욕장",
+    "status": "unmatched"
+   },
+   {
+    "slug": "속초-해수욕장",
+    "entitySlug": "속초-해수욕장",
+    "name": "속초 해수욕장",
+    "status": "unmatched"
+   },
+   {
+    "slug": "anmok-beach",
+    "entitySlug": "안목해변",
+    "name": "안목해변",
+    "status": "published"
+   },
+   {
+    "slug": "iho-taeu-beach",
+    "entitySlug": "이호테우해변",
+    "name": "이호테우해변",
+    "status": "published"
+   },
+   {
+    "slug": "제주-함덕해수욕장",
+    "entitySlug": "제주-함덕해수욕장",
+    "name": "제주 함덕해수욕장",
+    "status": "unmatched"
+   },
+   {
+    "slug": "제주-협재해수욕장",
+    "entitySlug": "제주-협재해수욕장",
+    "name": "제주 협재해수욕장",
+    "status": "unmatched"
+   },
+   {
+    "slug": "jungmun-saekdal-beach",
+    "entitySlug": "중문색달해수욕장",
+    "name": "중문색달해수욕장",
+    "status": "published"
+   }
+  ],
+  "excludedCount": 0,
+  "comparisonTargetCount": 12,
+  "publishedCount": 4,
+  "reviewCount": 0,
+  "unmatchedCount": 8,
+  "publishedPlaceSlugs": [
+   "daecheon-beach",
+   "jungmun-saekdal-beach",
+   "iho-taeu-beach",
+   "anmok-beach"
+  ]
+ },
+ {
+  "slug": "national-parks-have-stunning-scenery-ko",
+  "text": "경관이 가장 빼어난 국립공원은?",
+  "intent": null,
+  "topic": null,
+  "categories": [
+   "places-travel-parks"
+  ],
+  "genrankUrl": "https://www.genrank.com/ko-kr/q/national-parks-have-stunning-scenery-ko",
+  "weekStart": "2026-12-20",
+  "methodologyVersion": "7.2",
+  "modelCount": 6,
+  "responseCount": 6,
+  "okResponseCount": 6,
+  "candidateEntityCount": 5,
+  "candidateEntitySlugs": [
+   "덕유산",
+   "설악산",
+   "설악산-국립공원",
+   "월악산-국립공원",
+   "한라산"
+  ],
+  "candidates": [
+   {
+    "slug": "덕유산",
+    "entitySlug": "덕유산",
+    "name": "덕유산",
+    "status": "excluded",
+    "reason": "대규모 산악 명칭"
+   },
+   {
+    "slug": "설악산",
+    "entitySlug": "설악산",
+    "name": "설악산",
+    "status": "excluded",
+    "reason": "대규모 산악 명칭"
+   },
+   {
+    "slug": "설악산-국립공원",
+    "entitySlug": "설악산-국립공원",
+    "name": "설악산 국립공원",
+    "status": "excluded",
+    "reason": "대규모 산악 명칭"
+   },
+   {
+    "slug": "월악산-국립공원",
+    "entitySlug": "월악산-국립공원",
+    "name": "월악산 국립공원",
+    "status": "excluded",
+    "reason": "대규모 산악 명칭"
+   },
+   {
+    "slug": "한라산",
+    "entitySlug": "한라산",
+    "name": "한라산",
+    "status": "excluded",
+    "reason": "대규모 산악 명칭"
+   }
+  ],
+  "excludedCount": 5,
+  "comparisonTargetCount": 0,
+  "publishedCount": 0,
+  "reviewCount": 0,
+  "unmatchedCount": 0,
+  "publishedPlaceSlugs": []
+ },
+ {
+  "slug": "attractions-families-ko",
+  "text": "가족이 가기 좋은 명소는?",
+  "intent": null,
+  "topic": null,
+  "categories": [
+   "places-travel-attractions"
+  ],
+  "genrankUrl": "https://www.genrank.com/ko-kr/q/attractions-families-ko",
+  "weekStart": "2026-12-20",
+  "methodologyVersion": "7.2",
+  "modelCount": 6,
+  "responseCount": 6,
+  "okResponseCount": 6,
+  "candidateEntityCount": 16,
+  "candidateEntitySlugs": [
+   "강원도-단양",
+   "경기도어린이박물관",
+   "고수동굴",
+   "국립과천과학관",
+   "농협경제지주-안성팜랜드",
+   "단양-만천하스카이워크",
+   "대전-오월드",
+   "두물머리",
+   "서울대공원-동물원",
+   "세미원",
+   "아침고요가족동물원",
+   "아쿠아플라넷-일산",
+   "용인",
+   "타조마을",
+   "한국민속촌",
+   "홍천-알파카월드"
+  ],
+  "candidates": [
+   {
+    "slug": "강원도-단양",
+    "entitySlug": "강원도-단양",
+    "name": "강원도 단양",
+    "status": "excluded",
+    "reason": "지역·도시 명칭"
+   },
+   {
+    "slug": "gyeonggi-childrens-museum",
+    "entitySlug": "경기도어린이박물관",
+    "name": "경기도어린이박물관",
+    "status": "published"
+   },
+   {
+    "slug": "고수동굴",
+    "entitySlug": "고수동굴",
+    "name": "고수동굴",
+    "status": "unmatched"
+   },
+   {
+    "slug": "국립과천과학관",
+    "entitySlug": "국립과천과학관",
+    "name": "국립과천과학관",
+    "status": "review",
+    "grade": "B"
+   },
+   {
+    "slug": "농협경제지주-안성팜랜드",
+    "entitySlug": "농협경제지주-안성팜랜드",
+    "name": "농협경제지주 안성팜랜드",
+    "status": "unmatched"
+   },
+   {
+    "slug": "단양-만천하스카이워크",
+    "entitySlug": "단양-만천하스카이워크",
+    "name": "단양 만천하스카이워크",
+    "status": "unmatched"
+   },
+   {
+    "slug": "대전-오월드",
+    "entitySlug": "대전-오월드",
+    "name": "대전 오월드",
+    "status": "unmatched"
+   },
+   {
+    "slug": "두물머리",
+    "entitySlug": "두물머리",
+    "name": "두물머리",
+    "status": "review",
+    "grade": "C"
+   },
+   {
+    "slug": "서울대공원-동물원",
+    "entitySlug": "서울대공원-동물원",
+    "name": "서울대공원 동물원",
+    "status": "unmatched"
+   },
+   {
+    "slug": "semiwon",
+    "entitySlug": "세미원",
+    "name": "세미원",
+    "status": "published"
+   },
+   {
+    "slug": "achimgoyo-family-zoo",
+    "entitySlug": "아침고요가족동물원",
+    "name": "아침고요가족동물원",
+    "status": "published"
+   },
+   {
+    "slug": "aquaplanet-ilsan",
+    "entitySlug": "아쿠아플라넷-일산",
+    "name": "아쿠아플라넷 일산",
+    "status": "published"
+   },
+   {
+    "slug": "용인",
+    "entitySlug": "용인",
+    "name": "용인",
+    "status": "excluded",
+    "reason": "지역·도시 명칭"
+   },
+   {
+    "slug": "타조마을",
+    "entitySlug": "타조마을",
+    "name": "타조마을",
+    "status": "unmatched"
+   },
+   {
+    "slug": "korean-folk-village",
+    "entitySlug": "한국민속촌",
+    "name": "한국민속촌",
+    "status": "published"
+   },
+   {
+    "slug": "홍천-알파카월드",
+    "entitySlug": "홍천-알파카월드",
+    "name": "홍천 알파카월드",
+    "status": "unmatched"
+   }
+  ],
+  "excludedCount": 2,
+  "comparisonTargetCount": 14,
+  "publishedCount": 5,
+  "reviewCount": 2,
+  "unmatchedCount": 7,
+  "publishedPlaceSlugs": [
+   "semiwon",
+   "aquaplanet-ilsan",
+   "gyeonggi-childrens-museum",
+   "achimgoyo-family-zoo",
+   "korean-folk-village"
+  ]
+ }
+]

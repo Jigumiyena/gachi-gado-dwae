@@ -1,0 +1,26 @@
+# dependencies & build output
+node_modules/
+dist/
+.astro/
+.cache/
+
+# secrets and raw private data — never commit
+.env
+.env.*
+!.env.example
+*.local
+
+# 공개 저장소 제외 — 검수·운영 내부 자료 (GPT 89회차 P1-17 · 로컬 파일은 삭제하지 않는다)
+data/raw/
+data/review/
+review/
+preview/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+
+# Python cache
+__pycache__/
+*.pyc

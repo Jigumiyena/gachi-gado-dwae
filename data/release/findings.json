@@ -1,0 +1,214 @@
+{
+ "schemaVersion": 2,
+ "weekStart": "2026-12-20",
+ "methodologyVersion": "7.2",
+ "findings": [
+  {
+   "id": "entrance-coverage",
+   "title": "출입구 안내 확인율",
+   "numerator": 26,
+   "denominator": 132,
+   "scope": "국내 여행지 후보 132곳 전체",
+   "short": "출입구 안내를 찾은 곳",
+   "sentence": "AI 답변에 등장한 국내 여행지 후보 132곳 중, 이번 대조에서 출입구 안내를 확인한 곳은 26곳이었습니다.",
+   "extra": "나머지 106곳은 같은 장소인지 확인하지 못했거나 관련 안내를 확인하지 못한 경우입니다. 실제 접근 가능 여부와는 다를 수 있습니다.",
+   "definition": "대상(분모): 선정 질문 13개의 유효 AI 답변에서 role=answer, rank 1~3인 국내 개별 장소(중복 제거, 제외 규칙 적용 후 132곳). 분자: 그중 한국관광공사 무장애 여행 정보의 출입구(exit) 문구가 확인된 공개 장소.",
+   "breakdown": [
+    {
+     "label": "국내 여행지 후보",
+     "count": 132
+    },
+    {
+     "label": "동일 시설 자동 매칭(공개)",
+     "count": 30
+    },
+    {
+     "label": "출입구 안내 확인",
+     "count": 26
+    },
+    {
+     "label": "매칭됐지만 출입구 안내 미확인",
+     "count": 4
+    },
+    {
+     "label": "자동 공개 기준 미충족",
+     "count": 102
+    }
+   ],
+   "placeSlugs": [
+    "naksan-park",
+    "legoland-korea-resort",
+    "lotte-resort-sokcho",
+    "mona-yongpyong",
+    "coex",
+    "lakai-sandpine",
+    "songdo-beach-busan",
+    "seoul-botanic-park",
+    "semiwon",
+    "aquaplanet-ilsan",
+    "kensington-hotel-pyeongchang",
+    "hiker-ground",
+    "gyeonggi-childrens-museum",
+    "mmca-seoul",
+    "oak-valley",
+    "iho-taeu-beach",
+    "jebudo",
+    "camellia-hill",
+    "solbeach-samcheok",
+    "coex-aquarium",
+    "gyeongbokgung",
+    "lotte-world-adventure-busan",
+    "lotte-hotel-world",
+    "achimgoyo-family-zoo",
+    "anmok-beach",
+    "korean-folk-village"
+   ]
+  },
+  {
+   "id": "rental-route-gap",
+   "title": "휠체어 대여 안내와 출입구·접근로 조건",
+   "numerator": 8,
+   "denominator": 20,
+   "scope": "공개 장소 중 휠체어 대여 안내가 있는 20곳",
+   "short": "대여 안내가 있어도 출입구·접근로를 더 확인해야 한 곳",
+   "sentence": "휠체어 대여 안내가 있는 20곳 중 8곳은 출입구 또는 접근 경로에 조건이 있거나 관련 안내가 부족했습니다.",
+   "extra": "대여 안내만으로 실제 이동 경로 전체를 판단하기는 어렵습니다. 이동 경로 항목은 출입구까지의 접근로 안내이며, 내부 이동은 별도 확인이 필요합니다.",
+   "definition": "대상(분모): 공개 장소 중 무장애 자료의 휠체어(wheelchair) 항목에 '대여'가 적힌 곳. 분자: 그중 출입구(exit) 또는 접근로(route)가 '접근 가능'으로 명시되지 않은 곳(조건부 포함).",
+   "breakdown": [],
+   "placeSlugs": [
+    "mona-yongpyong",
+    "daecheon-beach",
+    "semiwon",
+    "banpo-hangang-park",
+    "paradise-city",
+    "mmca-seoul",
+    "camellia-hill",
+    "gyeongbokgung"
+   ]
+  },
+  {
+   "id": "stroller-rental-gap",
+   "title": "유모차를 빌릴 수 있어도, 어디까지 갈 수 있는지는 따로 확인해야 했어요",
+   "numerator": 18,
+   "denominator": 18,
+   "scope": "공개 장소 중 유모차 대여 안내가 있는 18곳",
+   "short": "유모차 대여 안내는 있지만 '접근로' 항목에 통행 조건이 별도로 적혀 있지 않은 곳",
+   "sentence": "유모차 대여 안내가 있는 18곳 모두에서 공공자료의 '접근로' 항목에 유모차 통행 조건이 별도로 명시되지 않았습니다.",
+   "extra": "이 수치는 공공자료의 '접근로'(route) 항목만 검사한 결과입니다. 엘리베이터 등 다른 항목에는 일부 유모차 이동 정보가 있을 수 있습니다(예: 아쿠아플라넷 일산 엘리베이터 안내 ‘유모차, 휠체어 이동 가능’). 유모차를 접지 않고 이동할 수 있는 구간과 실제 통행 가능 여부는 방문 전에 확인해 주세요.",
+   "definition": "대상(분모): 공개 장소 중 무장애 자료의 유모차(stroller) 항목에 '대여'가 적힌 곳. 분자: 그중 유모차 전용 통행(strollerRoute) 상태가 unknown인 곳 — 즉 무장애 자료의 '접근로'(route) 문구에 '유모차'가 별도로 명시되지 않은 곳. strollerRoute는 route 문구에 '유모차'가 실제로 적힌 경우에만 채워지며, conditional(조건부 통행)과 no(통행 제한)는 unknown과 구분해 따로 집계한다.",
+   "breakdown": [
+    {
+     "label": "유모차 대여 안내 있음",
+     "count": 18
+    },
+    {
+     "label": "그중 '대여 가능'이 명시적으로 확인된 곳",
+     "count": 17
+    },
+    {
+     "label": "대여 관련 표현만 있는 곳",
+     "count": 1
+    },
+    {
+     "label": "유모차 통행 조건이 '접근로' 항목에 별도 명시된 곳",
+     "count": 0
+    },
+    {
+     "label": "유모차 통행 조건 미확인(unknown)인 곳",
+     "count": 18
+    }
+   ],
+   "placeSlugs": [
+    "legoland-korea-resort",
+    "coex",
+    "seoul-botanic-park",
+    "semiwon",
+    "aquaplanet-ilsan",
+    "kensington-hotel-pyeongchang",
+    "banpo-hangang-park",
+    "gyeonggi-childrens-museum",
+    "mmca-seoul",
+    "oak-valley",
+    "camellia-hill",
+    "solbeach-samcheok",
+    "coex-aquarium",
+    "gyeongbokgung",
+    "lotte-world-adventure-busan",
+    "lotte-hotel-world",
+    "achimgoyo-family-zoo",
+    "korean-folk-village"
+   ]
+  },
+  {
+   "id": "pet-conditions",
+   "title": "반려견 동반 조건",
+   "numerator": 7,
+   "denominator": 7,
+   "scope": "공개 장소 중 반려동물 동반 자료가 확인된 7곳",
+   "short": "반려견 동반 자료에 별도 조건이 적힌 곳",
+   "sentence": "이번에 반려동물 동반 자료를 확인한 7곳 모두에 이용 구역이나 동반 조건이 따로 적혀 있었습니다.",
+   "extra": "공개 장소 30곳 중 반려동물 동반 데이터로 대조된 곳은 이 7곳뿐입니다. 동반 가능 구역, 체중 제한, 목줄과 입마개, 등록 필요 여부, 계절에 따른 제한 등이 적혀 있습니다. 이 결과를 전국 반려견 동반 여행지 전체로 확대 해석하지 마세요.",
+   "definition": "대상(분모): 공개 장소 중 한국관광공사 반려동물 동반여행 자료(detailPetTour2)가 확인된 곳. 분자: 동반 가능 구역이 일부이거나 체중·견종·준비물 등 조건이 적힌 곳.",
+   "breakdown": [],
+   "placeSlugs": [
+    "naksan-park",
+    "daecheon-beach",
+    "songdo-beach-busan",
+    "seoul-botanic-park",
+    "iho-taeu-beach",
+    "camellia-hill",
+    "anmok-beach"
+   ]
+  },
+  {
+   "id": "ai-context-gap",
+   "title": "비 오는 날 추천받은 여행지, 반려견과 실내에 들어갈 수 있을까요?",
+   "questionSlug": "travel-attractions-best-general-2",
+   "companion": "dog",
+   "caseSlug": "seoul-botanic-park",
+   "numerator": 1,
+   "denominator": 1,
+   "scope": "‘비 오는 날 가기 좋은 실내 명소 추천해 줘’ 질문의 공개 장소 5곳 중 반려견 동반 자료가 확인된 1곳",
+   "short": "AI가 비 오는 날 실내 명소로 추천한 곳의 반려견 동반 조건",
+   "sentence": "‘비 오는 날 가기 좋은 실내 명소 추천해 줘’ 질문의 공개 장소 5곳 중 반려견 동반 자료가 확인된 곳은 1곳(서울식물원)이고, 공공자료에는 ‘실내 및 온실주제원은 동반이 제한돼요.’라고 안내되어 있습니다.",
+   "extra": "서울식물원은 비 오는 날 방문할 실내 여행지를 묻는 AI 답변에 등장했습니다. 그런데 한국관광공사의 반려동물 동반 자료에는 실내와 온실주제원 동반 제한이 안내돼 있습니다. 비를 피하려는 일정이라면 방문 전에 반려견과 함께 이용할 수 있는 구역을 먼저 확인해야 합니다. 원래 질문에는 반려견이라는 조건이 없었기 때문에 AI 답변 자체를 오류라고 단정하지 않습니다. 사용자의 추가 조건이 결합되었을 때 추천의 실용성이 달라질 수 있다는 점을 보여드립니다. 나머지 공개 장소 4곳은 이번 반려동물 동반 자료에서 같은 시설을 확인하지 못했습니다.",
+   "definition": "대상(분모): ‘비 오는 날 가기 좋은 실내 명소 추천해 줘’ 질문의 공개 장소 중 한국관광공사 반려동물 동반여행 자료(detailPetTour2)로 동반 조건이 확인된 곳. 분자: 그중 공공자료에 실내·온실 등 실내 구역 동반 제한이 명시된 곳. AI 답변 자체의 오류가 아니라, 추가 조건(반려견 동반)이 결합되었을 때 이용 조건을 다시 확인해야 함을 보여 주는 사례다.",
+   "case": {
+    "badgeLabel": "서울식물원 사례",
+    "lead": "비를 피하려고 추천받은 서울식물원 — 반려견의 실내 및 온실주제원 동반은 제한돼요.",
+    "points": [
+     {
+      "label": "AI 추천",
+      "text": "서울식물원은 비 오는 날 가기 좋은 실내 명소를 묻는 AI 답변에 등장했어요."
+     },
+     {
+      "label": "공공자료",
+      "text": "한국관광공사의 반려동물 동반 자료에는 ‘실내 및 온실주제원은 동반이 제한돼요.’라고 안내돼 있어요."
+     },
+     {
+      "label": "방문 전 행동",
+      "text": "비를 피하려는 일정이라면 방문 전에 반려견과 함께 이용할 수 있는 구역을 먼저 확인해 보세요."
+     }
+    ],
+    "note": "원래 질문에는 반려견이라는 조건이 없었기 때문에 AI 답변 자체를 오류라고 단정하지 않습니다. 사용자의 추가 조건이 결합되었을 때 추천의 실용성이 달라질 수 있다는 점을 보여드립니다. 이 질문에서 공개한 장소 5곳 중 반려견 자료를 확인한 곳은 서울식물원 1곳이에요. 다른 4곳의 동반 가능 여부는 판단하지 않았어요."
+   },
+   "breakdown": [
+    {
+     "label": "‘비 오는 날’ 질문 공개 장소",
+     "count": 5
+    },
+    {
+     "label": "반려견 동반 자료 확인",
+     "count": 1
+    },
+    {
+     "label": "실내·온실주제원 동반 제한 확인",
+     "count": 1
+    }
+   ],
+   "placeSlugs": [
+    "seoul-botanic-park"
+   ]
+  }
+ ]
+}

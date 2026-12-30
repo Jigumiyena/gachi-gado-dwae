@@ -1,0 +1,103 @@
+{
+ "schemaVersion": 2,
+ "language": "ko",
+ "scope": "national",
+ "weekStart": "2026-12-20",
+ "methodologyVersion": "7.2",
+ "runId": "28667522-4104-43ce-851a-42b1b7158589",
+ "runStatus": "completed",
+ "generatedAt": "2026-12-26T07:07:29.864Z",
+ "collectedAt": "2026-12-26T16:19:53+09:00",
+ "reviewedAt": null,
+ "reviewState": "auto_match_only",
+ "nextVerificationDate": "2026-12-28",
+ "selectedQuestionSlugs": [
+  "accommodations-best-family-resort",
+  "accommodations-best-family-resort-2",
+  "accommodations-best-pet-friendly",
+  "accommodations-best-hanok-stay",
+  "accommodations-best-pool-villa",
+  "travel-attractions-best-general",
+  "travel-attractions-best-general-2",
+  "travel-attractions-best-general-3",
+  "travel-unesco-best-general",
+  "travel-islands-best-general",
+  "travel-beaches-best-general",
+  "national-parks-have-stunning-scenery-ko",
+  "attractions-families-ko"
+ ],
+ "completedQuestionCount": 13,
+ "validResponseCount": 78,
+ "modelCount": 6,
+ "models": [
+  {
+   "modelId": "anthropic/claude-haiku-5.5",
+   "name": "Claude Haiku 5.5",
+   "provider": "Anthropic",
+   "weight": 0.19
+  },
+  {
+   "modelId": "google/gemini-3.5-flash-lite",
+   "name": "Gemini 3.5 Flash-Lite",
+   "provider": "Google",
+   "weight": 0.16
+  },
+  {
+   "modelId": "openai/gpt-6-luna",
+   "name": "GPT-6 Luna",
+   "provider": "OpenAI",
+   "weight": 0.25
+  },
+  {
+   "modelId": "serpapi/google-ai-overview",
+   "name": "Google AI Overviews",
+   "provider": "Google",
+   "weight": 0.09
+  },
+  {
+   "modelId": "serpapi/naver-ai-mode",
+   "name": "Naver AI Tab",
+   "provider": "Naver",
+   "weight": 0.08
+  },
+  {
+   "modelId": "serpapi/naver-ai-overview",
+   "name": "Naver AI Briefing",
+   "provider": "Naver",
+   "weight": 0.23
+  }
+ ],
+ "selection": {
+  "rankMin": 1,
+  "rankMax": 3,
+  "role": "answer",
+  "language": "ko",
+  "source": "GET /api/v2/questions/results (bulk, week pinned by response check)"
+ },
+ "counts": {
+  "rawRank13EntityMentions": 207,
+  "uniqueEntities": 156,
+  "excludedByRule": 24,
+  "domesticCandidates": 132,
+  "gradeA": 30,
+  "gradeB": 3,
+  "gradeC": 2,
+  "gradeD": 97,
+  "publishedPlaces": 30,
+  "petMatchedPlaces": 7,
+  "strollerRentalPlaces": 18
+ },
+ "tour": {
+  "withService": "KorWithService2",
+  "petService": "KorPetTourService2",
+  "fetchedAt": "2026-12-26T16:19:53+09:00",
+  "detailCalls": 80,
+  "searchCalls": 264
+ },
+ "quota": {
+  "genrankConsumedTodayBulkHeader": 25,
+  "totalReported": 159,
+  "note": "일괄 질문 호출 직후 X-Quota-Remaining 헤더 기준과 후속 엔티티 조회까지 포함한 최종 보고 수치를 구분한다."
+ },
+ "judgmentNote": "자료 확인은 해당 항목이 공공자료에 기재되어 있다는 뜻이며, 시설 전체의 이용 가능성이나 방문 당일의 운영 상태를 보증하지 않습니다."
+}

@@ -1,0 +1,155 @@
+---
+import Base from "../layouts/Base.astro";
+import Badge from "../components/Badge.astro";
+import { findings, placeBySlug, snapshot } from "../lib/data";
+import { COMPANION_LABEL, COMPANIONS, regionLabel, weekLabel } from "../lib/format";
+import { placePath, questionUrl, withBase } from "../lib/links";
+
+const strollerGap = findings.find((f) => f.id === "stroller-rental-gap")!;
+const aiGap = findings.find((f) => f.id === "ai-context-gap")!;
+const aiPlace = placeBySlug.get(aiGap.caseSlug ?? "seoul-botanic-park")!;
+const aiCompanion = aiGap.companion ?? "dog";
+const aiInquiry = aiPlace.assessments[aiCompanion].inquiry;
+const desc = `GenRank.com AI 추천 국내 여행지 후보 ${snapshot.counts.domesticCandidates}곳을 한국관광공사 무장애·반려동물 자료와 대조해 찾은 다섯 가지 사실. 출입구 안내 확인율, 휠체어 대여와 출입구·접근로 조건, 유모차 대여와 '접근로' 항목의 공백, 반려견 동반 조건, 그리고 비 오는 날 실내 명소로 추천된 서울식물원과 반려견 동반 조건의 차이.`;
+---
+<Base
+  title="AI 추천 여행지에서 찾은 것 — 출입구·접근로·반려견 조건 | 같이 가도 돼?"
+  description={desc}
+  ogPath="/og/findings.png"
+>
+  <p class="data-date">{weekLabel(snapshot.weekStart)} 측정 · 한국어 지수 · v{snapshot.methodologyVersion}</p>
+  <h1>AI 추천 여행지에서 찾은 것</h1>
+  <p>
+    선정한 국내 여행 질문 {snapshot.selectedQuestionSlugs.length}개의 유효 AI 답변에서 상위 3위 안에 오른 고유 후보 {snapshot.counts.uniqueEntities}곳 중,
+    지역명·브랜드 등 제외 대상 {snapshot.counts.excludedByRule}곳을 뺀 국내 여행지 후보 <strong>{snapshot.counts.domesticCandidates}곳</strong>을 한국관광공사 자료와 대조했습니다.
+    아래 숫자는 모두 실제 응답에서 자동 계산한 값입니다. <strong>발견마다 분모가 다르며, 각 발견 아래에 분모 범위를 적었습니다.</strong>
+  </p>
+
+  {findings.map((f) => (
+    f.case ? (
+      <section id={f.id} class="prose finding finding-case" style="margin-top:28px">
+        <p class="case-badge">{f.case.badgeLabel}</p>
+        <h2>{f.title}</h2>
+        <p class="case-lead">{f.case.lead}</p>
+        <ul class="case-points">
+          {f.case.points.map((pt) => (
+            <li><span class="case-points__label">{pt.label}</span><span class="case-points__text">{pt.text}</span></li>
+          ))}
+        </ul>
+        <p class="case-note">{f.case.note}</p>
+        <p class="small"><strong>분모 범위</strong> — {f.scope}</p>
+        {f.breakdown.length > 0 && (
+          <table>
+            <thead><tr><th>대조 단계</th><th>장소 수</th></tr></thead>
+            <tbody>
+              {f.breakdown.map((b) => (
+                <tr><td>{b.label}</td><td>{b.count}</td></tr>
+              ))}
+              <tr><td><strong>확인 비율</strong> (실내 제한 확인 / 반려견 자료 확인)</td><td><strong>{f.numerator} / {f.denominator}</strong></td></tr>
+            </tbody>
+          </table>
+        )}
+        <p class="small"><strong>계산 정의</strong> — {f.definition}</p>
+        {f.questionSlug && (
+          <div class="case-actions" data-case-actions>
+            <div class="actions-secondary">
+              <a class="btn-secondary" href={questionUrl(f.questionSlug)} target="_blank" rel="noopener">AI 추천 질문 원문 보기</a>
+              <a class="btn-secondary" href={`${placePath(aiPlace.slug)}?with=${aiCompanion}#evidence-pet`}>반려견 동반 근거 보기</a>
+              <button type="button" class="btn-secondary" data-copy-inquiry data-inquiry={aiInquiry}>방문 전 문의 문장 복사</button>
+            </div>
+            <p class="copy-status" role="status" aria-live="polite" data-copy-status></p>
+            <details class="case-inquiry" data-case-inquiry>
+              <summary>문의 원문 보기 · 길게 눌러 직접 복사</summary>
+              <p data-inquiry-text>{aiInquiry}</p>
+            </details>
+          </div>
+        )}
+        <p class="small">
+          해당 장소:
+          {f.placeSlugs.map((s) => { const p = placeBySlug.get(s); return p ? <a href={placePath(p.slug) + (f.companion ? `?with=${f.companion}` : "")} style="margin-right:8px">{p.name}</a> : null; })}
+        </p>
+      </section>
+    ) : (
+      <section id={f.id} class="prose finding" style="margin-top:28px">
+        <h2>{f.title}</h2>
+        <p><span class="stat__num" style="font-size:2rem">{f.numerator}<span style="font-size:1.1rem;color:var(--muted)"> / {f.denominator}</span></span></p>
+        <p class="small"><strong>분모 범위</strong> — {f.scope}</p>
+        <p style="font-size:1.125rem;font-weight:650">{f.sentence}</p>
+        <p>{f.extra}</p>
+        {f.breakdown.length > 0 && (
+          <table>
+            <thead><tr><th>대조 단계</th><th>장소 수</th></tr></thead>
+            <tbody>
+              {f.breakdown.map((b) => (
+                <tr><td>{b.label}</td><td>{b.count}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+        <p class="small"><strong>계산 정의</strong> — {f.definition}</p>
+        <p class="small">
+          해당 장소:
+          {f.placeSlugs.map((s) => { const p = placeBySlug.get(s); return p ? <a href={placePath(p.slug) + (f.companion ? `?with=${f.companion}` : "")} style="margin-right:8px">{p.name}</a> : null; })}
+        </p>
+      </section>
+    )
+  ))}
+
+  <section class="prose">
+    <h2>유모차 대여 안내가 있는데 통행 조건은?</h2>
+    <p>
+      공공자료의 ‘접근로’ 항목은 휠체어 기준으로 작성되어 있고, 유모차 통행 조건이 별도로 명시되어 있지 않습니다.
+      그래서 유모차를 빌릴 수 있다는 안내가 있어도, 유모차를 접지 않고 어디까지 갈 수 있는지는 별도로 물어봐야 합니다.
+      <a href={withBase("/with/stroller/")}>「출발 전 한마디」</a>로 직접 물어보는 것이 가장 빠릅니다.
+    </p>
+    <ul class="card-grid">
+      {strollerGap.placeSlugs.slice(0, 6).map((s) => {
+        const p = placeBySlug.get(s)!;
+        return (
+          <li class="card">
+            <h3 class="card__title"><a class="card__link" href={`${placePath(p.slug)}?with=stroller`}>{p.name}</a></h3>
+            <p class="card__meta">{regionLabel(p)}</p>
+            <div style="display:flex;flex-wrap:wrap;gap:6px">
+              {COMPANIONS.map((c) => <Badge badge={p.assessments[c].badge} label={`${COMPANION_LABEL[c]} ${p.assessments[c].badgeLabel}`} small />)}
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+    <p class="small"><a href={withBase("/method/")}>계산 방법과 한계 →</a> · <a href={withBase("/sources/")}>사용한 데이터 →</a></p>
+  </section>
+
+  <script>
+    const copyBtn = document.querySelector<HTMLButtonElement>("[data-copy-inquiry]");
+    const statusEl = document.querySelector<HTMLElement>("[data-copy-status]");
+    const caseDetails = document.querySelector<HTMLDetailsElement>("[data-case-inquiry]");
+    function setStatus(msg: string) {
+      if (!statusEl) return;
+      statusEl.textContent = msg;
+      window.setTimeout(() => { if (statusEl.textContent === msg) statusEl.textContent = ""; }, 5000);
+    }
+    async function copyText(text: string): Promise<boolean> {
+      try {
+        if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; }
+      } catch { /* fall through */ }
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text; ta.setAttribute("readonly", "true"); ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        const ok = document.execCommand("copy"); ta.remove(); return ok;
+      } catch { return false; }
+    }
+    copyBtn?.addEventListener("click", () => {
+      const text = copyBtn.dataset.inquiry || "";
+      copyText(text).then((ok) => {
+        if (ok) {
+          setStatus("문의 문장을 복사했어요. 예약처나 문의 창에 붙여 넣어 보세요.");
+        } else {
+          // 자동 복사가 안 되면 문의 원문을 펼쳐 직접 복사할 수 있게 한다 (GPT 88회차 P1-5).
+          if (caseDetails) caseDetails.open = true;
+          setStatus("자동 복사가 되지 않았어요. 아래 문장을 길게 눌러 복사해 주세요.");
+        }
+      });
+    });
+  </script>
+</Base>

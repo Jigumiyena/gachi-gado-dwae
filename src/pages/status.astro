@@ -1,0 +1,67 @@
+---
+import Base from "../layouts/Base.astro";
+import { findings, snapshot } from "../lib/data";
+import { weekLabel } from "../lib/format";
+import { withBase } from "../lib/links";
+
+const pub = snapshot.counts.publishedPlaces;
+const total = snapshot.counts.domesticCandidates;
+---
+<Base
+  title="갱신 상태 — 측정 주와 데이터 건수 | 같이 가도 돼?"
+  description="같이 가도 돼?의 현재 스냅샷 상태: 측정 주, 방법론 버전, 최근 자료 조회일, 공개 장소 수, 다음 검증 예정일."
+  ogPath="/og/status.png"
+>
+  <div class="prose">
+    <p class="data-date">{weekLabel(snapshot.weekStart)} 측정 · 한국어 지수 · v{snapshot.methodologyVersion}</p>
+    <h1>갱신 상태</h1>
+    <p>이 사이트는 마지막으로 확인한 스냅샷을 그대로 보여주는 정적 사이트입니다. 새 측정 주가 완료되고 검증을 통과하기 전에는 아래 버전을 바꾸지 않습니다.</p>
+
+    <h2>지금 보여주는 스냅샷</h2>
+    <table>
+      <tbody>
+        <tr><th>데이터 측정 주</th><td>{weekLabel(snapshot.weekStart)} ({snapshot.weekStart}) · 상태 {snapshot.runStatus}</td></tr>
+        <tr><th>방법론 버전</th><td>v{snapshot.methodologyVersion}</td></tr>
+        <tr><th>최근 자료 조회일</th><td>{snapshot.collectedAt.slice(0, 10)} (관광공사 자료 조회 시각 {snapshot.tour.fetchedAt.slice(11, 16)} KST)</td></tr>
+        <tr><th>AI 답변 생성 시각</th><td>{snapshot.generatedAt}</td></tr>
+        <tr><th>검토 완료일</th><td>{snapshot.reviewedAt ? snapshot.reviewedAt : "사람 검수 전 — 자동 매칭 결과만 반영"}</td></tr>
+        <tr><th>온라인 자료 대조(사람 검수)</th><td>대표 10곳 완료 (2026-12-30) · 나머지 20곳 전 단계</td></tr>
+        <tr><th>공개 장소 수</th><td>{pub}곳 (국내 여행지 후보 {total}곳 중)</td></tr>
+        <tr><th>최근 갱신 상태</th><td>{snapshot.reviewState === "auto_match_only" ? "자동 대조 완료 · 사람 검수 전" : snapshot.reviewState}</td></tr>
+        <tr><th>다음 검증 예정일</th><td>{snapshot.nextVerificationDate}</td></tr>
+      </tbody>
+    </table>
+
+    <h2>건수</h2>
+    <table>
+      <tbody>
+        <tr><th>선정 질문</th><td>{snapshot.selectedQuestionSlugs.length}개 · 유효 응답 {snapshot.validResponseCount}개 (AI 서비스 {snapshot.modelCount}곳)</td></tr>
+        <tr><th>고유 엔티티</th><td>{snapshot.counts.uniqueEntities}곳</td></tr>
+        <tr><th>제외 규칙 적용</th><td>{snapshot.counts.excludedByRule}곳</td></tr>
+        <tr><th>국내 여행지 후보</th><td>{snapshot.counts.domesticCandidates}곳</td></tr>
+        <tr><th>이름·지역 일치(공개)</th><td>{snapshot.counts.gradeA}곳</td></tr>
+        <tr><th>검토 대기 B</th><td>{snapshot.counts.gradeB}곳</td></tr>
+        <tr><th>검토 대기 C</th><td>{snapshot.counts.gradeC}곳</td></tr>
+        <tr><th>같은 장소인지 확인하지 못함 D</th><td>{snapshot.counts.gradeD}곳</td></tr>
+        <tr><th>반려동물 자료 대조 장소</th><td>{snapshot.counts.petMatchedPlaces}곳</td></tr>
+        <tr><th>유모차 대여 안내가 있는 공개 장소</th><td>{snapshot.counts.strollerRentalPlaces}곳</td></tr>
+      </tbody>
+    </table>
+
+    <h2>발견 지표</h2>
+    <ul>
+      {findings.map((f) => <li><a href={`${withBase("/findings/")}#${f.id}`}>{f.title}</a> — {f.numerator}/{f.denominator}</li>)}
+    </ul>
+
+    <h2>갱신 규칙</h2>
+    <ul>
+      <li>새 측정 주가 <code>completed</code>가 아니면 기존 검증 버전을 유지합니다.</li>
+      <li>새 측정 주가 완료되면 질문 목록을 다시 조회해 삭제·추가·이름 변경을 확인합니다.</li>
+      <li>질문별 <code>week_start</code> 또는 <code>methodology_version</code>이 서로 다르면 통합 집계를 중단합니다.</li>
+      <li>v7.2 → v7.3처럼 마이너 변경도 기존 검증본을 덮어쓰지 않고 별도 스냅샷으로 수집해 비교합니다.</li>
+      <li>자동 갱신은 아직 연결하지 않았습니다(공개 배포 전). 갱신 스크립트만 저장소에 있습니다.</li>
+    </ul>
+
+    <p class="small">API 호출 사용량 기록은 개발 문서 <code>docs/api-usage.md</code>에 있습니다. <a href={withBase("/sources/")}>출처 보기 →</a> · <a href={withBase("/method/")}>방법론 보기 →</a></p>
+  </div>
+</Base>

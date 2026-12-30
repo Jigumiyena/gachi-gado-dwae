@@ -1,0 +1,4637 @@
+{
+ "schemaVersion": 1,
+ "generatedAt": "2026-12-26",
+ "summary": {
+  "C": 2,
+  "A": 30,
+  "D": 97,
+  "B": 3
+ },
+ "places": [
+  {
+   "entitySlug": "파크로쉬-리조트",
+   "entityName": "파크로쉬 리조트",
+   "entityType": "resort",
+   "description": "강원도 정선에 위치한 웰니스 리조트로, 숙암 명상, 요가 등 다양한 웰니스 프로그램을 제공합니다.",
+   "aliases": [
+    "파크로쉬 리조트",
+    "정선 파크로쉬 웰니스 리조트",
+    "파크로쉬 리조트앤웰니스",
+    "파크로쉬 리조트 & 웰니스",
+    "정선 파크로쉬 리조트앤웰니스",
+    "파크로쉬 리조트 앤 웰니스",
+    "파크로쉬"
+   ],
+   "regionHint": {
+    "province": "강원",
+    "district": null,
+    "text": "강원도 "
+   },
+   "grade": "C",
+   "candidateCount": 1,
+   "best": {
+    "contentId": "2589656",
+    "title": "파크로쉬 리조트앤웰니스(PARK ROCHE Resort&Wellness)",
+    "addr": "강원특별자치도 정선군 북평면 중봉길 9-12",
+    "contentTypeId": "32",
+    "mapx": "128.6111506889",
+    "mapy": "37.4747340910",
+    "nameSim": 0.75,
+    "nameRel": "similar",
+    "candProv": "강원",
+    "candDist": "정선",
+    "provMatch": true,
+    "distMatch": false,
+    "score": 51.2,
+    "blocked": false,
+    "reasons": [],
+    "source": "with"
+   },
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "파라다이스시티",
+   "entityName": "파라다이스시티",
+   "entityType": "resort",
+   "description": "대한민국 인천 영종도에 위치한 복합 리조트로, 호텔, 카지노, 테마파크 등 다양한 시설을 갖추고 있습니다.",
+   "aliases": [
+    "파라다이스시티",
+    "파라다이스시티(인천)",
+    "인천 파라다이스시티",
+    "파라다이스 시티",
+    "인천 파라다이스시티 (Paradise City)",
+    "파라다이스시티 인천",
+    "인천 파라다이스 시티",
+    "파라다이스 시티 인천"
+   ],
+   "regionHint": {
+    "province": "인천",
+    "district": null,
+    "text": "인천 "
+   },
+   "grade": "A",
+   "candidateCount": 4,
+   "best": {
+    "contentId": "2932001",
+    "title": "파라다이스시티",
+    "addr": "인천광역시 영종구 영종해안남로321번길 186 (운서동)",
+    "contentTypeId": "32",
+    "mapx": "126.4543511503",
+    "mapy": "37.4387016996",
+    "nameSim": 1.0,
+    "nameRel": "exact",
+    "candProv": "인천",
+    "candDist": "영종",
+    "provMatch": true,
+    "distMatch": false,
+    "score": 65.0,
+    "blocked": false,
+    "reasons": [],
+    "source": "with"
+   },
+   "alternatives": [
+    {
+     "contentId": "2785747",
+     "title": "파라다이스시티 원더박스",
+     "addr": "인천광역시 영종구 영종해안남로321번길 186 (운서동)",
+     "contentTypeId": "12",
+     "mapx": "126.4557316796",
+     "mapy": "37.4372922506",
+     "nameSim": 0.75,
+     "nameRel": "similar",
+     "candProv": "인천",
+     "candDist": "영종",
+     "provMatch": true,
+     "distMatch": false,
+     "score": 51.2,
+     "blocked": false,
+     "reasons": [],
+     "source": "with"
+    },
+    {
+     "contentId": "2894582",
+     "title": "조안테디베어 파라다이스시티점",
+     "addr": "인천광역시 영종구 영종해안남로321번길 186 (운서동)",
+     "contentTypeId": "38",
+     "mapx": "126.455554729128",
+     "mapy": "37.437412274746",
+     "nameSim": 0.632,
+     "nameRel": "similar",
+     "candProv": "인천",
+     "candDist": "영종",
+     "provMatch": true,
+     "distMatch": false,
+     "score": 44.7,
+     "blocked": true,
+     "reasons": [
+      "BRANCH_MISMATCH"
+     ],
+     "source": "pet"
+    },
+    {
+     "contentId": "4086772",
+     "title": "하얏트 리젠시 인천 파라다이스시티",
+     "addr": "인천광역시 영종구 영종해안남로321번길 190 (운서동)",
+     "contentTypeId": "32",
+     "mapx": "126.4560857160",
+     "mapy": "37.4397814788",
+     "nameSim": 0.6,
+     "nameRel": "similar",
+     "candProv": "인천",
+     "candDist": "영종",
+     "provMatch": true,
+     "distMatch": false,
+     "score": 43.0,
+     "blocked": false,
+     "reasons": [],
+     "source": "with"
+    }
+   ],
+   "detailTargets": [
+    [
+     "with",
+     "2932001"
+    ]
+   ]
+  },
+  {
+   "entitySlug": "충주-유원재",
+   "entityName": "충주 유원재",
+   "entityType": "resort",
+   "description": "충청북도 충주에 위치한 한옥 리조트로, 전통적인 한옥 건축과 현대적인 편의 시설을 결합하여 고즈넉한 휴식을 제공합니다.",
+   "aliases": [
+    "충주 유원재",
+    "충주 유원재 호텔",
+    "유원재"
+   ],
+   "regionHint": {
+    "province": "충북",
+    "district": null,
+    "text": "충청북도 "
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "소노벨-청송",
+   "entityName": "소노벨 청송",
+   "entityType": "resort",
+   "description": "경상북도 청송에 위치한 대명소노그룹의 리조트로, 주왕산 국립공원과 청송 주산지 등 자연경관과 어우러진 휴양 시설입니다.",
+   "aliases": [
+    "소노벨 청송",
+    "청송 소노벨 청송"
+   ],
+   "regionHint": {
+    "province": "경북",
+    "district": null,
+    "text": "경상북도 "
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "테르메덴-미네랄-온천-리조트",
+   "entityName": "테르메덴 (미네랄 온천 리조트)",
+   "entityType": "resort",
+   "description": "경기도 이천시에 있는 온천·워터파크 시설입니다.",
+   "aliases": [
+    "테르메덴 (미네랄 온천 리조트)"
+   ],
+   "regionHint": {
+    "province": "경기",
+    "district": "이천시",
+    "text": "경기도 이천시"
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "롯데리조트-속초",
+   "entityName": "롯데리조트 속초",
+   "entityType": "resort",
+   "description": "강원도 속초에 위치한 롯데리조트 체인의 한 곳으로, 동해 바다를 조망하며 워터파크와 다양한 부대시설을 즐길 수 있습니다.",
+   "aliases": [
+    "롯데리조트 속초",
+    "속초 롯데리조트"
+   ],
+   "regionHint": {
+    "province": "강원",
+    "district": null,
+    "text": "강원도 "
+   },
+   "grade": "A",
+   "candidateCount": 1,
+   "best": {
+    "contentId": "2662936",
+    "title": "롯데리조트 속초",
+    "addr": "강원특별자치도 속초시 대포항길 186",
+    "contentTypeId": "32",
+    "mapx": "128.6130465313",
+    "mapy": "38.1806417552",
+    "nameSim": 1.0,
+    "nameRel": "exact",
+    "candProv": "강원",
+    "candDist": "속초시",
+    "provMatch": true,
+    "distMatch": false,
+    "score": 65.0,
+    "blocked": false,
+    "reasons": [],
+    "source": "with"
+   },
+   "alternatives": [],
+   "detailTargets": [
+    [
+     "with",
+     "2662936"
+    ]
+   ]
+  },
+  {
+   "entitySlug": "서머셋-제주신화월드",
+   "entityName": "서머셋 제주신화월드",
+   "entityType": "resort",
+   "description": "제주신화월드 내에 위치한 서비스드 레지던스 리조트로, 가족 단위 여행객을 위한 넓은 객실과 편의 시설을 제공합니다.",
+   "aliases": [
+    "서머셋 제주신화월드",
+    "제주신화월드 서머셋"
+   ],
+   "regionHint": {
+    "province": "제주",
+    "district": null,
+    "text": "제주"
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "한화리조트-거제-벨버디어",
+   "entityName": "한화리조트 거제 벨버디어",
+   "entityType": "resort",
+   "description": "경상남도 거제에 위치한 한화리조트의 프리미엄 리조트로, 아름다운 오션뷰와 다양한 부대시설을 갖추고 있습니다.",
+   "aliases": [
+    "한화리조트 거제 벨버디어",
+    "거제 한화리조트 벨버디어",
+    "거제 한화 벨버디어",
+    "거제 벨버디어"
+   ],
+   "regionHint": {
+    "province": "경남",
+    "district": null,
+    "text": "경상남도 "
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "소노펠리체-빌리지-델피노",
+   "entityName": "소노펠리체 빌리지 델피노",
+   "entityType": "resort",
+   "description": "강원특별자치도 고성군에 위치한 소노호텔앤리조트의 리조트로, 설악산 일대에 자리한다.",
+   "aliases": [
+    "소노펠리체 빌리지 델피노"
+   ],
+   "regionHint": {
+    "province": "강원",
+    "district": "고성군",
+    "text": "강원특별자치도 고성군"
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "쏠비치-삼척",
+   "entityName": "쏠비치 삼척",
+   "entityType": "resort",
+   "description": "강원도 삼척에 위치한 대명소노그룹의 리조트로, 동해 바다를 조망하며 스페인풍 건축과 다양한 부대시설을 갖춘 휴양지입니다.",
+   "aliases": [
+    "쏠비치 삼척",
+    "쏠비치",
+    "삼척 쏠비치 리조트",
+    "삼척 쏠비치",
+    "Sol Beach Samcheok"
+   ],
+   "regionHint": {
+    "province": "강원",
+    "district": null,
+    "text": "강원도 "
+   },
+   "grade": "A",
+   "candidateCount": 1,
+   "best": {
+    "contentId": "2662796",
+    "title": "쏠비치 삼척",
+    "addr": "강원특별자치도 삼척시 수로부인길 453",
+    "contentTypeId": "32",
+    "mapx": "129.1651377125",
+    "mapy": "37.4708194415",
+    "nameSim": 1.0,
+    "nameRel": "exact",
+    "candProv": "강원",
+    "candDist": "삼척시",
+    "provMatch": true,
+    "distMatch": false,
+    "score": 65.0,
+    "blocked": false,
+    "reasons": [],
+    "source": "with"
+   },
+   "alternatives": [],
+   "detailTargets": [
+    [
+     "with",
+     "2662796"
+    ]
+   ]
+  },
+  {
+   "entitySlug": "라카이-샌드파인",
+   "entityName": "라카이 샌드파인",
+   "entityType": "resort",
+   "description": "강원도 강릉시 경포해변 인근에 있는 리조트입니다.",
+   "aliases": [
+    "라카이 샌드파인"
+   ],
+   "regionHint": {
+    "province": "강원",
+    "district": "강릉시",
+    "text": "강원도 강릉시"
+   },
+   "grade": "A",
+   "candidateCount": 2,
+   "best": {
+    "contentId": "1798704",
+    "title": "라카이 샌드파인",
+    "addr": "강원특별자치도 강릉시 해안로 536 (안현동)",
+    "contentTypeId": "32",
+    "mapx": "128.9044579827",
+    "mapy": "37.8070553472",
+    "nameSim": 1.0,
+    "nameRel": "exact",
+    "candProv": "강원",
+    "candDist": "강릉시",
+    "provMatch": true,
+    "distMatch": true,
+    "score": 75.0,
+    "blocked": false,
+    "reasons": [],
+    "source": "with"
+   },
+   "alternatives": [
+    {
+     "contentId": "3351277",
+     "title": "라카이 샌드파인 수영장",
+     "addr": "강원특별자치도 강릉시 해안로 536 (안현동)",
+     "contentTypeId": "32",
+     "mapx": "128.9032988738",
+     "mapy": "37.8064277294",
+     "nameSim": 0.8,
+     "nameRel": "similar",
+     "candProv": "강원",
+     "candDist": "강릉시",
+     "provMatch": true,
+     "distMatch": true,
+     "score": 64.0,
+     "blocked": false,
+     "reasons": [],
+     "source": "with"
+    }
+   ],
+   "detailTargets": [
+    [
+     "with",
+     "1798704"
+    ]
+   ]
+  },
+  {
+   "entitySlug": "현대수-리조트",
+   "entityName": "현대수 리조트",
+   "entityType": "resort",
+   "description": "강원도 속초시에 있는 리조트입니다.",
+   "aliases": [
+    "현대수 리조트"
+   ],
+   "regionHint": {
+    "province": "강원",
+    "district": "속초시",
+    "text": "강원도 속초시"
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "설악-포유리조트",
+   "entityName": "설악 포유리조트",
+   "entityType": "resort",
+   "description": "강원도 속초시 설악산 인근에 있는 리조트입니다.",
+   "aliases": [
+    "설악 포유리조트"
+   ],
+   "regionHint": {
+    "province": "강원",
+    "district": "속초시",
+    "text": "강원도 속초시"
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "포레스트-리솜",
+   "entityName": "포레스트 리솜",
+   "entityType": "resort",
+   "description": "충청북도 제천에 위치한 리솜리조트 체인의 한 곳으로, 숲 속에서 자연과 함께하는 힐링을 테마로 한 프라이빗 리조트입니다.",
+   "aliases": [
+    "포레스트 리솜",
+    "충북 제천 포레스트 리솜",
+    "제천 포레스트 리솜"
+   ],
+   "regionHint": {
+    "province": "충북",
+    "district": null,
+    "text": "충청북도 "
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "레고랜드-코리아-리조트",
+   "entityName": "레고랜드 코리아 리조트",
+   "entityType": "themepark_resort",
+   "description": "강원도 춘천에 위치한 레고 테마의 리조트로, 테마파크와 호텔을 포함하고 있습니다.",
+   "aliases": [
+    "레고랜드 코리아 리조트",
+    "강원 춘천 레고랜드 코리아 리조트",
+    "레고랜드 리조트",
+    "춘천 레고랜드 리조트"
+   ],
+   "regionHint": {
+    "province": "강원",
+    "district": null,
+    "text": "강원도 "
+   },
+   "grade": "A",
+   "candidateCount": 1,
+   "best": {
+    "contentId": "2815362",
+    "title": "레고랜드 코리아 리조트",
+    "addr": "강원특별자치도 춘천시 하중도길 128",
+    "contentTypeId": "12",
+    "mapx": "127.6984610000",
+    "mapy": "37.8847280000",
+    "nameSim": 1.0,
+    "nameRel": "exact",
+    "candProv": "강원",
+    "candDist": "춘천시",
+    "provMatch": true,
+    "distMatch": false,
+    "score": 65.0,
+    "blocked": false,
+    "reasons": [],
+    "source": "with"
+   },
+   "alternatives": [],
+   "detailTargets": [
+    [
+     "with",
+     "2815362"
+    ]
+   ]
+  },
+  {
+   "entitySlug": "가평-마이다스-호텔-앤-리조트",
+   "entityName": "가평 마이다스 호텔 앤 리조트",
+   "entityType": "resort",
+   "description": "경기도 가평에 위치한 호텔 겸 리조트로, 북한강변의 아름다운 자연 경관과 함께 휴식과 레저를 즐길 수 있습니다.",
+   "aliases": [
+    "가평 마이다스 호텔 앤 리조트",
+    "마이다스 호텔 앤 리조트(청평)",
+    "마이다스 호텔&리조트",
+    "가평 마이다스 호텔 & 리조트",
+    "대교 마이다스 호텔&리조트",
+    "경기 가평 마이다스 호텔 & 리조트",
+    "청평 마이다스 호텔 앤 리조트",
+    "마이다스 호텔 앤 리조트",
+    "마이다스호텔앤리조트"
+   ],
+   "regionHint": {
+    "province": "경기",
+    "district": null,
+    "text": "경기도 "
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "휘닉스-리조트-평창",
+   "entityName": "휘닉스 리조트 평창",
+   "entityType": "resort",
+   "description": "강원도 평창에 위치한 종합 리조트로, 스키장 및 골프장 등을 운영합니다.",
+   "aliases": [
+    "휘닉스 리조트 평창",
+    "휘닉스파크 평창",
+    "휘닉스 평창",
+    "평창 휘닉스 파크",
+    "휘닉스 평창 리조트",
+    "휘닉스 파크",
+    "휘닉스 파크 평창",
+    "강원 평창 휘닉스 평창 리조트",
+    "평창 휘닉스 리조트",
+    "평창 휘닉스 평창"
+   ],
+   "regionHint": {
+    "province": "강원",
+    "district": null,
+    "text": "강원도 "
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "켄싱턴리조트-설악밸리",
+   "entityName": "켄싱턴리조트 설악밸리",
+   "entityType": "resort",
+   "description": "강원도 고성에 위치한 켄싱턴리조트 체인의 한 곳으로, 설악산의 자연 속에서 프라이빗한 휴식을 제공하는 리조트입니다.",
+   "aliases": [
+    "켄싱턴리조트 설악밸리",
+    "강원 켄싱턴리조트 설악밸리",
+    "켄싱턴 설악밸리",
+    "켄싱턴 리조트 설악밸리"
+   ],
+   "regionHint": {
+    "province": "강원",
+    "district": null,
+    "text": "강원도 "
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "소노벨-비발디파크-숙박시설",
+   "entityName": "소노벨 비발디파크 (숙박시설)",
+   "entityType": "resort",
+   "description": "강원도 홍천군에 있는 소노벨 비발디파크 리조트입니다.",
+   "aliases": [
+    "소노벨 비발디파크 (숙박시설)",
+    "소노벨 비발디파크"
+   ],
+   "regionHint": {
+    "province": "강원",
+    "district": "홍천군",
+    "text": "강원도 홍천군"
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "켄싱턴-호텔-평창",
+   "entityName": "켄싱턴 호텔 평창",
+   "entityType": "hotel",
+   "description": "강원도 평창에 위치한 켄싱턴 호텔 체인의 한 곳으로, 대자연 속에서 편안한 휴식을 제공하는 리조트형 호텔입니다.",
+   "aliases": [
+    "켄싱턴 호텔 평창",
+    "켄싱턴호텔 평창",
+    "평창 켄싱턴"
+   ],
+   "regionHint": {
+    "province": "강원",
+    "district": null,
+    "text": "강원도 "
+   },
+   "grade": "A",
+   "candidateCount": 1,
+   "best": {
+    "contentId": "142990",
+    "title": "켄싱턴 호텔 평창",
+    "addr": "강원특별자치도 평창군 진부면 진고개로 231",
+    "contentTypeId": "32",
+    "mapx": "128.5977605538",
+    "mapy": "37.6897706581",
+    "nameSim": 1.0,
+    "nameRel": "exact",
+    "candProv": "강원",
+    "candDist": "평창",
+    "provMatch": true,
+    "distMatch": false,
+    "score": 65.0,
+    "blocked": false,
+    "reasons": [],
+    "source": "with"
+   },
+   "alternatives": [],
+   "detailTargets": [
+    [
+     "with",
+     "142990"
+    ]
+   ]
+  },
+  {
+   "entitySlug": "오크밸리",
+   "entityName": "오크밸리",
+   "entityType": "ski resort",
+   "description": "강원도 원주에 위치한 종합 리조트로, 스키장, 골프장, 콘도미니엄 등을 갖추고 있습니다.",
+   "aliases": [
+    "오크밸리",
+    "강원 원주 오크밸리",
+    "오크밸리 (원주)",
+    "오크밸리 리조트",
+    "원주 오크밸리"
+   ],
+   "regionHint": {
+    "province": "강원",
+    "district": null,
+    "text": "강원도 "
+   },
+   "grade": "A",
+   "candidateCount": 2,
+   "best": {
+    "contentId": "137475",
+    "title": "오크밸리",
+    "addr": "강원특별자치도 원주시 지정면 오크밸리1길 66",
+    "contentTypeId": "32",
+    "mapx": "127.8175103918",
+    "mapy": "37.4343228908",
+    "nameSim": 1.0,
+    "nameRel": "exact",
+    "candProv": "강원",
+    "candDist": "원주시",
+    "provMatch": true,
+    "distMatch": false,
+    "score": 65.0,
+    "blocked": false,
+    "reasons": [],
+    "source": "with"
+   },
+   "alternatives": [
+    {
+     "contentId": "131878",
+     "title": "오크밸리스키장",
+     "addr": "강원특별자치도 원주시 지정면 오크밸리2길 58",
+     "contentTypeId": "28",
+     "mapx": "127.8158669487",
+     "mapy": "37.4056791150",
+     "nameSim": 0.667,
+     "nameRel": "similar",
+     "candProv": "강원",
+     "candDist": "원주시",
+     "provMatch": true,
+     "distMatch": false,
+     "score": 46.7,
+     "blocked": false,
+     "reasons": [],
+     "source": "with"
+    }
+   ],
+   "detailTargets": [
+    [
+     "with",
+     "137475"
+    ]
+   ]
+  },
+  {
+   "entitySlug": "덕구온천호텔-콘도",
+   "entityName": "덕구온천호텔&콘도",
+   "entityType": "hotel",
+   "description": "경북 울진군 덕구온천지구의 온천 숙박시설로, 호텔 객실과 콘도형 숙소를 운영한다.",
+   "aliases": [
+    "덕구온천호텔&콘도"
+   ],
+   "regionHint": {
+    "province": "경북",
+    "district": "울진군",
+    "text": "경북 울진군"
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "모나용평",
+   "entityName": "모나용평",
+   "entityType": "ski resort",
+   "description": "강원도 평창에 위치한 대한민국 최초의 스키 리조트로, 다양한 슬로프와 시설을 자랑합니다.",
+   "aliases": [
+    "모나용평",
+    "모나용평 (용평리조트)"
+   ],
+   "regionHint": {
+    "province": "강원",
+    "district": null,
+    "text": "강원도 "
+   },
+   "grade": "A",
+   "candidateCount": 5,
+   "best": {
+    "contentId": "126715",
+    "title": "모나용평",
+    "addr": "강원특별자치도 평창군 대관령면 올림픽로 715",
+    "contentTypeId": "32",
+    "mapx": "128.7055568430",
+    "mapy": "37.6509444675",
+    "nameSim": 1.0,
+    "nameRel": "exact",
+    "candProv": "강원",
+    "candDist": "평창",
+    "provMatch": true,
+    "distMatch": false,
+    "score": 65.0,
+    "blocked": false,
+    "reasons": [],
+    "source": "with"
+   },
+   "alternatives": [
+    {
+     "contentId": "131634",
+     "title": "모나용평 스키장",
+     "addr": "강원특별자치도 평창군 대관령면 올림픽로 715",
+     "contentTypeId": "28",
+     "mapx": "128.7055568430",
+     "mapy": "37.6509444675",
+     "nameSim": 0.667,
+     "nameRel": "similar",
+     "candProv": "강원",
+     "candDist": "평창",
+     "provMatch": true,
+     "distMatch": false,
+     "score": 46.7,
+     "blocked": false,
+     "reasons": [],
+     "source": "with"
+    },
+    {
+     "contentId": "136540",
+     "title": "모나용평 타워콘도",
+     "addr": "강원특별자치도 평창군 대관령면 올림픽로 715",
+     "contentTypeId": "32",
+     "mapx": "128.6834758788",
+     "mapy": "37.6450083168",
+     "nameSim": 0.6,
+     "nameRel": "similar",
+     "candProv": "강원",
+     "candDist": "평창",
+     "provMatch": true,
+     "distMatch": false,
+     "score": 43.0,
+     "blocked": false,
+     "reasons": [],
+     "source": "with"
+    },
+    {
+     "contentId": "136541",
+     "title": "모나용평 빌라콘도",
+     "addr": "강원특별자치도 평창군 대관령면 올림픽로 715",
+     "contentTypeId": "32",
+     "mapx": "128.6835648401",
+     "mapy": "37.6423864144",
+     "nameSim": 0.6,
+     "nameRel": "similar",
+     "candProv": "강원",
+     "candDist": "평창",
+     "provMatch": true,
+     "distMatch": false,
+     "score": 43.0,
+     "blocked": false,
+     "reasons": [],
+     "source": "with"
+    }
+   ],
+   "detailTargets": [
+    [
+     "with",
+     "126715"
+    ]
+   ]
+  },
+  {
+   "entitySlug": "jw-marriott-jeju-resort-spa",
+   "entityName": "JW Marriott Jeju Resort & Spa",
+   "entityType": "organization",
+   "description": "제주도에 위치한 JW 메리어트 리조트의 스파 시설입니다.",
+   "aliases": [
+    "JW Marriott Jeju Resort & Spa",
+    "JW 메리어트 제주 리조트 & 스파",
+    "JW 메리어트 제주"
+   ],
+   "regionHint": {
+    "province": "제주",
+    "district": null,
+    "text": "제주도"
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "롯데호텔-월드",
+   "entityName": "롯데호텔 월드",
+   "entityType": "hotel",
+   "description": "서울 송파구 잠실에 위치한 5성급 호텔로, 롯데월드와 석촌호수 인근에 있습니다.",
+   "aliases": [
+    "롯데호텔 월드",
+    "롯데호텔월드",
+    "롯데호텔 잠실",
+    "롯데호텔 월드 서울"
+   ],
+   "regionHint": {
+    "province": "서울",
+    "district": "송파구",
+    "text": "서울 송파구"
+   },
+   "grade": "A",
+   "candidateCount": 1,
+   "best": {
+    "contentId": "142766",
+    "title": "롯데호텔 월드",
+    "addr": "서울특별시 송파구 올림픽로 240 (잠실동)",
+    "contentTypeId": "32",
+    "mapx": "127.0976165811",
+    "mapy": "37.5123289178",
+    "nameSim": 1.0,
+    "nameRel": "exact",
+    "candProv": "서울",
+    "candDist": "송파",
+    "provMatch": true,
+    "distMatch": true,
+    "score": 75.0,
+    "blocked": false,
+    "reasons": [],
+    "source": "with"
+   },
+   "alternatives": [],
+   "detailTargets": [
+    [
+     "with",
+     "142766"
+    ]
+   ]
+  },
+  {
+   "entitySlug": "강릉-세인트존스-호텔",
+   "entityName": "강릉 세인트존스 호텔",
+   "entityType": "hotel",
+   "description": "강릉 강문해변에 위치한 대규모 호텔로, 오션뷰 객실과 인피니티 풀 등 다양한 부대시설을 갖추고 있습니다.",
+   "aliases": [
+    "강릉 세인트존스 호텔",
+    "세인트존스호텔(강릉)",
+    "세인트존스",
+    "세인트존스호텔",
+    "강릉 세인트존스호텔",
+    "세인트존스 호텔"
+   ],
+   "regionHint": {
+    "province": null,
+    "district": null,
+    "text": null
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "소노펫-비발디파크-소노펫-클럽앤리조트",
+   "entityName": "소노펫 비발디파크 (소노펫 클럽앤리조트)",
+   "entityType": "pet hotel",
+   "description": "반려동물과 함께 즐길 수 있는 국내 대표 프리미엄 복합 리조트입니다. 다양한 펫 시설과 서비스를 제공합니다.",
+   "aliases": [
+    "소노펫 비발디파크 (소노펫 클럽앤리조트)",
+    "소노펫클럽&리조트 비발디파크",
+    "소노펫 클럽 & 리조트 비발디파크",
+    "소노펫클럽앤리조트 비발디파크",
+    "소노펫 클럽앤리조트 비발디파크",
+    "소노펫 클럽앤리조트",
+    "소노펫클럽앤리조트",
+    "소노펫 클럽앤리조트 (비발디파크/고양)",
+    "소노펫 비발디파크 (홍천)",
+    "홍천 소노펫 클럽앤리조트 비발디파크",
+    "소노펫 리조트",
+    "소노펫 클럽&리조트 비발디파크",
+    "소노펫 비발디파크",
+    "소노펫 클럽앤리조트 비발디파크(홍천)",
+    "소노펫 홍천",
+    "소노펫클럽 앤 리조트",
+    "홍천 소노펫 클럽앤리조트 (비발디파크 / 고성)"
+   ],
+   "regionHint": {
+    "province": null,
+    "district": null,
+    "text": null
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "비발디파크",
+   "entityName": "비발디파크",
+   "entityType": "resort",
+   "description": "한국 강원도에 위치한 대명소노그룹의 대규모 사계절 복합 리조트로, 스키, 골프, 오션월드 등을 갖춤.",
+   "aliases": [
+    "비발디파크",
+    "홍천 소노벨 비발디파크",
+    "소노캄 비발디파크",
+    "비발디 파크",
+    "홍천 소노벨 (비발디파크)",
+    "비발디",
+    "홍천 대명 비발디파크",
+    "비발디파크 (홍천)",
+    "홍천 비발디파크",
+    "소노벨 비발디파크"
+   ],
+   "regionHint": {
+    "province": "강원",
+    "district": null,
+    "text": "강원도"
+   },
+   "grade": "D",
+   "candidateCount": 1,
+   "best": {
+    "contentId": "136636",
+    "title": "소노벨·소노캄 비발디파크",
+    "addr": "강원특별자치도 홍천군 서면 한치골길 262",
+    "contentTypeId": "32",
+    "mapx": "127.6803610000",
+    "mapy": "37.6457260000",
+    "nameSim": 0.615,
+    "nameRel": "similar",
+    "candProv": "강원",
+    "candDist": "홍천",
+    "provMatch": true,
+    "distMatch": false,
+    "score": 43.8,
+    "blocked": true,
+    "reasons": [
+     "COMPOUND_CANDIDATE"
+    ],
+    "source": "with"
+   },
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "고성-델피노",
+   "entityName": "고성 델피노",
+   "entityType": "resort",
+   "description": "강원특별자치도 고성군에 있는 리조트.",
+   "aliases": [
+    "고성 델피노"
+   ],
+   "regionHint": {
+    "province": "강원",
+    "district": "고성군",
+    "text": "강원특별자치도 고성군"
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "더펫텔",
+   "entityName": "더펫텔",
+   "entityType": "hotel",
+   "description": "반려동물과 함께 투숙할 수 있는 객실과 부대시설을 갖춘 대한민국의 호텔 브랜드입니다.",
+   "aliases": [
+    "더펫텔",
+    "더 펫텔"
+   ],
+   "regionHint": {
+    "province": null,
+    "district": null,
+    "text": null
+   },
+   "grade": "D",
+   "candidateCount": 1,
+   "best": {
+    "contentId": "2754601",
+    "title": "더펫텔프리미엄스위트",
+    "addr": "부산광역시 해운대구 해운대해변로197번길 12",
+    "contentTypeId": "32",
+    "mapx": "129.1531125625",
+    "mapy": "35.1592005412",
+    "nameSim": 0.364,
+    "nameRel": "similar",
+    "candProv": "부산",
+    "candDist": "해운대",
+    "provMatch": false,
+    "distMatch": false,
+    "score": 20.0,
+    "blocked": false,
+    "reasons": [],
+    "source": "with"
+   },
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "수와래",
+   "entityName": "수와래",
+   "entityType": "pension",
+   "description": "애견 동반 숙박이 가능한 펜션.",
+   "aliases": [
+    "수와래"
+   ],
+   "regionHint": {
+    "province": null,
+    "district": null,
+    "text": null
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "카스타나",
+   "entityName": "카스타나",
+   "entityType": "pension",
+   "description": "애견 동반 숙박이 가능한 펜션.",
+   "aliases": [
+    "카스타나"
+   ],
+   "regionHint": {
+    "province": null,
+    "district": null,
+    "text": null
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "멍멍포레스트",
+   "entityName": "멍멍포레스트",
+   "entityType": "pet-friendly pension",
+   "description": "반려견과 함께 머물 수 있는 펜션.",
+   "aliases": [
+    "멍멍포레스트"
+   ],
+   "regionHint": {
+    "province": null,
+    "district": null,
+    "text": null
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "북촌-한옥-공심가",
+   "entityName": "북촌 한옥 공심가",
+   "entityType": "hanok guesthouse",
+   "description": "서울 종로구 북촌 한옥마을에 위치한 한옥 게스트하우스로, 도심 속에서 전통 한옥의 정취를 느낄 수 있습니다.",
+   "aliases": [
+    "북촌 한옥 공심가"
+   ],
+   "regionHint": {
+    "province": "서울",
+    "district": "종로구",
+    "text": "서울 종로구"
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "서울-한옥스테이-jnpstay",
+   "entityName": "서울 한옥스테이 jnpstay",
+   "entityType": "hanok stay",
+   "description": "서울에 위치한 한옥 스테이로, 도심 속에서 전통 한옥의 정취를 느낄 수 있는 숙소입니다.",
+   "aliases": [
+    "서울 한옥스테이 jnpstay",
+    "서울한옥스테이 JNPstay"
+   ],
+   "regionHint": {
+    "province": "서울",
+    "district": null,
+    "text": "서울"
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "송현다미",
+   "entityName": "송현다미",
+   "entityType": "hanok accommodation",
+   "description": "대한민국의 한옥 숙박시설로, 전통 한옥 공간을 숙박 용도로 운영한다.",
+   "aliases": [
+    "송현다미"
+   ],
+   "regionHint": {
+    "province": null,
+    "district": null,
+    "text": null
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "북촌다미",
+   "entityName": "북촌다미",
+   "entityType": "hanok accommodation",
+   "description": "북촌에 위치한 한옥 숙박시설로, 전통 한옥에서 숙박 서비스를 제공한다.",
+   "aliases": [
+    "북촌다미"
+   ],
+   "regionHint": {
+    "province": null,
+    "district": null,
+    "text": null
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "경원재-앰배서더-인천",
+   "entityName": "경원재 앰배서더 인천",
+   "entityType": "hotel",
+   "description": "대한민국 인천 송도에 위치한 한옥 호텔로, 전통 건축 양식과 현대적인 편의시설을 결합했습니다.",
+   "aliases": [
+    "경원재 앰배서더 인천",
+    "경원재 앰배서더",
+    "송도 경원재 앰배서더",
+    "경원재 앰배서더 아코르"
+   ],
+   "regionHint": {
+    "province": "인천",
+    "district": null,
+    "text": "인천 "
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "락고재-북촌빈관",
+   "entityName": "락고재 북촌빈관",
+   "entityType": "hanok stay",
+   "description": "서울 북촌에 위치한 한옥 스테이로, 락고재 본관과 함께 전통 한옥의 아름다움을 선사합니다.",
+   "aliases": [
+    "락고재 북촌빈관",
+    "락고재 북촌 빈관"
+   ],
+   "regionHint": {
+    "province": "서울",
+    "district": null,
+    "text": "서울 "
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "스테이-온담",
+   "entityName": "스테이 온담",
+   "entityType": "hanok accommodation",
+   "description": "대한민국의 한옥 숙박 시설로, 전통 한옥을 현대적인 숙소로 운영한다.",
+   "aliases": [
+    "스테이 온담"
+   ],
+   "regionHint": {
+    "province": null,
+    "district": null,
+    "text": null
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "시우와당",
+   "entityName": "시우와당",
+   "entityType": "hanok accommodation",
+   "description": "한옥 숙박시설입니다.",
+   "aliases": [
+    "시우와당"
+   ],
+   "regionHint": {
+    "province": null,
+    "district": null,
+    "text": null
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "서울-북촌-노스텔지어-한옥-호텔",
+   "entityName": "서울 북촌 노스텔지어 한옥 호텔",
+   "entityType": "hanok hotel",
+   "description": "서울 북촌에 위치한 한옥 호텔로, 전통 한옥의 아름다움과 호텔의 편의성을 결합한 숙소입니다.",
+   "aliases": [
+    "서울 북촌 노스텔지어 한옥 호텔",
+    "노스텔지어 한옥호텔",
+    "노스텔지어",
+    "북촌 노스텔지어",
+    "노스탤지어",
+    "북촌 노스텔지어 한옥 호텔",
+    "노스텔지어 한옥",
+    "Nostalgia Hanok Hotel"
+   ],
+   "regionHint": {
+    "province": "서울",
+    "district": null,
+    "text": "서울 "
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "락고재-서울-본관",
+   "entityName": "락고재 서울 본관",
+   "entityType": "hanok stay",
+   "description": "서울 북촌에 위치한 한옥 스테이로, 전통 한옥의 아름다움과 고품격 서비스를 제공합니다.",
+   "aliases": [
+    "락고재 서울 본관",
+    "락고재 서울 북촌 한옥호텔",
+    "락고재 서울",
+    "락고재 서울 북촌",
+    "서울 락고재",
+    "락고재 서울본관",
+    "락고재 북촌"
+   ],
+   "regionHint": {
+    "province": "서울",
+    "district": null,
+    "text": "서울 "
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "당진-아미뜰한옥향기",
+   "entityName": "당진 아미뜰한옥향기",
+   "entityType": "hanok stay",
+   "description": "당진에 위치한 한옥 스테이로, 아미산의 자연 속에서 전통 한옥의 향기를 느낄 수 있는 숙소입니다.",
+   "aliases": [
+    "당진 아미뜰한옥향기",
+    "아미뜰한옥향기"
+   ],
+   "regionHint": {
+    "province": null,
+    "district": null,
+    "text": null
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "메종-드-온유-호텔-전주-한옥마을점",
+   "entityName": "메종 드 온유 호텔 전주 한옥마을점",
+   "entityType": "hotel",
+   "description": "전북 전주 한옥마을에 위치한 호텔로, 현대적인 시설과 편리한 접근성을 제공합니다.",
+   "aliases": [
+    "메종 드 온유 호텔 전주 한옥마을점"
+   ],
+   "regionHint": {
+    "province": "전북",
+    "district": null,
+    "text": "전북 "
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "까사텔-전주한옥마을점",
+   "entityName": "까사텔 전주한옥마을점",
+   "entityType": "hotel",
+   "description": "전북 전주 한옥마을에 위치한 호텔로, 깔끔하고 현대적인 객실을 제공합니다.",
+   "aliases": [
+    "까사텔 전주한옥마을점"
+   ],
+   "regionHint": {
+    "province": "전북",
+    "district": null,
+    "text": "전북 "
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "홍시아트하우스",
+   "entityName": "홍시아트하우스",
+   "entityType": "hanok accommodation",
+   "description": "한옥 숙박시설입니다.",
+   "aliases": [
+    "홍시아트하우스"
+   ],
+   "regionHint": {
+    "province": null,
+    "district": null,
+    "text": null
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "한옥-스테이-오월",
+   "entityName": "한옥 스테이 오월",
+   "entityType": "hanok accommodation",
+   "description": "한옥 숙박시설입니다.",
+   "aliases": [
+    "한옥 스테이 오월"
+   ],
+   "regionHint": {
+    "province": null,
+    "district": null,
+    "text": null
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "스테이-하미",
+   "entityName": "스테이 하미",
+   "entityType": "hanok accommodation",
+   "description": "한옥 숙박시설입니다.",
+   "aliases": [
+    "스테이 하미"
+   ],
+   "regionHint": {
+    "province": null,
+    "district": null,
+    "text": null
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "르-그랑-블루-여수",
+   "entityName": "르 그랑 블루 (여수)",
+   "entityType": "villa",
+   "description": "르 그랑 블루는 전라남도 여수에 있는 빌라형 숙박시설입니다.",
+   "aliases": [
+    "르 그랑 블루 (여수)",
+    "르 그랑 블루"
+   ],
+   "regionHint": {
+    "province": "전남",
+    "district": null,
+    "text": "전라남도 "
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "하이클래스-153",
+   "entityName": "하이클래스 153",
+   "entityType": "full villa",
+   "description": "대한민국에 위치한 풀빌라로, 고급스러운 시설과 개별 수영장을 갖춘 숙박 시설을 제공합니다.",
+   "aliases": [
+    "하이클래스 153",
+    "하이클래스153",
+    "여수 하이클래스 153"
+   ],
+   "regionHint": {
+    "province": null,
+    "district": null,
+    "text": null
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "디마레-여수",
+   "entityName": "디마레 (여수)",
+   "entityType": "full villa",
+   "description": "전남 여수에 위치한 풀빌라로, 개별 수영장과 오션뷰를 자랑하며 고급스러운 휴가를 선사합니다.",
+   "aliases": [
+    "디마레 (여수)",
+    "여수 디마레",
+    "디마레"
+   ],
+   "regionHint": {
+    "province": "전남",
+    "district": null,
+    "text": "전남 "
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "나로부터풀빌라-강릉",
+   "entityName": "나로부터풀빌라 (강릉)",
+   "entityType": "full villa",
+   "description": "강원 강릉에 위치한 풀빌라로, 동해 바다를 조망하며 프라이빗한 수영장을 이용할 수 있는 숙소입니다.",
+   "aliases": [
+    "나로부터풀빌라 (강릉)",
+    "강릉 나로부터",
+    "강릉 나로부터 풀빌라",
+    "나로부터풀빌라",
+    "나로부터 풀빌라"
+   ],
+   "regionHint": {
+    "province": "강원",
+    "district": null,
+    "text": "강원 "
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "부산-반월풀빌라",
+   "entityName": "부산 반월풀빌라",
+   "entityType": "full villa",
+   "description": "부산에 위치한 풀빌라로, 오션뷰와 함께 개별 수영장을 갖춰 도심 속에서 특별한 휴가를 즐길 수 있습니다.",
+   "aliases": [
+    "부산 반월풀빌라",
+    "반월풀빌라",
+    "부산 해운대 반월풀빌라",
+    "반월 풀빌라"
+   ],
+   "regionHint": {
+    "province": "부산",
+    "district": null,
+    "text": "부산"
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "거제-라모타-풀빌라",
+   "entityName": "거제 라모타 풀빌라",
+   "entityType": "full villa",
+   "description": "거제도에 위치한 풀빌라로, 아름다운 바다 전망과 함께 프라이빗한 수영장을 갖춘 숙소입니다.",
+   "aliases": [
+    "거제 라모타 풀빌라",
+    "라모타 풀빌라"
+   ],
+   "regionHint": {
+    "province": null,
+    "district": null,
+    "text": null
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "가평-두밀두밀-풀빌라",
+   "entityName": "가평 두밀두밀 풀빌라",
+   "entityType": "풀빌라",
+   "description": "경기도 가평에 있는 두밀두밀 풀빌라 숙박시설이다.",
+   "aliases": [
+    "가평 두밀두밀 풀빌라"
+   ],
+   "regionHint": {
+    "province": "경기",
+    "district": null,
+    "text": "경기도 "
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "유앤아이제주-풀빌라",
+   "entityName": "유앤아이제주 풀빌라",
+   "entityType": "풀빌라",
+   "description": "제주 지역의 풀빌라 숙박시설로, ‘유앤아이제주’라는 이름으로 운영된다.",
+   "aliases": [
+    "유앤아이제주 풀빌라",
+    "제주 유앤아이제주"
+   ],
+   "regionHint": {
+    "province": "제주",
+    "district": null,
+    "text": "제주 "
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "제주-엠버퓨어힐",
+   "entityName": "제주 엠버퓨어힐",
+   "entityType": "villa",
+   "description": "제주도에 있는 풀빌라 숙소입니다.",
+   "aliases": [
+    "제주 엠버퓨어힐"
+   ],
+   "regionHint": {
+    "province": "제주",
+    "district": null,
+    "text": "제주도"
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "포항-네이처-풀빌라",
+   "entityName": "포항 네이처 풀빌라",
+   "entityType": "villa",
+   "description": "경상북도 포항시에 있는 풀빌라 숙소입니다.",
+   "aliases": [
+    "포항 네이처 풀빌라"
+   ],
+   "regionHint": {
+    "province": "경북",
+    "district": "포항시",
+    "text": "경상북도 포항시"
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "강릉-라미아까사-풀빌라",
+   "entityName": "강릉 라미아까사 풀빌라",
+   "entityType": "villa",
+   "description": "강원도 강릉시에 있는 풀빌라 숙소입니다.",
+   "aliases": [
+    "강릉 라미아까사 풀빌라"
+   ],
+   "regionHint": {
+    "province": "강원",
+    "district": "강릉시",
+    "text": "강원도 강릉시"
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "다온해-풀빌라",
+   "entityName": "다온해 풀빌라",
+   "entityType": "villa",
+   "description": "풀빌라 숙소입니다.",
+   "aliases": [
+    "다온해 풀빌라"
+   ],
+   "regionHint": {
+    "province": null,
+    "district": null,
+    "text": null
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "레이키푸이스토-풀빌라",
+   "entityName": "레이키푸이스토 풀빌라",
+   "entityType": "villa accommodation",
+   "description": "풀빌라 형태로 운영되는 숙박시설이다.",
+   "aliases": [
+    "레이키푸이스토 풀빌라",
+    "가평 레이키푸이스토 풀빌라"
+   ],
+   "regionHint": {
+    "province": null,
+    "district": null,
+    "text": null
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "가평-골드문풀빌라글램핑",
+   "entityName": "가평 골드문풀빌라글램핑",
+   "entityType": "villa",
+   "description": "경기도 가평군에 있는 풀빌라형 글램핑 숙소입니다.",
+   "aliases": [
+    "가평 골드문풀빌라글램핑"
+   ],
+   "regionHint": {
+    "province": "경기",
+    "district": "가평군",
+    "text": "경기도 가평군"
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "한옥-풀빌라-가평재",
+   "entityName": "한옥 풀빌라 가평재",
+   "entityType": "한옥 풀빌라",
+   "description": "경기도 가평군에 있는 한옥 풀빌라 숙소입니다.",
+   "aliases": [
+    "한옥 풀빌라 가평재"
+   ],
+   "regionHint": {
+    "province": "경기",
+    "district": "가평군",
+    "text": "경기도 가평군"
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "흘로부산",
+   "entityName": "흘로부산",
+   "entityType": "villa",
+   "description": "풀빌라 숙소입니다.",
+   "aliases": [
+    "흘로부산"
+   ],
+   "regionHint": {
+    "province": null,
+    "district": null,
+    "text": null
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "당근료칸풀빌라",
+   "entityName": "당근료칸풀빌라",
+   "entityType": "villa",
+   "description": "료칸 콘셉트의 풀빌라 숙소입니다.",
+   "aliases": [
+    "당근료칸풀빌라"
+   ],
+   "regionHint": {
+    "province": null,
+    "district": null,
+    "text": null
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "은하눌풀빌라",
+   "entityName": "은하눌풀빌라",
+   "entityType": "villa",
+   "description": "풀빌라 숙소입니다.",
+   "aliases": [
+    "은하눌풀빌라"
+   ],
+   "regionHint": {
+    "province": null,
+    "district": null,
+    "text": null
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "대릉원",
+   "entityName": "대릉원",
+   "entityType": "historical site",
+   "description": "경상북도 경주에 위치한 신라 시대 고분군으로, 천마총 등 왕릉과 유적을 포함하고 있습니다.",
+   "aliases": [
+    "대릉원",
+    "대릉원 고분군",
+    "대릉원 (미추왕릉·천마총)",
+    "경주 대릉원",
+    "대릉원 일대"
+   ],
+   "regionHint": {
+    "province": "경북",
+    "district": null,
+    "text": "경상북도 "
+   },
+   "grade": "D",
+   "candidateCount": 2,
+   "best": {
+    "contentId": "1492402",
+    "title": "경주 대릉원 일원",
+    "addr": "경상북도 경주시 황남동 31-1",
+    "contentTypeId": "12",
+    "mapx": "129.2128000000",
+    "mapy": "35.8382000000",
+    "nameSim": 0.5,
+    "nameRel": "similar",
+    "candProv": "경북",
+    "candDist": "경주시",
+    "provMatch": true,
+    "distMatch": false,
+    "score": 37.5,
+    "blocked": false,
+    "reasons": [],
+    "source": "with"
+   },
+   "alternatives": [
+    {
+     "contentId": "126214",
+     "title": "천마총(대릉원)",
+     "addr": "경상북도 경주시 계림로 9",
+     "contentTypeId": "12",
+     "mapx": "129.2104685042",
+     "mapy": "35.8386435657",
+     "nameSim": 0.0,
+     "nameRel": "similar",
+     "candProv": "경북",
+     "candDist": "경주시",
+     "provMatch": true,
+     "distMatch": false,
+     "score": 10.0,
+     "blocked": false,
+     "reasons": [],
+     "source": "with"
+    }
+   ],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "첨성대",
+   "entityName": "첨성대",
+   "entityType": "observatory",
+   "description": "경상북도 경주시에 위치한 신라 시대의 천문 관측대로, 동양에서 가장 오래된 천문대 중 하나입니다.",
+   "aliases": [
+    "첨성대",
+    "경주 첨성대"
+   ],
+   "regionHint": {
+    "province": "경북",
+    "district": "경주시",
+    "text": "경상북도 경주시"
+   },
+   "grade": "D",
+   "candidateCount": 2,
+   "best": {
+    "contentId": "126207",
+    "title": "경주 첨성대",
+    "addr": "경상북도 경주시 첨성로 140-25",
+    "contentTypeId": "12",
+    "mapx": "129.2185345378",
+    "mapy": "35.8343303427",
+    "nameSim": 0.667,
+    "nameRel": "similar",
+    "candProv": "경북",
+    "candDist": "경주시",
+    "provMatch": true,
+    "distMatch": true,
+    "score": 56.7,
+    "blocked": false,
+    "reasons": [],
+    "source": "with"
+   },
+   "alternatives": [
+    {
+     "contentId": "126207",
+     "title": "경주 첨성대",
+     "addr": "경상북도 경주시 첨성로 140-25",
+     "contentTypeId": "12",
+     "mapx": "129.2185345378",
+     "mapy": "35.8343303427",
+     "nameSim": 0.667,
+     "nameRel": "similar",
+     "candProv": "경북",
+     "candDist": "경주시",
+     "provMatch": true,
+     "distMatch": true,
+     "score": 56.7,
+     "blocked": false,
+     "reasons": [],
+     "source": "pet"
+    }
+   ],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "북촌-한옥마을",
+   "entityName": "북촌 한옥마을",
+   "entityType": "place",
+   "description": "서울특별시 종로구에 위치한 전통 한옥 주거지로, 조선시대 사대부들의 거주지였다.",
+   "aliases": [
+    "북촌 한옥마을",
+    "북촌",
+    "북촌한옥마을",
+    "서울 북촌 한옥마을",
+    "서울 북촌한옥마을",
+    "서울 북촌",
+    "Bukchon Hanok Village"
+   ],
+   "regionHint": {
+    "province": "서울",
+    "district": "종로구",
+    "text": "서울특별시 종로구"
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "카멜리아힐",
+   "entityName": "카멜리아힐",
+   "entityType": "arboretum",
+   "description": "제주도 서귀포시에 위치한 동백 수목원으로, 다양한 품종의 동백꽃을 감상할 수 있습니다.",
+   "aliases": [
+    "카멜리아힐",
+    "제주 카멜리아힐",
+    "카멜리아 힐"
+   ],
+   "regionHint": {
+    "province": "제주",
+    "district": "서귀포시",
+    "text": "제주도 서귀포시"
+   },
+   "grade": "A",
+   "candidateCount": 2,
+   "best": {
+    "contentId": "741109",
+    "title": "카멜리아힐",
+    "addr": "제주특별자치도 서귀포시 안덕면 병악로 166",
+    "contentTypeId": "12",
+    "mapx": "126.3682546610",
+    "mapy": "33.2898683072",
+    "nameSim": 1.0,
+    "nameRel": "exact",
+    "candProv": "제주",
+    "candDist": "서귀포",
+    "provMatch": true,
+    "distMatch": true,
+    "score": 75.0,
+    "blocked": false,
+    "reasons": [],
+    "source": "with"
+   },
+   "alternatives": [
+    {
+     "contentId": "741109",
+     "title": "카멜리아힐",
+     "addr": "제주특별자치도 서귀포시 안덕면 병악로 166",
+     "contentTypeId": "12",
+     "mapx": "126.3682546610",
+     "mapy": "33.2898683072",
+     "nameSim": 1.0,
+     "nameRel": "exact",
+     "candProv": "제주",
+     "candDist": "서귀포",
+     "provMatch": true,
+     "distMatch": true,
+     "score": 75.0,
+     "blocked": false,
+     "reasons": [],
+     "source": "pet"
+    }
+   ],
+   "detailTargets": [
+    [
+     "pet",
+     "741109"
+    ],
+    [
+     "with",
+     "741109"
+    ]
+   ]
+  },
+  {
+   "entitySlug": "롯데월드-어드벤처-부산",
+   "entityName": "롯데월드 어드벤처 부산",
+   "entityType": "amusement park",
+   "description": "부산광역시 기장군에 위치한 롯데월드의 테마파크로, 2022년 개장했습니다.",
+   "aliases": [
+    "롯데월드 어드벤처 부산",
+    "부산 롯데월드",
+    "롯데월드 아드벤처 부산",
+    "롯데월드 부산"
+   ],
+   "regionHint": {
+    "province": "부산",
+    "district": "기장군",
+    "text": "부산광역시 기장군"
+   },
+   "grade": "A",
+   "candidateCount": 1,
+   "best": {
+    "contentId": "2815627",
+    "title": "롯데월드 어드벤처 부산",
+    "addr": "부산광역시 기장군 동부산관광로 42",
+    "contentTypeId": "12",
+    "mapx": "129.2129698479",
+    "mapy": "35.1960278871",
+    "nameSim": 1.0,
+    "nameRel": "exact",
+    "candProv": "부산",
+    "candDist": "기장",
+    "provMatch": true,
+    "distMatch": true,
+    "score": 75.0,
+    "blocked": false,
+    "reasons": [],
+    "source": "with"
+   },
+   "alternatives": [],
+   "detailTargets": [
+    [
+     "with",
+     "2815627"
+    ]
+   ]
+  },
+  {
+   "entitySlug": "국립중앙박물관",
+   "entityName": "국립중앙박물관",
+   "entityType": "museum",
+   "description": "대한민국 역사와 문화를 대표하는 국립박물관으로, 고고학, 역사, 미술 등 다양한 유물을 소장·전시합니다.",
+   "aliases": [
+    "국립중앙박물관",
+    "국립중앙박물관 (서울)",
+    "서울 국립중앙박물관",
+    "National Museum of Korea"
+   ],
+   "regionHint": {
+    "province": null,
+    "district": null,
+    "text": null
+   },
+   "grade": "B",
+   "candidateCount": 2,
+   "best": {
+    "contentId": "129703",
+    "title": "국립중앙박물관",
+    "addr": "서울특별시 용산구 서빙고로 137 (용산동6가)",
+    "contentTypeId": "14",
+    "mapx": "126.9791124287",
+    "mapy": "37.5211167887",
+    "nameSim": 1.0,
+    "nameRel": "exact",
+    "candProv": "서울",
+    "candDist": "용산",
+    "provMatch": false,
+    "distMatch": false,
+    "score": 55.0,
+    "blocked": false,
+    "reasons": [],
+    "source": "with"
+   },
+   "alternatives": [
+    {
+     "contentId": "1177980",
+     "title": "국립중앙박물관 어린이박물관",
+     "addr": "서울특별시 용산구 서빙고로 137",
+     "contentTypeId": "14",
+     "mapx": "126.9803447000",
+     "mapy": "37.5240132522",
+     "nameSim": 0.75,
+     "nameRel": "similar",
+     "candProv": "서울",
+     "candDist": "용산",
+     "provMatch": false,
+     "distMatch": false,
+     "score": 41.2,
+     "blocked": false,
+     "reasons": [],
+     "source": "with"
+    }
+   ],
+   "detailTargets": [
+    [
+     "with",
+     "129703"
+    ]
+   ]
+  },
+  {
+   "entitySlug": "코엑스-쇼핑몰",
+   "entityName": "코엑스 (쇼핑몰)",
+   "entityType": "convention center",
+   "description": "서울 강남구 삼성동에 있는 복합문화공간으로, 쇼핑몰과 전시·컨벤션 시설, 아쿠아리움 등을 갖추고 있다.",
+   "aliases": [
+    "코엑스 (쇼핑몰)",
+    "코엑스"
+   ],
+   "regionHint": {
+    "province": "서울",
+    "district": "강남구",
+    "text": "서울 강남구"
+   },
+   "grade": "A",
+   "candidateCount": 21,
+   "best": {
+    "contentId": "229901",
+    "title": "코엑스",
+    "addr": "서울특별시 강남구 영동대로 513",
+    "contentTypeId": "14",
+    "mapx": "127.0591373713",
+    "mapy": "37.5116911793",
+    "nameSim": 1.0,
+    "nameRel": "exact",
+    "candProv": "서울",
+    "candDist": "강남",
+    "provMatch": true,
+    "distMatch": true,
+    "score": 75.0,
+    "blocked": false,
+    "reasons": [],
+    "source": "with"
+   },
+   "alternatives": [
+    {
+     "contentId": "130284",
+     "title": "코엑스 아쿠아리움",
+     "addr": "서울특별시 강남구 영동대로 513 (삼성동)",
+     "contentTypeId": "14",
+     "mapx": "127.0591151494",
+     "mapy": "37.5117550600",
+     "nameSim": 0.444,
+     "nameRel": "similar",
+     "candProv": "서울",
+     "candDist": "강남",
+     "provMatch": true,
+     "distMatch": true,
+     "score": 44.4,
+     "blocked": false,
+     "reasons": [],
+     "source": "with"
+    },
+    {
+     "contentId": "1984944",
+     "title": "스타필드 코엑스몰",
+     "addr": "서울특별시 강남구 영동대로 513 (삼성동)",
+     "contentTypeId": "38",
+     "mapx": "127.0592035846",
+     "mapy": "37.5118651508",
+     "nameSim": 0.444,
+     "nameRel": "similar",
+     "candProv": "서울",
+     "candDist": "강남",
+     "provMatch": true,
+     "distMatch": true,
+     "score": 44.4,
+     "blocked": false,
+     "reasons": [],
+     "source": "with"
+    },
+    {
+     "contentId": "3514681",
+     "title": "글래드 강남 코엑스센터",
+     "addr": "서울특별시 강남구 테헤란로 610 (대치동)",
+     "contentTypeId": "32",
+     "mapx": "127.0645418473",
+     "mapy": "37.5088228992",
+     "nameSim": 0.364,
+     "nameRel": "similar",
+     "candProv": "서울",
+     "candDist": "강남",
+     "provMatch": true,
+     "distMatch": true,
+     "score": 40.0,
+     "blocked": false,
+     "reasons": [],
+     "source": "with"
+    }
+   ],
+   "detailTargets": [
+    [
+     "with",
+     "229901"
+    ]
+   ]
+  },
+  {
+   "entitySlug": "별마당-도서관-starfield-library",
+   "entityName": "별마당 도서관 (Starfield Library)",
+   "entityType": "library",
+   "description": "스타필드 코엑스몰에 위치한 개방형 도서관으로, 높은 서가와 다양한 도서, 문화 행사를 제공합니다.",
+   "aliases": [
+    "별마당 도서관 (Starfield Library)",
+    "별마당도서관",
+    "코엑스 별마당 도서관",
+    "코엑스 별마당도서관",
+    "별마당 도서관",
+    "별마당도서관 (코엑스)",
+    "지혜의 숲"
+   ],
+   "regionHint": {
+    "province": null,
+    "district": null,
+    "text": null
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "코엑스-아쿠아리움",
+   "entityName": "코엑스 아쿠아리움",
+   "entityType": "place",
+   "description": "서울 강남구 코엑스 내에 위치한 다양한 해양 생물을 전시하는 수족관입니다.",
+   "aliases": [
+    "코엑스 아쿠아리움",
+    "씨라이프 코엑스 아쿠아리움",
+    "스타필드 코엑스 아쿠아리움",
+    "아쿠아리움",
+    "서울 씨라이프 코엑스 아쿠아리움",
+    "COEX 씨라이프 아쿠아리움",
+    "SEA LIFE 코엑스 아쿠아리움"
+   ],
+   "regionHint": {
+    "province": "서울",
+    "district": "강남구",
+    "text": "서울 강남구"
+   },
+   "grade": "A",
+   "candidateCount": 1,
+   "best": {
+    "contentId": "130284",
+    "title": "코엑스 아쿠아리움",
+    "addr": "서울특별시 강남구 영동대로 513 (삼성동)",
+    "contentTypeId": "14",
+    "mapx": "127.0591151494",
+    "mapy": "37.5117550600",
+    "nameSim": 1.0,
+    "nameRel": "exact",
+    "candProv": "서울",
+    "candDist": "강남",
+    "provMatch": true,
+    "distMatch": true,
+    "score": 75.0,
+    "blocked": false,
+    "reasons": [],
+    "source": "with"
+   },
+   "alternatives": [],
+   "detailTargets": [
+    [
+     "with",
+     "130284"
+    ]
+   ]
+  },
+  {
+   "entitySlug": "하이커-그라운드",
+   "entityName": "하이커 그라운드",
+   "entityType": "cultural complex",
+   "description": "서울 중구에 위치한 한국관광공사의 복합 문화 공간으로, K-팝, 미디어아트 등 한국 문화를 체험할 수 있습니다.",
+   "aliases": [
+    "하이커 그라운드",
+    "하이커 그라운드 (HiKR GROUND)"
+   ],
+   "regionHint": {
+    "province": "서울",
+    "district": null,
+    "text": "서울 "
+   },
+   "grade": "A",
+   "candidateCount": 1,
+   "best": {
+    "contentId": "2834048",
+    "title": "하이커 그라운드",
+    "addr": "서울특별시 중구 청계천로 40 한국관광공사 서울센터",
+    "contentTypeId": "14",
+    "mapx": "126.9816266395",
+    "mapy": "37.5685272932",
+    "nameSim": 1.0,
+    "nameRel": "exact",
+    "candProv": "서울",
+    "candDist": "중",
+    "provMatch": true,
+    "distMatch": false,
+    "score": 65.0,
+    "blocked": false,
+    "reasons": [],
+    "source": "with"
+   },
+   "alternatives": [],
+   "detailTargets": [
+    [
+     "with",
+     "2834048"
+    ]
+   ]
+  },
+  {
+   "entitySlug": "ddp",
+   "entityName": "DDP",
+   "entityType": "landmark",
+   "description": "대한민국 서울 동대문에 위치한 복합문화공간으로, 세계적인 건축가 자하 하디드가 설계했으며 전시, 패션쇼 등이 열립니다.",
+   "aliases": [
+    "DDP",
+    "동대문 디자인 플라자 (DDP)",
+    "동대문디자인플라자 (DDP)",
+    "서울 DDP",
+    "동대문 DDP (디자인 플라자)",
+    "DDP (동대문디자인플라자)",
+    "동대문 디자인 플라자",
+    "동대문디자인플라자(DDP)",
+    "DDP(동대문디자인플라자)",
+    "동대문 디자인 플라자(DDP)",
+    "동대문 DDP",
+    "DDP (동대문 디자인 플라자)",
+    "동대문디자인플라자"
+   ],
+   "regionHint": {
+    "province": "서울",
+    "district": null,
+    "text": "서울 "
+   },
+   "grade": "D",
+   "candidateCount": 1,
+   "best": {
+    "contentId": "2470006",
+    "title": "동대문디자인플라자(DDP)",
+    "addr": "서울특별시 중구 을지로 281 (을지로7가)",
+    "contentTypeId": "12",
+    "mapx": "127.0095547691",
+    "mapy": "37.5660539726",
+    "nameSim": 0.0,
+    "nameRel": "similar",
+    "candProv": "서울",
+    "candDist": "중",
+    "provMatch": true,
+    "distMatch": false,
+    "score": 10.0,
+    "blocked": false,
+    "reasons": [],
+    "source": "pet"
+   },
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "서울식물원",
+   "entityName": "서울식물원",
+   "entityType": "organization",
+   "description": "서울 강서구에 위치한 식물원으로, 다양한 식물 전시와 교육 프로그램을 제공합니다.",
+   "aliases": [
+    "서울식물원",
+    "서울 식물원"
+   ],
+   "regionHint": {
+    "province": "서울",
+    "district": "강서구",
+    "text": "서울 강서구"
+   },
+   "grade": "A",
+   "candidateCount": 3,
+   "best": {
+    "contentId": "2589349",
+    "title": "서울식물원",
+    "addr": "서울특별시 강서구 마곡동로 161 (마곡동)",
+    "contentTypeId": "12",
+    "mapx": "126.8360015625",
+    "mapy": "37.5691701546",
+    "nameSim": 1.0,
+    "nameRel": "exact",
+    "candProv": "서울",
+    "candDist": "강서",
+    "provMatch": true,
+    "distMatch": true,
+    "score": 75.0,
+    "blocked": false,
+    "reasons": [],
+    "source": "with"
+   },
+   "alternatives": [
+    {
+     "contentId": "2589349",
+     "title": "서울식물원",
+     "addr": "서울특별시 강서구 마곡동로 161 (마곡동)",
+     "contentTypeId": "12",
+     "mapx": "126.8360015625",
+     "mapy": "37.5691701546",
+     "nameSim": 1.0,
+     "nameRel": "exact",
+     "candProv": "서울",
+     "candDist": "강서",
+     "provMatch": true,
+     "distMatch": true,
+     "score": 75.0,
+     "blocked": false,
+     "reasons": [],
+     "source": "pet"
+    },
+    {
+     "contentId": "2733983",
+     "title": "서울식물원 호수공원",
+     "addr": "서울특별시 강서구 마곡동로 161 (마곡동)",
+     "contentTypeId": "12",
+     "mapx": "126.8360015625",
+     "mapy": "37.5691701546",
+     "nameSim": 0.667,
+     "nameRel": "similar",
+     "candProv": "서울",
+     "candDist": "강서",
+     "provMatch": true,
+     "distMatch": true,
+     "score": 56.7,
+     "blocked": false,
+     "reasons": [],
+     "source": "with"
+    }
+   ],
+   "detailTargets": [
+    [
+     "pet",
+     "2589349"
+    ],
+    [
+     "with",
+     "2589349"
+    ]
+   ]
+  },
+  {
+   "entitySlug": "주렁주렁-동물원-영등포점",
+   "entityName": "주렁주렁 동물원 영등포점",
+   "entityType": "zoo",
+   "description": "서울 영등포 타임스퀘어에 위치한 실내 동물원으로, 다양한 동물들을 가까이에서 만날 수 있는 체험형 공간입니다.",
+   "aliases": [
+    "주렁주렁 동물원 영등포점",
+    "주렁주렁 동물원 영등포"
+   ],
+   "regionHint": {
+    "province": "서울",
+    "district": null,
+    "text": "서울 "
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "쥬라리움-금천점",
+   "entityName": "쥬라리움 금천점",
+   "entityType": "zoo",
+   "description": "서울 금천구에 위치한 실내 동물원으로, 다양한 파충류와 소동물을 가까이에서 관찰하고 체험할 수 있습니다.",
+   "aliases": [
+    "쥬라리움 금천점"
+   ],
+   "regionHint": {
+    "province": "서울",
+    "district": "금천구",
+    "text": "서울 금천구"
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "아트하우스-모모",
+   "entityName": "아트하우스 모모",
+   "entityType": "영화관",
+   "description": "서울 이화여자대학교 ECC에 있는 예술영화관으로, 독립·예술영화와 다양한 기획전을 상영합니다.",
+   "aliases": [
+    "아트하우스 모모"
+   ],
+   "regionHint": {
+    "province": "서울",
+    "district": null,
+    "text": "서울 "
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "국립현대미술관-서울",
+   "entityName": "국립현대미술관 서울",
+   "entityType": "art museum",
+   "description": "2013년 개관한 서울 종로구 소재 국립미술관으로, 현대미술의 다양한 흐름을 소개합니다.",
+   "aliases": [
+    "국립현대미술관 (서울관)",
+    "국립현대미술관 서울",
+    "국립현대미술관 서울관(MMCA)",
+    "국립현대미술관 (MMCA 서울관)",
+    "국립현대미술관 MMCA 서울관",
+    "국립현대미술관 서울관 (MMCA)",
+    "국립현대미술관(MMCA) 서울관",
+    "국립현대미술관 서울관",
+    "국립현대미술관(MMCA) 서울",
+    "국립현대미술관",
+    "국립현대미술관 서울 (MMCA)"
+   ],
+   "regionHint": {
+    "province": "서울",
+    "district": "종로구",
+    "text": "서울 종로구"
+   },
+   "grade": "A",
+   "candidateCount": 1,
+   "best": {
+    "contentId": "1934593",
+    "title": "국립현대미술관 서울",
+    "addr": "서울특별시 종로구 삼청로 30",
+    "contentTypeId": "14",
+    "mapx": "126.9799876231",
+    "mapy": "37.5785954802",
+    "nameSim": 1.0,
+    "nameRel": "exact",
+    "candProv": "서울",
+    "candDist": "종로",
+    "provMatch": true,
+    "distMatch": true,
+    "score": 75.0,
+    "blocked": false,
+    "reasons": [],
+    "source": "with"
+   },
+   "alternatives": [],
+   "detailTargets": [
+    [
+     "with",
+     "1934593"
+    ]
+   ]
+  },
+  {
+   "entitySlug": "n서울타워",
+   "entityName": "N서울타워",
+   "entityType": "tower",
+   "description": "1975년 서울 남산에 세워진 대한민국의 대표적인 랜드마크이자 전망대입니다.",
+   "aliases": [
+    "N서울타워",
+    "남산타워",
+    "N서울타워 (남산타워)",
+    "N서울타워 (남산)",
+    "남산서울타워",
+    "남산 N서울타워",
+    "서울 N서울타워",
+    "N 서울 타워",
+    "남산 서울타워"
+   ],
+   "regionHint": {
+    "province": "서울",
+    "district": null,
+    "text": "서울 "
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "반포한강공원",
+   "entityName": "반포한강공원",
+   "entityType": "park",
+   "description": "서울 서초구에 위치한 한강공원으로, 달빛무지개분수와 세빛섬이 있어 야경 명소로 유명합니다.",
+   "aliases": [
+    "반포한강공원",
+    "반포 한강공원"
+   ],
+   "regionHint": {
+    "province": "서울",
+    "district": "서초구",
+    "text": "서울 서초구"
+   },
+   "grade": "A",
+   "candidateCount": 1,
+   "best": {
+    "contentId": "970138",
+    "title": "반포한강공원",
+    "addr": "서울특별시 서초구 신반포로11길 40 (반포동)",
+    "contentTypeId": "12",
+    "mapx": "126.9927514401",
+    "mapy": "37.5076862314",
+    "nameSim": 1.0,
+    "nameRel": "exact",
+    "candProv": "서울",
+    "candDist": "서초",
+    "provMatch": true,
+    "distMatch": true,
+    "score": 75.0,
+    "blocked": false,
+    "reasons": [],
+    "source": "with"
+   },
+   "alternatives": [],
+   "detailTargets": [
+    [
+     "with",
+     "970138"
+    ]
+   ]
+  },
+  {
+   "entitySlug": "낙산공원",
+   "entityName": "낙산공원",
+   "entityType": "park",
+   "description": "서울 종로구에 위치한 공원으로, 서울 성곽을 따라 조성되어 있으며 아름다운 야경을 감상할 수 있습니다.",
+   "aliases": [
+    "낙산공원",
+    "서울 낙산공원"
+   ],
+   "regionHint": {
+    "province": "서울",
+    "district": "종로구",
+    "text": "서울 종로구"
+   },
+   "grade": "A",
+   "candidateCount": 2,
+   "best": {
+    "contentId": "129501",
+    "title": "낙산공원",
+    "addr": "서울특별시 종로구 낙산길 41 (동숭동)",
+    "contentTypeId": "12",
+    "mapx": "127.0064960929",
+    "mapy": "37.5805179477",
+    "nameSim": 1.0,
+    "nameRel": "exact",
+    "candProv": "서울",
+    "candDist": "종로",
+    "provMatch": true,
+    "distMatch": true,
+    "score": 75.0,
+    "blocked": false,
+    "reasons": [],
+    "source": "with"
+   },
+   "alternatives": [
+    {
+     "contentId": "129501",
+     "title": "낙산공원",
+     "addr": "서울특별시 종로구 낙산길 41 (동숭동)",
+     "contentTypeId": "12",
+     "mapx": "127.0064960929",
+     "mapy": "37.5805179477",
+     "nameSim": 1.0,
+     "nameRel": "exact",
+     "candProv": "서울",
+     "candDist": "종로",
+     "provMatch": true,
+     "distMatch": true,
+     "score": 75.0,
+     "blocked": false,
+     "reasons": [],
+     "source": "pet"
+    }
+   ],
+   "detailTargets": [
+    [
+     "pet",
+     "129501"
+    ],
+    [
+     "with",
+     "129501"
+    ]
+   ]
+  },
+  {
+   "entitySlug": "서울-낙산공원-성곽길",
+   "entityName": "서울 낙산공원 성곽길",
+   "entityType": "walking trail",
+   "description": "서울특별시 종로구 낙산공원 일대에서 한양도성 성곽을 따라 걷는 산책길이다.",
+   "aliases": [
+    "서울 낙산공원 성곽길",
+    "낙산공원 성곽길"
+   ],
+   "regionHint": {
+    "province": "서울",
+    "district": "종로구",
+    "text": "서울특별시 종로구"
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "황령산-전망대",
+   "entityName": "황령산 전망대",
+   "entityType": "observatory",
+   "description": "부산 부산진구에 위치한 황령산 정상의 전망대로, 부산 시내와 광안대교 야경을 조망할 수 있습니다.",
+   "aliases": [
+    "황령산 전망대"
+   ],
+   "regionHint": {
+    "province": "부산",
+    "district": "부산진구",
+    "text": "부산 부산진구"
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "북악스카이웨이-팔각정",
+   "entityName": "북악스카이웨이 팔각정",
+   "entityType": "observatory",
+   "description": "서울 종로구에 위치한 북악스카이웨이의 전망대로, 서울 시내와 북한산의 아름다운 풍경을 감상할 수 있습니다.",
+   "aliases": [
+    "북악스카이웨이 팔각정",
+    "북악 팔각정",
+    "북악팔각정",
+    "북악스카이웨이 (팔각정)"
+   ],
+   "regionHint": {
+    "province": "서울",
+    "district": "종로구",
+    "text": "서울 종로구"
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "송도해수욕장",
+   "entityName": "송도해수욕장",
+   "entityType": "beach",
+   "description": "부산광역시 서구에 있는 해수욕장으로, 1913년 개장한 대한민국 최초의 공설 해수욕장으로 알려져 있다.",
+   "aliases": [
+    "송도해수욕장"
+   ],
+   "regionHint": {
+    "province": "부산",
+    "district": null,
+    "text": "부산광역시 "
+   },
+   "grade": "A",
+   "candidateCount": 3,
+   "best": {
+    "contentId": "126122",
+    "title": "부산 송도해수욕장",
+    "addr": "부산광역시 서구 송도해변로 100",
+    "contentTypeId": "12",
+    "mapx": "129.0164304362",
+    "mapy": "35.0738858025",
+    "nameSim": 0.95,
+    "nameRel": "region_prefix",
+    "candProv": "부산",
+    "candDist": "서",
+    "provMatch": true,
+    "distMatch": false,
+    "score": 62.2,
+    "blocked": false,
+    "reasons": [],
+    "source": "with"
+   },
+   "alternatives": [
+    {
+     "contentId": "126122",
+     "title": "부산 송도해수욕장",
+     "addr": "부산광역시 서구 송도해변로 100",
+     "contentTypeId": "12",
+     "mapx": "129.0164304362",
+     "mapy": "35.0738858025",
+     "nameSim": 0.95,
+     "nameRel": "region_prefix",
+     "candProv": "부산",
+     "candDist": "서",
+     "provMatch": true,
+     "distMatch": false,
+     "score": 62.2,
+     "blocked": false,
+     "reasons": [],
+     "source": "pet"
+    },
+    {
+     "contentId": "4275589",
+     "title": "부원냉삼집 송도해수욕장점",
+     "addr": "부산광역시 서구 등대로 9 (암남동) 301동 1층 103호",
+     "contentTypeId": "39",
+     "mapx": "129.0240935122",
+     "mapy": "35.0767112274",
+     "nameSim": 0.625,
+     "nameRel": "similar",
+     "candProv": "부산",
+     "candDist": "서",
+     "provMatch": true,
+     "distMatch": false,
+     "score": 44.4,
+     "blocked": true,
+     "reasons": [
+      "BRANCH_MISMATCH"
+     ],
+     "source": "with"
+    }
+   ],
+   "detailTargets": [
+    [
+     "pet",
+     "126122"
+    ],
+    [
+     "with",
+     "126122"
+    ]
+   ]
+  },
+  {
+   "entitySlug": "남한산성-서문전망대",
+   "entityName": "남한산성 서문전망대",
+   "entityType": "viewpoint",
+   "description": "경기도 광주시 남한산성 서문 인근의 전망 지점으로, 성곽과 서울·수도권 일대의 경관을 볼 수 있다.",
+   "aliases": [
+    "남한산성 서문전망대"
+   ],
+   "regionHint": {
+    "province": "경기",
+    "district": "광주시",
+    "text": "경기도 광주시"
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "창덕궁",
+   "entityName": "창덕궁",
+   "entityType": "place",
+   "description": "조선 시대에 지어진 한국의 궁궐로, 자연과의 조화를 중시한 건축 양식이 특징입니다. 1997년 유네스코 세계유산으로 등재되었습니다.",
+   "aliases": [
+    "창덕궁",
+    "Changdeokgung Palace"
+   ],
+   "regionHint": {
+    "province": null,
+    "district": null,
+    "text": null
+   },
+   "grade": "D",
+   "candidateCount": 4,
+   "best": {
+    "contentId": "127642",
+    "title": "창덕궁과 후원 [유네스코 세계유산]",
+    "addr": "서울특별시 종로구 율곡로 99 (와룡동)",
+    "contentTypeId": "12",
+    "mapx": "126.9902306310",
+    "mapy": "37.5776507425",
+    "nameSim": 0.571,
+    "nameRel": "similar",
+    "candProv": "서울",
+    "candDist": "종로",
+    "provMatch": false,
+    "distMatch": false,
+    "score": 31.4,
+    "blocked": false,
+    "reasons": [],
+    "source": "with"
+   },
+   "alternatives": [
+    {
+     "contentId": "1604941",
+     "title": "창덕궁 낙선재",
+     "addr": "서울특별시 종로구 율곡로 99 (와룡동)",
+     "contentTypeId": "12",
+     "mapx": "126.9902306310",
+     "mapy": "37.5776507425",
+     "nameSim": 0.571,
+     "nameRel": "similar",
+     "candProv": "서울",
+     "candDist": "종로",
+     "provMatch": false,
+     "distMatch": false,
+     "score": 31.4,
+     "blocked": false,
+     "reasons": [],
+     "source": "with"
+    },
+    {
+     "contentId": "1604953",
+     "title": "창덕궁 인정문",
+     "addr": "서울특별시 종로구 율곡로 99",
+     "contentTypeId": "12",
+     "mapx": "126.9911643062",
+     "mapy": "37.5787428866",
+     "nameSim": 0.571,
+     "nameRel": "similar",
+     "candProv": "서울",
+     "candDist": "종로",
+     "provMatch": false,
+     "distMatch": false,
+     "score": 31.4,
+     "blocked": false,
+     "reasons": [],
+     "source": "with"
+    },
+    {
+     "contentId": "2910025",
+     "title": "이새 창덕궁점",
+     "addr": "서울특별시 종로구 창덕궁1길 12 (원서동) 1층",
+     "contentTypeId": "38",
+     "mapx": "126.988574312089",
+     "mapy": "37.5794566278205",
+     "nameSim": 0.571,
+     "nameRel": "similar",
+     "candProv": "서울",
+     "candDist": "종로",
+     "provMatch": false,
+     "distMatch": false,
+     "score": 31.4,
+     "blocked": true,
+     "reasons": [
+      "BRANCH_MISMATCH"
+     ],
+     "source": "pet"
+    }
+   ],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "경복궁",
+   "entityName": "경복궁",
+   "entityType": "palace",
+   "description": "1395년 조선 태조 이성계가 창건한 조선 왕조의 법궁으로, 서울에 위치한 대표적인 고궁입니다.",
+   "aliases": [
+    "경복궁",
+    "서울 경복궁",
+    "Gyeongbokgung Palace"
+   ],
+   "regionHint": {
+    "province": "서울",
+    "district": null,
+    "text": "서울"
+   },
+   "grade": "A",
+   "candidateCount": 11,
+   "best": {
+    "contentId": "126508",
+    "title": "경복궁",
+    "addr": "서울특별시 종로구 사직로 161 (세종로)",
+    "contentTypeId": "12",
+    "mapx": "126.9767218661",
+    "mapy": "37.5760307000",
+    "nameSim": 1.0,
+    "nameRel": "exact",
+    "candProv": "서울",
+    "candDist": "종로",
+    "provMatch": true,
+    "distMatch": false,
+    "score": 65.0,
+    "blocked": false,
+    "reasons": [],
+    "source": "with"
+   },
+   "alternatives": [
+    {
+     "contentId": "588013",
+     "title": "경복궁(학익점)",
+     "addr": "인천광역시 남구 매소홀로 378 (학익동)",
+     "contentTypeId": "39",
+     "mapx": "126.6638557244",
+     "mapy": "37.4399206099",
+     "nameSim": 1.0,
+     "nameRel": "exact",
+     "candProv": "인천",
+     "candDist": "남",
+     "provMatch": false,
+     "distMatch": false,
+     "score": 55.0,
+     "blocked": true,
+     "reasons": [
+      "BRANCH_MISMATCH",
+      "PROVINCE_CONFLICT"
+     ],
+     "source": "with"
+    },
+    {
+     "contentId": "589111",
+     "title": "경복궁(송도점)",
+     "addr": "인천광역시 연수구 청량로 120 (옥련동)",
+     "contentTypeId": "39",
+     "mapx": "126.6548905419",
+     "mapy": "37.4181008880",
+     "nameSim": 1.0,
+     "nameRel": "exact",
+     "candProv": "인천",
+     "candDist": "연수",
+     "provMatch": false,
+     "distMatch": false,
+     "score": 55.0,
+     "blocked": true,
+     "reasons": [
+      "BRANCH_MISMATCH",
+      "PROVINCE_CONFLICT"
+     ],
+     "source": "with"
+    },
+    {
+     "contentId": "2629723",
+     "title": "경복궁식당",
+     "addr": "경상북도 김천시 대항면 황학동길 11-8",
+     "contentTypeId": "39",
+     "mapx": "128.0164096157",
+     "mapy": "36.1147966625",
+     "nameSim": 0.667,
+     "nameRel": "similar",
+     "candProv": "경북",
+     "candDist": "김천시",
+     "provMatch": false,
+     "distMatch": false,
+     "score": 36.7,
+     "blocked": true,
+     "reasons": [
+      "PROVINCE_CONFLICT"
+     ],
+     "source": "with"
+    }
+   ],
+   "detailTargets": [
+    [
+     "with",
+     "126508"
+    ]
+   ]
+  },
+  {
+   "entitySlug": "경주-역사유적지구",
+   "entityName": "경주 역사유적지구",
+   "entityType": "historic area",
+   "description": "신라 천년의 역사를 담은 한국 경주의 유적지로, 불교 미술과 건축의 정수를 보여줍니다. 2000년 유네스코 세계유산으로 등재되었습니다.",
+   "aliases": [
+    "경주 역사유적지구",
+    "경주 역사 유적지",
+    "경주 역사 유적 지구 (Gyeongju Historic Areas)",
+    "경주 역사 유적 지구 (경북 경주)",
+    "경주 역사유적지구 (불국사·석굴암)",
+    "한국 경주역사유적지구",
+    "경주 역사 유적 지구",
+    "경주 불국사와 석굴암",
+    "경주 (역사 유적지구)",
+    "경주 역사유적지구 & 불국사·석굴암",
+    "Gyeongju Historic Areas",
+    "경주역사유적지구",
+    "경주 석굴암과 불국사",
+    "경주 역사 유적 지구 (Gyeongju Historic Areas), 대한민국",
+    "경주 역사유적지구 (Gyeongju)"
+   ],
+   "regionHint": {
+    "province": null,
+    "district": null,
+    "text": null
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "불국사",
+   "entityName": "불국사",
+   "entityType": "temple",
+   "description": "경상북도 경주시에 위치한 신라 시대의 대표적인 사찰로, 751년 김대성이 창건하였으며 유네스코 세계유산입니다.",
+   "aliases": [
+    "불국사",
+    "경주 불국사",
+    "Bulguksa Temple"
+   ],
+   "regionHint": {
+    "province": "경북",
+    "district": "경주시",
+    "text": "경상북도 경주시"
+   },
+   "grade": "D",
+   "candidateCount": 4,
+   "best": {
+    "contentId": "126166",
+    "title": "경주 불국사 [유네스코 세계유산]",
+    "addr": "경상북도 경주시 불국로 385 (진현동)",
+    "contentTypeId": "12",
+    "mapx": "129.3317253913",
+    "mapy": "35.7923023161",
+    "nameSim": 0.667,
+    "nameRel": "similar",
+    "candProv": "경북",
+    "candDist": "경주시",
+    "provMatch": true,
+    "distMatch": true,
+    "score": 56.7,
+    "blocked": false,
+    "reasons": [],
+    "source": "with"
+   },
+   "alternatives": [
+    {
+     "contentId": "126166",
+     "title": "경주 불국사 [유네스코 세계유산]",
+     "addr": "경상북도 경주시 불국로 385 (진현동)",
+     "contentTypeId": "12",
+     "mapx": "129.3317253913",
+     "mapy": "35.7923023161",
+     "nameSim": 0.667,
+     "nameRel": "similar",
+     "candProv": "경북",
+     "candDist": "경주시",
+     "provMatch": true,
+     "distMatch": true,
+     "score": 56.7,
+     "blocked": false,
+     "reasons": [],
+     "source": "pet"
+    },
+    {
+     "contentId": "1603100",
+     "title": "불국사(서울)",
+     "addr": "서울특별시 강남구 광평로10길 30-71",
+     "contentTypeId": "12",
+     "mapx": "127.0750645722",
+     "mapy": "37.4775456270",
+     "nameSim": 1.0,
+     "nameRel": "exact",
+     "candProv": "서울",
+     "candDist": "강남",
+     "provMatch": false,
+     "distMatch": false,
+     "score": 55.0,
+     "blocked": true,
+     "reasons": [
+      "PROVINCE_CONFLICT"
+     ],
+     "source": "with"
+    },
+    {
+     "contentId": "2814160",
+     "title": "불국사한옥팜스테이",
+     "addr": "경상북도 경주시 진티길 5-52",
+     "contentTypeId": "32",
+     "mapx": "129.3281131188",
+     "mapy": "35.7829521634",
+     "nameSim": 0.4,
+     "nameRel": "similar",
+     "candProv": "경북",
+     "candDist": "경주시",
+     "provMatch": true,
+     "distMatch": true,
+     "score": 42.0,
+     "blocked": false,
+     "reasons": [],
+     "source": "with"
+    }
+   ],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "수원화성",
+   "entityName": "수원화성",
+   "entityType": "landmark",
+   "description": "경기도 수원시에 위치한 조선 후기 성곽으로, 1796년 정조대왕이 축조하였으며 유네스코 세계유산입니다.",
+   "aliases": [
+    "수원화성",
+    "Suwon Hwaseong Fortress",
+    "수원 화성",
+    "Hwaseong Fortress"
+   ],
+   "regionHint": {
+    "province": "경기",
+    "district": "수원시",
+    "text": "경기도 수원시"
+   },
+   "grade": "D",
+   "candidateCount": 3,
+   "best": {
+    "contentId": "1921150",
+    "title": "수원화성박물관",
+    "addr": "경기도 수원시 팔달구 창룡대로 21 (매향동)",
+    "contentTypeId": "14",
+    "mapx": "127.0190799245",
+    "mapy": "37.2820850165",
+    "nameSim": 0.667,
+    "nameRel": "similar",
+    "candProv": "경기",
+    "candDist": "수원시",
+    "provMatch": true,
+    "distMatch": true,
+    "score": 56.7,
+    "blocked": false,
+    "reasons": [],
+    "source": "with"
+   },
+   "alternatives": [
+    {
+     "contentId": "2480899",
+     "title": "수원화성 관광특구",
+     "addr": "경기도 수원시 팔달구 정조로 780 (팔달로2가)",
+     "contentTypeId": "12",
+     "mapx": "127.0167916778",
+     "mapy": "37.2776140437",
+     "nameSim": 0.6,
+     "nameRel": "similar",
+     "candProv": "경기",
+     "candDist": "수원시",
+     "provMatch": true,
+     "distMatch": true,
+     "score": 53.0,
+     "blocked": false,
+     "reasons": [],
+     "source": "with"
+    },
+    {
+     "contentId": "2849981",
+     "title": "넘버25 수원화성행궁점",
+     "addr": "경기도 수원시 팔달구 정조로810번길 20 (남수동)",
+     "contentTypeId": "32",
+     "mapx": "127.0179388693",
+     "mapy": "37.2802416880",
+     "nameSim": 0.462,
+     "nameRel": "similar",
+     "candProv": "경기",
+     "candDist": "수원시",
+     "provMatch": true,
+     "distMatch": true,
+     "score": 45.4,
+     "blocked": true,
+     "reasons": [
+      "BRANCH_MISMATCH"
+     ],
+     "source": "with"
+    }
+   ],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "종묘",
+   "entityName": "종묘",
+   "entityType": "landmark",
+   "description": "조선 왕조 역대 왕과 왕비의 신위를 모신 한국의 유교 사당입니다. 1995년 유네스코 세계유산으로 지정되었으며, 종묘제례악이 전승됩니다.",
+   "aliases": [
+    "종묘",
+    "Jongmyo",
+    "종묘(宗廟)",
+    "Jongmyo Shrine"
+   ],
+   "regionHint": {
+    "province": null,
+    "district": null,
+    "text": null
+   },
+   "grade": "B",
+   "candidateCount": 2,
+   "best": {
+    "contentId": "126510",
+    "title": "종묘 [유네스코 세계유산]",
+    "addr": "서울특별시 종로구 종로 157 (훈정동)",
+    "contentTypeId": "12",
+    "mapx": "126.9951311023",
+    "mapy": "37.5709802173",
+    "nameSim": 1.0,
+    "nameRel": "exact",
+    "candProv": "서울",
+    "candDist": "종로",
+    "provMatch": false,
+    "distMatch": false,
+    "score": 55.0,
+    "blocked": false,
+    "reasons": [],
+    "source": "with"
+   },
+   "alternatives": [
+    {
+     "contentId": "126492",
+     "title": "종묘광장공원",
+     "addr": "서울특별시 종로구 종로 157 (훈정동)",
+     "contentTypeId": "12",
+     "mapx": "126.9944003187",
+     "mapy": "37.5711410944",
+     "nameSim": 0.333,
+     "nameRel": "similar",
+     "candProv": "서울",
+     "candDist": "종로",
+     "provMatch": false,
+     "distMatch": false,
+     "score": 18.3,
+     "blocked": false,
+     "reasons": [],
+     "source": "with"
+    }
+   ],
+   "detailTargets": [
+    [
+     "with",
+     "126510"
+    ]
+   ]
+  },
+  {
+   "entitySlug": "반구천의-암각화",
+   "entityName": "반구천의 암각화",
+   "entityType": "unesco world heritage site",
+   "description": "울산광역시 울주군 대곡리 반구천 절벽에 새겨진 선사시대 고래, 동물 등 다양한 그림으로, 한국의 유네스코 세계유산입니다.",
+   "aliases": [
+    "반구천의 암각화",
+    "Petroglyphs of Bangudae Terrace"
+   ],
+   "regionHint": {
+    "province": "울산",
+    "district": "울주군",
+    "text": "울산광역시 울주군"
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "오동도",
+   "entityName": "오동도",
+   "entityType": "island",
+   "description": "전라남도 여수에 위치한 섬으로, 동백꽃으로 유명하며 아름다운 해안 산책로를 제공합니다.",
+   "aliases": [
+    "오동도",
+    "여수 오동도"
+   ],
+   "regionHint": {
+    "province": "전남",
+    "district": null,
+    "text": "전라남도 "
+   },
+   "grade": "D",
+   "candidateCount": 2,
+   "best": {
+    "contentId": "129152",
+    "title": "오동도 등대",
+    "addr": "전남광주통합특별시 여수시 오동도로 238-32 (수정동)",
+    "contentTypeId": "12",
+    "mapx": "127.7677891611",
+    "mapy": "34.7443631332",
+    "nameSim": 0.667,
+    "nameRel": "similar",
+    "candProv": "전남",
+    "candDist": "여수시",
+    "provMatch": true,
+    "distMatch": false,
+    "score": 46.7,
+    "blocked": false,
+    "reasons": [],
+    "source": "with"
+   },
+   "alternatives": [
+    {
+     "contentId": "128025",
+     "title": "한려해상국립공원 (오동도)",
+     "addr": "전남광주통합특별시 여수시 오동도로 222",
+     "contentTypeId": "12",
+     "mapx": "127.7641117286",
+     "mapy": "34.7443241845",
+     "nameSim": 0.0,
+     "nameRel": "similar",
+     "candProv": "전남",
+     "candDist": "여수시",
+     "provMatch": true,
+     "distMatch": false,
+     "score": 10.0,
+     "blocked": false,
+     "reasons": [],
+     "source": "with"
+    }
+   ],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "지심도",
+   "entityName": "지심도",
+   "entityType": "island",
+   "description": "대한민국 경상남도 거제시에 위치한 섬으로, 동백나무 숲이 울창하여 '동백섬'으로 불립니다.",
+   "aliases": [
+    "지심도",
+    "거제 지심도"
+   ],
+   "regionHint": {
+    "province": "경남",
+    "district": "거제시",
+    "text": "경상남도 거제시"
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "원산도",
+   "entityName": "원산도",
+   "entityType": "island",
+   "description": "충청남도 보령시에 위치한 섬으로, 대천해수욕장과 연결되는 해저터널이 건설 중입니다.",
+   "aliases": [
+    "원산도",
+    "보령 원산도"
+   ],
+   "regionHint": {
+    "province": "충남",
+    "district": "보령시",
+    "text": "충청남도 보령시"
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "욕지도",
+   "entityName": "욕지도",
+   "entityType": "place",
+   "description": "경상남도 통영시에 위치한 섬으로, 아름다운 해안도로와 해산물이 풍부하여 관광객들에게 인기 있는 곳입니다.",
+   "aliases": [
+    "욕지도",
+    "통영 (욕지도)",
+    "경남 욕지도",
+    "통영 욕지도"
+   ],
+   "regionHint": {
+    "province": "경남",
+    "district": "통영시",
+    "text": "경상남도 통영시"
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "금오도",
+   "entityName": "금오도",
+   "entityType": "island",
+   "description": "대한민국 전라남도 여수시에 위치한 섬으로, 비렁길이라는 해안 트레킹 코스로 유명합니다.",
+   "aliases": [
+    "금오도",
+    "금오도 (여수)",
+    "여수 금오도",
+    "전남 금오도"
+   ],
+   "regionHint": {
+    "province": "전남",
+    "district": "여수시",
+    "text": "전라남도 여수시"
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "거제-외도-보타니아",
+   "entityName": "거제 외도 보타니아",
+   "entityType": "island",
+   "description": "경남 거제에 위치한 해상 식물원으로, 이국적인 정원과 아름다운 바다 경관을 자랑합니다.",
+   "aliases": [
+    "거제 외도 보타니아",
+    "외도 보타니아",
+    "외도·보타니아"
+   ],
+   "regionHint": {
+    "province": "경남",
+    "district": null,
+    "text": "경남 "
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "청산도",
+   "entityName": "청산도",
+   "entityType": "place",
+   "description": "전라남도 완도군에 위치한 섬으로, 슬로시티로 지정되어 자연경관과 느린 삶의 가치를 보전하고 있습니다.",
+   "aliases": [
+    "청산도",
+    "전남 완도 청산도",
+    "전남 청산도"
+   ],
+   "regionHint": {
+    "province": "전남",
+    "district": "완도군",
+    "text": "전라남도 완도군"
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "제부도",
+   "entityName": "제부도",
+   "entityType": "island",
+   "description": "경기도 화성시에 위치한 섬으로, 하루 두 번 바닷길이 열리는 '모세의 기적'으로 유명합니다.",
+   "aliases": [
+    "제부도",
+    "화성 제부도"
+   ],
+   "regionHint": {
+    "province": "경기",
+    "district": "화성시",
+    "text": "경기도 화성시"
+   },
+   "grade": "A",
+   "candidateCount": 8,
+   "best": {
+    "contentId": "125503",
+    "title": "제부도",
+    "addr": "경기도 화성시 만세구 서신면 해안길 421-12",
+    "contentTypeId": "12",
+    "mapx": "126.6219298961",
+    "mapy": "37.1778193257",
+    "nameSim": 1.0,
+    "nameRel": "exact",
+    "candProv": "경기",
+    "candDist": "화성시",
+    "provMatch": true,
+    "distMatch": true,
+    "score": 75.0,
+    "blocked": false,
+    "reasons": [],
+    "source": "with"
+   },
+   "alternatives": [
+    {
+     "contentId": "2743344",
+     "title": "제부도등대",
+     "addr": "경기도 화성시 만세구 서신면 해안길 421-17",
+     "contentTypeId": "12",
+     "mapx": "126.6213561964",
+     "mapy": "37.1780384313",
+     "nameSim": 0.667,
+     "nameRel": "similar",
+     "candProv": "경기",
+     "candDist": "화성시",
+     "provMatch": true,
+     "distMatch": true,
+     "score": 56.7,
+     "blocked": false,
+     "reasons": [],
+     "source": "with"
+    },
+    {
+     "contentId": "3013872",
+     "title": "제부도 매바위",
+     "addr": "경기도 화성시 만세구 서신면 제부리",
+     "contentTypeId": "12",
+     "mapx": "126.6178880000",
+     "mapy": "37.1562950000",
+     "nameSim": 0.571,
+     "nameRel": "similar",
+     "candProv": "경기",
+     "candDist": "화성시",
+     "provMatch": true,
+     "distMatch": true,
+     "score": 51.4,
+     "blocked": false,
+     "reasons": [],
+     "source": "with"
+    },
+    {
+     "contentId": "1932056",
+     "title": "제부도해수욕장",
+     "addr": "경기도 화성시 만세구 서신면 해안길 260",
+     "contentTypeId": "12",
+     "mapx": "126.6180099157",
+     "mapy": "37.1641116807",
+     "nameSim": 0.5,
+     "nameRel": "similar",
+     "candProv": "경기",
+     "candDist": "화성시",
+     "provMatch": true,
+     "distMatch": true,
+     "score": 47.5,
+     "blocked": false,
+     "reasons": [],
+     "source": "with"
+    }
+   ],
+   "detailTargets": [
+    [
+     "with",
+     "125503"
+    ]
+   ]
+  },
+  {
+   "entitySlug": "제주-함덕해수욕장",
+   "entityName": "제주 함덕해수욕장",
+   "entityType": "beach",
+   "description": "제주도 동부에 위치한 수심이 얕고 고운 백사장을 자랑하는 해변으로, 서우봉과 어우러진 경치가 아름답습니다.",
+   "aliases": [
+    "제주 함덕해수욕장",
+    "함덕해변",
+    "제주 함덕",
+    "함덕",
+    "함덕 해변",
+    "제주도 함덕해수욕장",
+    "함덕해수욕장",
+    "제주 함덕 해수욕장",
+    "Hamdeok Beach",
+    "함덕 해수욕장",
+    "제주 함덕해변"
+   ],
+   "regionHint": {
+    "province": "제주",
+    "district": null,
+    "text": "제주도 "
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "이호테우해변",
+   "entityName": "이호테우해변",
+   "entityType": "beach",
+   "description": "제주특별자치도 제주시 이호동에 위치한 해변으로, 목마 등대와 일몰이 아름답습니다.",
+   "aliases": [
+    "이호테우해변",
+    "제주 이호테우해변",
+    "제주도 이호테우해변"
+   ],
+   "regionHint": {
+    "province": "제주",
+    "district": "제주시",
+    "text": "제주특별자치도 제주시"
+   },
+   "grade": "A",
+   "candidateCount": 2,
+   "best": {
+    "contentId": "126448",
+    "title": "이호테우해변",
+    "addr": "제주특별자치도 제주시 도리로 (이호일동)",
+    "contentTypeId": "12",
+    "mapx": "126.4531448539",
+    "mapy": "33.4973871738",
+    "nameSim": 1.0,
+    "nameRel": "exact",
+    "candProv": "제주",
+    "candDist": "제주시",
+    "provMatch": true,
+    "distMatch": true,
+    "score": 75.0,
+    "blocked": false,
+    "reasons": [],
+    "source": "with"
+   },
+   "alternatives": [
+    {
+     "contentId": "126448",
+     "title": "이호테우해변",
+     "addr": "제주특별자치도 제주시 도리로 (이호일동)",
+     "contentTypeId": "12",
+     "mapx": "126.4531448539",
+     "mapy": "33.4973871738",
+     "nameSim": 1.0,
+     "nameRel": "exact",
+     "candProv": "제주",
+     "candDist": "제주시",
+     "provMatch": true,
+     "distMatch": true,
+     "score": 75.0,
+     "blocked": false,
+     "reasons": [],
+     "source": "pet"
+    }
+   ],
+   "detailTargets": [
+    [
+     "pet",
+     "126448"
+    ],
+    [
+     "with",
+     "126448"
+    ]
+   ]
+  },
+  {
+   "entitySlug": "강릉-경포대해수욕장",
+   "entityName": "강릉 경포대해수욕장",
+   "entityType": "beach",
+   "description": "강원도 강릉에 위치한 경포호와 인접한 해변으로, 울창한 소나무 숲과 넓은 백사장이 특징입니다.",
+   "aliases": [
+    "강릉 경포대해수욕장",
+    "강릉 경포 해변",
+    "강릉 경포해변",
+    "강릉 경포해수욕장",
+    "경포해변",
+    "강릉 경포",
+    "경포해수욕장",
+    "강릉 경포대",
+    "강원 강릉 경포대 해수욕장",
+    "경포 해수욕장",
+    "강원 강릉 경포해수욕장",
+    "강릉 경포대 해수욕장",
+    "Gyeongpo Beach"
+   ],
+   "regionHint": {
+    "province": "강원",
+    "district": null,
+    "text": "강원도 "
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "고성-아야진-해수욕장",
+   "entityName": "고성 아야진 해수욕장",
+   "entityType": "beach",
+   "description": "강원도 고성군 토성면에 위치한 해수욕장으로, 비교적 한적하고 맑은 물이 특징입니다.",
+   "aliases": [
+    "고성 아야진 해수욕장",
+    "고성 아야진해수욕장",
+    "아야진 해수욕장",
+    "강원 고성 아야진해수욕장",
+    "아야진해수욕장",
+    "강원도 고성 아야진해변",
+    "고성 아야진",
+    "고성 아야진 해변",
+    "강원 고성 아야진 해수욕장"
+   ],
+   "regionHint": {
+    "province": "강원",
+    "district": "고성군",
+    "text": "강원도 고성군"
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "경포해변",
+   "entityName": "경포해변",
+   "entityType": "beach",
+   "description": "강원도 강릉시에 위치한 동해안 대표 해변으로, 드넓은 백사장과 해돋이 명소로 유명합니다.",
+   "aliases": [
+    "경포해변",
+    "강원 강릉 경포해변"
+   ],
+   "regionHint": {
+    "province": "강원",
+    "district": "강릉시",
+    "text": "강원도 강릉시"
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "안목해변",
+   "entityName": "안목해변",
+   "entityType": "beach",
+   "description": "강원도 강릉시에 위치한 해변으로, 아름다운 커피거리와 일출 명소로 유명합니다.",
+   "aliases": [
+    "안목해변",
+    "안목 해변",
+    "강릉 안목해변"
+   ],
+   "regionHint": {
+    "province": "강원",
+    "district": "강릉시",
+    "text": "강원도 강릉시"
+   },
+   "grade": "A",
+   "candidateCount": 2,
+   "best": {
+    "contentId": "127722",
+    "title": "안목해변",
+    "addr": "강원특별자치도 강릉시 창해로14번길 20-1",
+    "contentTypeId": "12",
+    "mapx": "128.9482754051",
+    "mapy": "37.7722617595",
+    "nameSim": 1.0,
+    "nameRel": "exact",
+    "candProv": "강원",
+    "candDist": "강릉시",
+    "provMatch": true,
+    "distMatch": true,
+    "score": 75.0,
+    "blocked": false,
+    "reasons": [],
+    "source": "with"
+   },
+   "alternatives": [
+    {
+     "contentId": "127722",
+     "title": "안목해변",
+     "addr": "강원특별자치도 강릉시 창해로14번길 20-1",
+     "contentTypeId": "12",
+     "mapx": "128.9482754051",
+     "mapy": "37.7722617595",
+     "nameSim": 1.0,
+     "nameRel": "exact",
+     "candProv": "강원",
+     "candDist": "강릉시",
+     "provMatch": true,
+     "distMatch": true,
+     "score": 75.0,
+     "blocked": false,
+     "reasons": [],
+     "source": "pet"
+    }
+   ],
+   "detailTargets": [
+    [
+     "pet",
+     "127722"
+    ],
+    [
+     "with",
+     "127722"
+    ]
+   ]
+  },
+  {
+   "entitySlug": "속초-해수욕장",
+   "entityName": "속초 해수욕장",
+   "entityType": "beach",
+   "description": "강원도 속초시에 위치한 대표적인 해수욕장으로, 동해의 아름다운 경관을 자랑합니다.",
+   "aliases": [
+    "속초 해수욕장",
+    "속초 (해수욕장)",
+    "속초 해변",
+    "속초",
+    "속초해수욕장",
+    "속초해변"
+   ],
+   "regionHint": {
+    "province": "강원",
+    "district": "속초시",
+    "text": "강원도 속초시"
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "부산-해운대해수욕장",
+   "entityName": "부산 해운대해수욕장",
+   "entityType": "beach",
+   "description": "부산을 대표하는 해변으로, 넓은 백사장과 편리한 접근성을 갖춰 국내외 관광객들에게 인기가 많습니다.",
+   "aliases": [
+    "부산 해운대해수욕장",
+    "Haeundae Beach",
+    "부산 해운대",
+    "해운대 해변",
+    "해운대해수욕장",
+    "부산 해운대 해수욕장",
+    "해운대",
+    "해운대 해수욕장"
+   ],
+   "regionHint": {
+    "province": "부산",
+    "district": null,
+    "text": "부산"
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "광안리-해수욕장",
+   "entityName": "광안리 해수욕장",
+   "entityType": "beach",
+   "description": "부산광역시 수영구에 위치한 해변으로, 광안대교 야경과 다양한 문화 행사로 유명합니다.",
+   "aliases": [
+    "광안리 해수욕장",
+    "부산 광안리 해수욕장",
+    "광안리해수욕장",
+    "부산 광안리해수욕장"
+   ],
+   "regionHint": {
+    "province": "부산",
+    "district": "수영구",
+    "text": "부산광역시 수영구"
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "제주-협재해수욕장",
+   "entityName": "제주 협재해수욕장",
+   "entityType": "beach",
+   "description": "제주도 서부에 위치한 에메랄드빛 바다와 흰 모래가 아름다운 해변으로, 비양도가 보이는 풍경이 특징입니다.",
+   "aliases": [
+    "제주 협재해수욕장",
+    "협재해변",
+    "제주 협재",
+    "협재 해변",
+    "제주 협재 해수욕장",
+    "협재 해수욕장",
+    "협재해수욕장(제주)",
+    "제주시 협재해수욕장",
+    "협재해수욕장",
+    "Hyeopjae Beach"
+   ],
+   "regionHint": {
+    "province": "제주",
+    "district": null,
+    "text": "제주도 "
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "대천해수욕장",
+   "entityName": "대천해수욕장",
+   "entityType": "beach",
+   "description": "충남 보령에 위치한 서해안 최대의 해변으로, 머드 축제로 유명하며 조개구이 등 먹거리가 풍부합니다.",
+   "aliases": [
+    "대천해수욕장",
+    "대천 해수욕장",
+    "충남 대천해수욕장",
+    "Daecheon Beach",
+    "충남 보령 대천해수욕장"
+   ],
+   "regionHint": {
+    "province": "충남",
+    "district": null,
+    "text": "충남 "
+   },
+   "grade": "A",
+   "candidateCount": 3,
+   "best": {
+    "contentId": "127866",
+    "title": "대천해수욕장",
+    "addr": "충청남도 보령시 머드로 123",
+    "contentTypeId": "12",
+    "mapx": "126.5136000000",
+    "mapy": "36.3103000000",
+    "nameSim": 1.0,
+    "nameRel": "exact",
+    "candProv": "충남",
+    "candDist": "보령시",
+    "provMatch": true,
+    "distMatch": false,
+    "score": 65.0,
+    "blocked": false,
+    "reasons": [],
+    "source": "with"
+   },
+   "alternatives": [
+    {
+     "contentId": "127866",
+     "title": "대천해수욕장",
+     "addr": "충청남도 보령시 머드로 123",
+     "contentTypeId": "12",
+     "mapx": "126.5136000000",
+     "mapy": "36.3103000000",
+     "nameSim": 1.0,
+     "nameRel": "exact",
+     "candProv": "충남",
+     "candDist": "보령시",
+     "provMatch": true,
+     "distMatch": false,
+     "score": 65.0,
+     "blocked": false,
+     "reasons": [],
+     "source": "pet"
+    },
+    {
+     "contentId": "4268224",
+     "title": "하운드호텔 대천해수욕장",
+     "addr": "충청남도 보령시 해수욕장10길 20 (신흑동)",
+     "contentTypeId": "32",
+     "mapx": "126.5097417542",
+     "mapy": "36.3163417489",
+     "nameSim": 0.667,
+     "nameRel": "similar",
+     "candProv": "충남",
+     "candDist": "보령시",
+     "provMatch": true,
+     "distMatch": false,
+     "score": 46.7,
+     "blocked": false,
+     "reasons": [],
+     "source": "with"
+    }
+   ],
+   "detailTargets": [
+    [
+     "pet",
+     "127866"
+    ],
+    [
+     "with",
+     "127866"
+    ]
+   ]
+  },
+  {
+   "entitySlug": "중문색달해수욕장",
+   "entityName": "중문색달해수욕장",
+   "entityType": "place",
+   "description": "제주 서귀포시에 위치한 해변으로, 검은 모래와 다양한 해양 스포츠를 즐길 수 있는 국제적인 관광지입니다.",
+   "aliases": [
+    "중문색달해수욕장",
+    "제주 중문색달 해수욕장",
+    "중문색달 해수욕장",
+    "제주 중문색달해수욕장",
+    "중문색달",
+    "제주 중문",
+    "서귀포시 중문색달해수욕장"
+   ],
+   "regionHint": {
+    "province": "제주",
+    "district": "서귀포시",
+    "text": "제주 서귀포시"
+   },
+   "grade": "A",
+   "candidateCount": 1,
+   "best": {
+    "contentId": "126449",
+    "title": "중문색달해수욕장",
+    "addr": "제주특별자치도 서귀포시 중문관광로72번길 100 (색달동)",
+    "contentTypeId": "12",
+    "mapx": "126.4055743672",
+    "mapy": "33.2441693950",
+    "nameSim": 1.0,
+    "nameRel": "exact",
+    "candProv": "제주",
+    "candDist": "서귀포",
+    "provMatch": true,
+    "distMatch": true,
+    "score": 75.0,
+    "blocked": false,
+    "reasons": [],
+    "source": "with"
+   },
+   "alternatives": [],
+   "detailTargets": [
+    [
+     "with",
+     "126449"
+    ]
+   ]
+  },
+  {
+   "entitySlug": "대전-오월드",
+   "entityName": "대전 오월드",
+   "entityType": "theme park",
+   "description": "대전 중구에 위치한 테마파크로, 주랜드(동물원), 플라워랜드, 조이랜드(놀이동산)로 구성되어 있습니다.",
+   "aliases": [
+    "대전 오월드",
+    "대전 오월드 주랜드",
+    "대전 오월드 (대전 중구)",
+    "대전오월드",
+    "대전 오-월드"
+   ],
+   "regionHint": {
+    "province": "대전",
+    "district": null,
+    "text": "대전 "
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "농협경제지주-안성팜랜드",
+   "entityName": "농협경제지주 안성팜랜드",
+   "entityType": "farm park",
+   "description": "경기도 안성에 위치한 체험형 농장 테마파크로, 동물 교감 및 농업 체험을 제공합니다.",
+   "aliases": [
+    "농협경제지주 안성팜랜드",
+    "경기 안성팜랜드"
+   ],
+   "regionHint": {
+    "province": "경기",
+    "district": null,
+    "text": "경기도 "
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "고수동굴",
+   "entityName": "고수동굴",
+   "entityType": "cave",
+   "description": "충청북도 단양에 위치한 천연 석회암 동굴로, 다양한 종유석과 석순이 장관을 이룹니다.",
+   "aliases": [
+    "고수동굴",
+    "단양 고수동굴"
+   ],
+   "regionHint": {
+    "province": "충북",
+    "district": null,
+    "text": "충청북도 "
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "단양-만천하스카이워크",
+   "entityName": "단양 만천하스카이워크",
+   "entityType": "skywalk",
+   "description": "충북 단양군에 위치한 스카이워크로, 남한강 절벽 위에 설치되어 아찔한 풍경과 함께 단양의 자연을 즐길 수 있습니다.",
+   "aliases": [
+    "단양 만천하스카이워크",
+    "단양만천하스카이워크",
+    "만천하 스카이워크",
+    "단양 만천하",
+    "만천하스카이워크"
+   ],
+   "regionHint": {
+    "province": "충북",
+    "district": "단양군",
+    "text": "충북 단양군"
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "서울대공원-동물원",
+   "entityName": "서울대공원 동물원",
+   "entityType": "zoo",
+   "description": "경기 과천시에 위치한 국내 최대 규모의 동물원으로, 세계 각국의 희귀 동물을 포함한 다양한 종을 보유하고 있습니다.",
+   "aliases": [
+    "서울대공원 동물원",
+    "과천 서울대공원 동물원",
+    "서울대공원",
+    "서울동물원",
+    "서울대공원 서울동물원"
+   ],
+   "regionHint": {
+    "province": "경기",
+    "district": "과천시",
+    "text": "경기 과천시"
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "국립과천과학관",
+   "entityName": "국립과천과학관",
+   "entityType": "science museum",
+   "description": "2008년 개관한 대한민국 대표 과학관으로, 어린이부터 성인까지 다양한 과학 체험 및 교육 프로그램을 제공합니다.",
+   "aliases": [
+    "국립과천과학관",
+    "국립과천과학관 (경기 과천)",
+    "과천 국립과천과학관"
+   ],
+   "regionHint": {
+    "province": null,
+    "district": null,
+    "text": null
+   },
+   "grade": "B",
+   "candidateCount": 1,
+   "best": {
+    "contentId": "660722",
+    "title": "국립과천과학관",
+    "addr": "경기도 과천시 상하벌로 110 (과천동)",
+    "contentTypeId": "14",
+    "mapx": "127.0057770000",
+    "mapy": "37.4381190000",
+    "nameSim": 1.0,
+    "nameRel": "exact",
+    "candProv": "경기",
+    "candDist": "과천시",
+    "provMatch": false,
+    "distMatch": false,
+    "score": 55.0,
+    "blocked": false,
+    "reasons": [],
+    "source": "with"
+   },
+   "alternatives": [],
+   "detailTargets": [
+    [
+     "with",
+     "660722"
+    ]
+   ]
+  },
+  {
+   "entitySlug": "한국민속촌",
+   "entityName": "한국민속촌",
+   "entityType": "folk village",
+   "description": "경기도 용인시에 위치한 전통 민속 마을로, 조선시대 생활상을 재현하고 다양한 전통 문화를 체험할 수 있습니다.",
+   "aliases": [
+    "한국민속촌",
+    "한국 민속촌",
+    "용인 한국민속촌",
+    "한국민속촌 (용인)"
+   ],
+   "regionHint": {
+    "province": "경기",
+    "district": "용인시",
+    "text": "경기도 용인시"
+   },
+   "grade": "A",
+   "candidateCount": 5,
+   "best": {
+    "contentId": "125578",
+    "title": "한국민속촌",
+    "addr": "경기도 용인시 기흥구 민속촌로 90 (보라동)",
+    "contentTypeId": "12",
+    "mapx": "127.1145805575",
+    "mapy": "37.2567146727",
+    "nameSim": 1.0,
+    "nameRel": "exact",
+    "candProv": "경기",
+    "candDist": "용인시",
+    "provMatch": true,
+    "distMatch": true,
+    "score": 75.0,
+    "blocked": false,
+    "reasons": [],
+    "source": "with"
+   },
+   "alternatives": [
+    {
+     "contentId": "4275623",
+     "title": "한국민속촌 장터",
+     "addr": "경기도 용인시 기흥구 민속촌로 90 (보라동)",
+     "contentTypeId": "39",
+     "mapx": "127.1225430889",
+     "mapy": "37.2591318930",
+     "nameSim": 0.8,
+     "nameRel": "similar",
+     "candProv": "경기",
+     "candDist": "용인시",
+     "provMatch": true,
+     "distMatch": true,
+     "score": 64.0,
+     "blocked": false,
+     "reasons": [],
+     "source": "with"
+    },
+    {
+     "contentId": "4276030",
+     "title": "한국민속촌 한국관",
+     "addr": "경기도 용인시 기흥구 민속촌로 90 (보라동)",
+     "contentTypeId": "39",
+     "mapx": "127.1225430889",
+     "mapy": "37.2591318930",
+     "nameSim": 0.8,
+     "nameRel": "similar",
+     "candProv": "경기",
+     "candDist": "용인시",
+     "provMatch": true,
+     "distMatch": true,
+     "score": 64.0,
+     "blocked": false,
+     "reasons": [],
+     "source": "with"
+    },
+    {
+     "contentId": "4275622",
+     "title": "한국민속촌 다락방",
+     "addr": "경기도 용인시 기흥구 민속촌로 90 (보라동)",
+     "contentTypeId": "39",
+     "mapx": "127.1225430889",
+     "mapy": "37.2591318930",
+     "nameSim": 0.727,
+     "nameRel": "similar",
+     "candProv": "경기",
+     "candDist": "용인시",
+     "provMatch": true,
+     "distMatch": true,
+     "score": 60.0,
+     "blocked": false,
+     "reasons": [],
+     "source": "with"
+    }
+   ],
+   "detailTargets": [
+    [
+     "with",
+     "125578"
+    ]
+   ]
+  },
+  {
+   "entitySlug": "경기도어린이박물관",
+   "entityName": "경기도어린이박물관",
+   "entityType": "place",
+   "description": "경기도 용인시에 위치한 어린이들을 위한 체험 중심의 박물관입니다.",
+   "aliases": [
+    "경기도어린이박물관",
+    "경기어린이박물관",
+    "경기도 어린이박물관"
+   ],
+   "regionHint": {
+    "province": "경기",
+    "district": "용인시",
+    "text": "경기도 용인시"
+   },
+   "grade": "A",
+   "candidateCount": 1,
+   "best": {
+    "contentId": "1605877",
+    "title": "경기도어린이박물관",
+    "addr": "경기도 용인시 기흥구 상갈로 6 (상갈동)",
+    "contentTypeId": "14",
+    "mapx": "127.1074175017",
+    "mapy": "37.2669161821",
+    "nameSim": 1.0,
+    "nameRel": "exact",
+    "candProv": "경기",
+    "candDist": "용인시",
+    "provMatch": true,
+    "distMatch": true,
+    "score": 75.0,
+    "blocked": false,
+    "reasons": [],
+    "source": "with"
+   },
+   "alternatives": [],
+   "detailTargets": [
+    [
+     "with",
+     "1605877"
+    ]
+   ]
+  },
+  {
+   "entitySlug": "아쿠아플라넷-일산",
+   "entityName": "아쿠아플라넷 일산",
+   "entityType": "aquarium",
+   "description": "경기 고양시에 위치한 아쿠아리움으로, 해양 생물 전시와 함께 육상 동물 전시를 결합한 복합 테마 공간입니다.",
+   "aliases": [
+    "아쿠아플라넷 일산",
+    "아쿠아 플라넷 일산",
+    "아쿠아플라넷일산",
+    "일산 아쿠아플라넷",
+    "한화 아쿠아플라넷 일산",
+    "경기 아쿠아플라넷 일산"
+   ],
+   "regionHint": {
+    "province": "경기",
+    "district": "고양시",
+    "text": "경기 고양시"
+   },
+   "grade": "A",
+   "candidateCount": 1,
+   "best": {
+    "contentId": "1917066",
+    "title": "아쿠아플라넷 일산",
+    "addr": "경기도 고양시 일산서구 한류월드로 282",
+    "contentTypeId": "14",
+    "mapx": "126.7555626822",
+    "mapy": "37.6637643767",
+    "nameSim": 1.0,
+    "nameRel": "exact",
+    "candProv": "경기",
+    "candDist": "고양시",
+    "provMatch": true,
+    "distMatch": true,
+    "score": 75.0,
+    "blocked": false,
+    "reasons": [],
+    "source": "with"
+   },
+   "alternatives": [],
+   "detailTargets": [
+    [
+     "with",
+     "1917066"
+    ]
+   ]
+  },
+  {
+   "entitySlug": "타조마을",
+   "entityName": "타조마을",
+   "entityType": "animal park",
+   "description": "타조를 비롯한 동물을 관찰하고 체험할 수 있도록 조성된 동물 체험 시설이다.",
+   "aliases": [
+    "타조마을"
+   ],
+   "regionHint": {
+    "province": null,
+    "district": null,
+    "text": null
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "아침고요가족동물원",
+   "entityName": "아침고요가족동물원",
+   "entityType": "zoo",
+   "description": "경기도 가평에 위치한 동물원으로, 다양한 동물들을 가까이에서 만날 수 있습니다.",
+   "aliases": [
+    "아침고요가족동물원",
+    "가평 아침고요가족동물원"
+   ],
+   "regionHint": {
+    "province": "경기",
+    "district": null,
+    "text": "경기도 "
+   },
+   "grade": "A",
+   "candidateCount": 1,
+   "best": {
+    "contentId": "2575905",
+    "title": "아침고요가족동물원",
+    "addr": "경기도 가평군 상면 임초밤안골로 301",
+    "contentTypeId": "12",
+    "mapx": "127.3604655149",
+    "mapy": "37.7476918047",
+    "nameSim": 1.0,
+    "nameRel": "exact",
+    "candProv": "경기",
+    "candDist": "가평",
+    "provMatch": true,
+    "distMatch": false,
+    "score": 65.0,
+    "blocked": false,
+    "reasons": [],
+    "source": "with"
+   },
+   "alternatives": [],
+   "detailTargets": [
+    [
+     "with",
+     "2575905"
+    ]
+   ]
+  },
+  {
+   "entitySlug": "세미원",
+   "entityName": "세미원",
+   "entityType": "garden",
+   "description": "경기도 양평에 위치한 수생식물 전문 정원으로, 연꽃과 수련 등 다양한 수생식물을 감상할 수 있습니다.",
+   "aliases": [
+    "세미원"
+   ],
+   "regionHint": {
+    "province": "경기",
+    "district": null,
+    "text": "경기도 "
+   },
+   "grade": "A",
+   "candidateCount": 1,
+   "best": {
+    "contentId": "407051",
+    "title": "세미원",
+    "addr": "경기도 양평군 양서면 양수로 93",
+    "contentTypeId": "12",
+    "mapx": "127.3241718422",
+    "mapy": "37.5406869259",
+    "nameSim": 1.0,
+    "nameRel": "exact",
+    "candProv": "경기",
+    "candDist": "양평",
+    "provMatch": true,
+    "distMatch": false,
+    "score": 65.0,
+    "blocked": false,
+    "reasons": [],
+    "source": "with"
+   },
+   "alternatives": [],
+   "detailTargets": [
+    [
+     "with",
+     "407051"
+    ]
+   ]
+  },
+  {
+   "entitySlug": "두물머리",
+   "entityName": "두물머리",
+   "entityType": "place",
+   "description": "경기도 양평군에 위치한 남한강과 북한강이 합류하는 지점으로, 아름다운 자연 경관으로 유명합니다.",
+   "aliases": [
+    "두물머리",
+    "양평 두물머리"
+   ],
+   "regionHint": {
+    "province": "경기",
+    "district": "양평군",
+    "text": "경기도 양평군"
+   },
+   "grade": "C",
+   "candidateCount": 2,
+   "best": {
+    "contentId": "128918",
+    "title": "양평 두물머리",
+    "addr": "경기도 양평군 양서면 두물머리길 145",
+    "contentTypeId": "12",
+    "mapx": "127.3174715039",
+    "mapy": "37.5336226494",
+    "nameSim": 0.75,
+    "nameRel": "similar",
+    "candProv": "경기",
+    "candDist": "양평",
+    "provMatch": true,
+    "distMatch": true,
+    "score": 61.2,
+    "blocked": false,
+    "reasons": [],
+    "source": "with"
+   },
+   "alternatives": [
+    {
+     "contentId": "128918",
+     "title": "양평 두물머리",
+     "addr": "경기도 양평군 양서면 두물머리길 145",
+     "contentTypeId": "12",
+     "mapx": "127.3174715039",
+     "mapy": "37.5336226494",
+     "nameSim": 0.75,
+     "nameRel": "similar",
+     "candProv": "경기",
+     "candDist": "양평",
+     "provMatch": true,
+     "distMatch": true,
+     "score": 61.2,
+     "blocked": false,
+     "reasons": [],
+     "source": "pet"
+    }
+   ],
+   "detailTargets": []
+  },
+  {
+   "entitySlug": "홍천-알파카월드",
+   "entityName": "홍천 알파카월드",
+   "entityType": "animal theme park",
+   "description": "강원 홍천에 위치한 알파카 테마 동물원으로, 알파카와 교감하고 다양한 체험을 즐길 수 있는 곳입니다.",
+   "aliases": [
+    "홍천 알파카월드",
+    "강원 홍천 알파카월드",
+    "알파카월드",
+    "강원 평창 알파카월드",
+    "홍천 알파카월드 (강원 홍천)"
+   ],
+   "regionHint": {
+    "province": "강원",
+    "district": null,
+    "text": "강원 "
+   },
+   "grade": "D",
+   "candidateCount": 0,
+   "best": null,
+   "alternatives": [],
+   "detailTargets": []
+  }
+ ]
+}

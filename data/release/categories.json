@@ -1,0 +1,98 @@
+[
+ {
+  "key": "places-accommodations",
+  "name": "호텔 및 숙박",
+  "url": "https://www.genrank.com/ko-kr/c/places-accommodations",
+  "questions": [
+   "accommodations-best-family-resort",
+   "accommodations-best-family-resort-2",
+   "accommodations-best-pet-friendly",
+   "accommodations-best-hanok-stay",
+   "accommodations-best-pool-villa"
+  ],
+  "placeSlugs": [
+   "legoland-korea-resort",
+   "lotte-resort-sokcho",
+   "mona-yongpyong",
+   "lakai-sandpine",
+   "kensington-hotel-pyeongchang",
+   "paradise-city",
+   "oak-valley",
+   "solbeach-samcheok",
+   "lotte-hotel-world"
+  ]
+ },
+ {
+  "key": "places-travel-attractions",
+  "name": "관광 명소",
+  "url": "https://www.genrank.com/ko-kr/c/places-travel-attractions",
+  "questions": [
+   "travel-attractions-best-general",
+   "travel-attractions-best-general-2",
+   "travel-attractions-best-general-3",
+   "attractions-families-ko"
+  ],
+  "placeSlugs": [
+   "naksan-park",
+   "coex",
+   "songdo-beach-busan",
+   "seoul-botanic-park",
+   "semiwon",
+   "aquaplanet-ilsan",
+   "hiker-ground",
+   "banpo-hangang-park",
+   "gyeonggi-childrens-museum",
+   "mmca-seoul",
+   "camellia-hill",
+   "coex-aquarium",
+   "lotte-world-adventure-busan",
+   "achimgoyo-family-zoo",
+   "korean-folk-village"
+  ]
+ },
+ {
+  "key": "places-travel-unesco",
+  "name": "유네스코 유산",
+  "url": "https://www.genrank.com/ko-kr/c/places-travel-unesco",
+  "questions": [
+   "travel-unesco-best-general"
+  ],
+  "placeSlugs": [
+   "gyeongbokgung"
+  ]
+ },
+ {
+  "key": "places-travel-islands",
+  "name": "섬",
+  "url": "https://www.genrank.com/ko-kr/c/places-travel-islands",
+  "questions": [
+   "travel-islands-best-general"
+  ],
+  "placeSlugs": [
+   "jebudo"
+  ]
+ },
+ {
+  "key": "places-travel-beaches",
+  "name": "해변",
+  "url": "https://www.genrank.com/ko-kr/c/places-travel-beaches",
+  "questions": [
+   "travel-beaches-best-general"
+  ],
+  "placeSlugs": [
+   "daecheon-beach",
+   "jungmun-saekdal-beach",
+   "iho-taeu-beach",
+   "anmok-beach"
+  ]
+ },
+ {
+  "key": "places-travel-parks",
+  "name": "국립공원",
+  "url": "https://www.genrank.com/ko-kr/c/places-travel-parks",
+  "questions": [
+   "national-parks-have-stunning-scenery-ko"
+  ],
+  "placeSlugs": []
+ }
+]

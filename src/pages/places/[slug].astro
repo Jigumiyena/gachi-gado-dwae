@@ -1,0 +1,338 @@
+---
+import Base from "../../layouts/Base.astro";
+import Badge from "../../components/Badge.astro";
+import Icon from "../../components/Icon.astro";
+import PlaceTicket from "../../components/PlaceTicket.astro";
+import SourceBlock from "../../components/SourceBlock.astro";
+import {
+  categories,
+  placeBySlug,
+  placeDescription,
+  places,
+  placeTitle,
+  questionBySlug,
+  snapshot,
+  withCompanion,
+} from "../../lib/data";
+import {
+  COMPANION_LABEL,
+  COMPANIONS,
+  STATE_ICON,
+  STATE_LABEL,
+  regionLabel,
+  weekLabel,
+  ymdLabel,
+} from "../../lib/format";
+import { categoryPath, placePath, questionPath, questionUrl, withBase } from "../../lib/links";
+import { jsonForScript } from "../../lib/safeJson";
+import type { Companion, FactState } from "../../lib/types";
+
+export function getStaticPaths() {
+  return places.map((p) => ({ params: { slug: p.slug } }));
+}
+
+const p = placeBySlug.get(Astro.params.slug as string)!;
+const idx = places.findIndex((x) => x.slug === p.slug);
+const prev = places[(idx - 1 + places.length) % places.length];
+const next = places[(idx + 1) % places.length];
+const initial = (["wheelchair", "stroller", "dog"] as Companion[]);
+const factLabels: Record<string, { label: string; for: Companion[] }> = {
+  entrance: { label: "출입구 (출입문 자체 · exit)", for: ["wheelchair", "stroller"] },
+  approachRoute: { label: "접근로 (출입구까지 · route)", for: ["wheelchair", "stroller"] },
+  internalRoute: { label: "내부 이동 경로 (출입구 이후 · 공공자료 항목 없음)", for: ["wheelchair"] },
+  verticalAccess: { label: "층간 이동 (엘리베이터 · elevator)", for: ["wheelchair", "stroller"] },
+  wheelchairRental: { label: "휠체어 대여", for: ["wheelchair"] },
+  accessibleRestroom: { label: "장애인 화장실", for: ["wheelchair"] },
+  accessibleParking: { label: "장애인 주차", for: ["wheelchair"] },
+  strollerRoute: { label: "유모차 통행 (전용 항목 없음)", for: ["stroller"] },
+  strollerRental: { label: "유모차 대여", for: ["stroller"] },
+  nursingRoom: { label: "수유실", for: ["stroller"] },
+  petAllowed: { label: "반려견 동반 가능 여부", for: ["dog"] },
+  petArea: { label: "반려견 동반 구역", for: ["dog"] },
+  petConditions: { label: "반려견 동반 조건", for: ["dog"] },
+  assistanceDog: { label: "보조견 안내", for: [] },
+  petFacility: { label: "반려견 이용 시설", for: ["dog"] },
+};
+const extraLabels: Record<string, string> = {
+  handicapetc: "장애인 편의 기타", room: "장애인 객실", auditorium: "장애인 관람석", braileblock: "점자블록",
+  brailepromotion: "점자 안내판", audioguide: "음성·오디오 안내", guidehuman: "안내 인력", signguide: "수화 안내",
+  hearingroom: "청각장애인 편의", bigprint: "큰글씨 자료", videoguide: "영상 안내", publictransport: "대중교통",
+  ticketoffice: "매표소", promotion: "홍보물", relaAcdntRiskMtr: "사고 위험 안내", acmpyTypeCd: "동반 유형",
+  relaPosesFclty: "동반 가능 시설", etcAcmpyInfo: "유의사항", acmpyPsblCpam: "동반 가능 동물",
+  acmpyNeedMtr: "필요 준비물", relaRntlPrdlst: "대여 가능 용품", relaPurcPrdlst: "구매 가능 품목", relaFrnshPrdlst: "제공 용품",
+};
+const factKeys = Object.keys(factLabels) as (keyof typeof p.evidence)[];
+const client = {
+  slug: p.slug,
+  name: p.name,
+  placePath: placePath(p.slug),
+  weekStart: snapshot.weekStart,
+  methodologyVersion: snapshot.methodologyVersion,
+  inquiry: Object.fromEntries(COMPANIONS.map((c) => [c, p.assessments[c].inquiry])),
+};
+const catOf = (slug: string) => categories.filter((c) => c.questions.includes(slug));
+---
+<Base title={placeTitle(p)} description={placeDescription(p)} ogPath={`/og/place-${p.slug}.png`}>
+  <p class="data-date">{weekLabel(snapshot.weekStart)} 측정 · 한국어 지수 · v{snapshot.methodologyVersion}</p>
+  <h1>{p.name}</h1>
+  <p style="margin:0 0 4px"><strong>{p.address}</strong></p>
+  <p class="small" style="margin:0 0 12px">
+    {p.tel && <>전화 {p.tel} · </>}
+    {p.homepageVerified && <><a href={p.homepage} target="_blank" rel="noopener" data-homepage-link>공공자료에 등록된 홈페이지 <Icon name="external" size={12} /></a> · </>}
+    공공데이터 대조: <Badge badge="confirmed" label="이름과 지역이 일치해요" small />
+  </p>
+
+  {p.onlineAudit && (
+    <div class={`audit-banner audit-banner--${p.onlineAudit.status}`} data-field="online-audit-banner" data-audit-status={p.onlineAudit.status}>
+      <p class="audit-banner__title">
+        <strong>온라인 자료 대조 {p.onlineAudit.date} · {p.onlineAudit.status === "diff" ? "공공자료와 차이·보완 있음" : "공공자료와 일치"}</strong>
+      </p>
+      <p>{p.onlineAudit.summary}</p>
+    </div>
+  )}
+
+  <div class="tabs" role="tablist" aria-label="동행 선택">
+    {COMPANIONS.map((c, i) => (
+      <a class="companion-btn" role="tab" href={`${withBase("/places/" + p.slug + "/")}?with=${c}`} data-tab={c} aria-selected={i === 0 ? "true" : "false"} aria-controls={`panel-${c}`} id={`tab-${c}`} style="flex:1 1 90px">
+        <Icon name={c === "dog" ? "paw" : c} size={24} />
+        {COMPANION_LABEL[c]}
+      </a>
+    ))}
+  </div>
+
+  {initial.map((c, i) => (
+    <section
+      class="panel"
+      id={`panel-${c}`}
+      role="tabpanel"
+      aria-labelledby={`tab-${c}`}
+      data-panel={c}
+      hidden={i !== 0}
+      style="margin-bottom:18px"
+    >
+      <PlaceTicket place={p} companion={c} variant="place" idPrefix={`ticket-${c}`} />
+    </section>
+  ))}
+
+  {p.onlineAudit && (
+    <section id="online-audit" class="prose" aria-labelledby="online-audit-heading" data-field="online-audit">
+      <h2 id="online-audit-heading">온라인 자료 대조 — 사람 검수 ({p.onlineAudit.date})</h2>
+      <p class="small">
+        시설 공식 홈페이지·운영기관 안내를 직접 확인한 결과입니다. 공공자료(한국관광공사)와 다르거나 보완이 필요한 항목은 “차이·보완”으로 표시했어요. 현장 방문 확인은 하지 않았습니다.
+      </p>
+      <table>
+        <thead><tr><th>항목</th><th>온라인에서 확인한 내용</th><th>공공자료와 비교</th></tr></thead>
+        <tbody>
+          {p.onlineAudit.items.map((it) => (
+            <tr>
+              <th scope="row">{it.label}</th>
+              <td>{it.text}</td>
+              <td>{it.diff ? <strong>차이·보완</strong> : "일치·추가 정보"}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="small">
+        확인한 자료: {p.onlineAudit.sources.map((s, i) => (
+          <>{i > 0 && " · "}<a href={s.url} target="_blank" rel="noopener">{s.label} <Icon name="external" size={12} /></a></>
+        ))}
+      </p>
+    </section>
+  )}
+
+  <section id="evidence" class="prose" aria-labelledby="evidence-heading">
+    <h2 id="evidence-heading">근거 원문 — 한국관광공사 자료 항목 그대로</h2>
+    <p class="small">
+      분류는 검토한 문구 패턴만 자동 적용합니다. “자료 없음”은 이용 불가가 아니라 이번에 조회한 자료에 해당 항목이 비어 있다는 뜻입니다.
+      “내부 이동 경로”는 공공자료에 항목이 없어 항상 “자료 없음”으로 둡니다. 출입구까지의 접근로(route) 안내를 내부 이동 확인으로 쓰지 않습니다.
+    </p>
+    <table>
+      <thead><tr><th>항목</th><th>분류</th><th>자료 원문</th><th>자료 항목</th></tr></thead>
+      <tbody>
+        {factKeys.map((k) => {
+          const f = p.evidence[k];
+          if (!f) return null;
+          const meta = factLabels[k as string];
+          return (
+            <tr id={k === "petAllowed" ? "evidence-pet" : undefined}>
+              <td>{meta?.label ?? k}</td>
+              <td><Icon name={STATE_ICON[f.state as FactState]} size={16} /> {STATE_LABEL[f.state as FactState]}</td>
+              <td>{f.text ?? "—"}</td>
+              <td><code>{f.field ?? "—"}</code>{f.source === "pet" ? " (반려동물 API)" : " (무장애 API)"}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+
+    {p.extraFacts.length > 0 && (
+      <>
+        <h3>그 밖에 자료에 적힌 내용</h3>
+        <ul>
+          {p.extraFacts.map((f) => (
+            <li><strong>{extraLabels[f.field] ?? f.field}</strong>: {f.text}</li>
+          ))}
+        </ul>
+      </>
+    )}
+  </section>
+
+  <section class="prose" id="genrank-heading" aria-labelledby="genrank-heading-title">
+    <h2 id="genrank-heading-title">AI가 이 장소를 추천한 질문</h2>
+    <p class="small">
+      GenRank.com {weekLabel(snapshot.weekStart)} 측정 주 · v{snapshot.methodologyVersion}. 개별 AI 답변에서 role=answer, rank 1~3으로 확인된 장소만 모았습니다.
+      개별 답변의 등장 순서는 GenRank.com의 공식 통합 순위와 다를 수 있습니다.
+    </p>
+    <ul>
+      {p.genrank.questionMentions.map((m) => {
+        const q = questionBySlug.get(m.questionSlug);
+        return (
+          <li>
+            <a href={withCompanion(questionPath(m.questionSlug), "wheelchair")} data-with-link>{m.questionText}</a> — AI 답변 {m.mentions}개에서 상위 {m.bestRank}위
+            {" · "}<a href={questionUrl(m.questionSlug)} rel="noopener">GenRank 원문 <Icon name="external" size={12} /></a>
+            {q && catOf(q.slug).map((c) => <> · <a href={withCompanion(categoryPath(c.key), "wheelchair")} data-with-link>{c.name}</a></>)}
+          </li>
+        );
+      })}
+    </ul>
+    <p>
+      <a href={p.genrank.entityUrl} rel="noopener">GenRank.com 브랜드 페이지 “{p.entity.name}” <Icon name="external" size={12} /></a>
+    </p>
+    {p.entity.description && <p class="small">GenRank 엔티티 설명: {p.entity.description}</p>}
+    {p.overview && <p class="small">한국관광공사 소개(발췌): {p.overview}</p>}
+  </section>
+
+  <section class="prose" aria-labelledby="match-heading">
+    <h2 id="match-heading">이 장소를 어떻게 확인했나요?</h2>
+    <table>
+      <tbody>
+        <tr><th>매칭 등급</th><td>A(이름과 지역 일치) · {p.match.criteria}</td></tr>
+        <tr><th>이름 유사도</th><td>{Math.round(p.match.nameSim * 100)}% ({p.match.nameRel})</td></tr>
+        <tr><th>지역 근거</th><td>GenRank 설명 “{p.match.regionHint.text ?? "없음"}” ↔ 관광공사 주소 “{p.address}” (시도 일치 {p.match.provMatch ? "예" : "아니오"}, 시군구 일치 {p.match.distMatch ? "예" : "아니오"})</td></tr>
+        <tr><th>검토한 후보 수</th><td>{p.match.candidatesExamined}개 (이름 일치 후보 중복·지역 충돌·지점 불일치 차단)</td></tr>
+        <tr><th>자료 수정일</th><td>{ymdLabel(p.modifiedAt) || "미표기"} · 콘텐츠 ID {p.tour.withContentId}{p.tour.petContentId ? ` · 반려동물 콘텐츠 ID ${p.tour.petContentId}` : ""}</td></tr>
+      </tbody>
+    </table>
+    <p class="small">{p.assessments.wheelchair.note} <a href={withBase("/method/")}>판정 기준 전문 보기 →</a></p>
+    <p class="small">{p.onlineAudit
+      ? `자동 매칭 A등급이며, 사람 검수(온라인 자료 대조)를 ${p.onlineAudit.date}에 마쳤습니다. 현장 방문 확인은 하지 않았습니다.`
+      : "자동 매칭 A등급이며, 사람 검수(온라인 공개자료 대조) 전 단계입니다. 현장 방문 확인은 하지 않았습니다."}</p>
+  </section>
+
+  <SourceBlock place={p} />
+
+  <hr class="sep-line" />
+  <nav aria-label="다른 여행지" class="actions-secondary">
+    <a class="btn-secondary" href={withCompanion(placePath(prev.slug), "wheelchair")} data-with-link rel="prev">← {prev.name}</a>
+    <a class="btn-secondary" href={withCompanion(placePath(next.slug), "wheelchair")} data-with-link rel="next">{next.name} →</a>
+  </nav>
+
+  <script type="application/json" id="place-data" is:inline set:html={jsonForScript(client)}></script>
+  <script>
+    import { buildIcs } from "../../lib/ics";
+
+    const el = document.getElementById("place-data");
+    const P = el ? JSON.parse(el.textContent || "{}") : null;
+    const tabs = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-tab]"));
+    const panels = Array.from(document.querySelectorAll<HTMLElement>("[data-panel]"));
+    let current = "wheelchair";
+
+    function setWithParam(link: string, c: string) {
+      const [base, hash = ""] = link.split("#");
+      const [path, qs = ""] = base.split("?");
+      const sp = new URLSearchParams(qs);
+      sp.set("with", c);
+      return `${path}?${sp.toString()}${hash ? "#" + hash : ""}`;
+    }
+
+    function show(c: string, push: boolean) {
+      current = c;
+      tabs.forEach((t) => {
+        const on = t.dataset.tab === c;
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        t.tabIndex = on ? 0 : -1;
+        t.style.background = on ? "var(--green)" : "";
+        t.style.color = on ? "#fff" : "";
+        t.style.borderColor = on ? "var(--green)" : "";
+      });
+      panels.forEach((p) => { p.hidden = p.dataset.panel !== c; });
+      document.querySelectorAll<HTMLAnchorElement>("a[data-with-link]").forEach((a) => {
+        if (a.dataset.baseHref) a.href = a.dataset.baseHref;
+        else a.dataset.baseHref = a.getAttribute("href") || "";
+        a.href = setWithParam(a.dataset.baseHref, c);
+      });
+      if (push) {
+        const url = new URL(location.href);
+        url.searchParams.set("with", c);
+        history.replaceState(null, "", url.toString());
+      }
+    }
+
+    const initial = new URLSearchParams(location.search).get("with");
+    if (initial && ["wheelchair", "stroller", "dog"].includes(initial)) show(initial, false);
+    else show("wheelchair", false);
+
+    tabs.forEach((t) => t.addEventListener("click", (e) => {
+      e.preventDefault();
+      show(t.dataset.tab!, true);
+      document.getElementById(`panel-${t.dataset.tab}`)?.focus?.();
+    }));
+    tabs.forEach((t, i) => t.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      const nextIdx = (i + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+      tabs[nextIdx].focus();
+      show(tabs[nextIdx].dataset.tab!, true);
+    }));
+
+    async function copyText(text: string): Promise<boolean> {
+      try {
+        if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; }
+      } catch { /* fall through */ }
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        const ok = document.execCommand("copy"); ta.remove(); return ok;
+      } catch { return false; }
+    }
+    function setStatus(node: HTMLElement | null, msg: string) {
+      if (!node) return;
+      node.textContent = msg;
+      window.setTimeout(() => { if (node.textContent === msg) node.textContent = ""; }, 5000);
+    }
+
+    document.addEventListener("click", (ev) => {
+      const t = ev.target as HTMLElement;
+      const ticket = t.closest("[data-ticket]") as HTMLElement | null;
+      if (!ticket) return;
+      const c = (ticket.dataset.companion || "wheelchair") as "wheelchair" | "stroller" | "dog";
+      const label = { wheelchair: "휠체어", stroller: "유모차", dog: "반려견" }[c];
+      if (t.closest("[data-copy]")) {
+        const inquiry = ticket.querySelector('[data-field="inquiry"]')?.textContent ?? "";
+        copyText(inquiry).then((ok) => setStatus(ticket.querySelector("[data-copy-status]") as HTMLElement | null, ok ? "문의 문장을 복사했어요. 예약처나 문의 창에 붙여 넣어 보세요." : "복사하지 못했어요. 문장을 길게 눌러 직접 복사해 주세요."));
+        return;
+      }
+      if (t.closest("[data-share]")) {
+        const url = new URL(P.placePath, location.origin); url.searchParams.set("with", c);
+        if (navigator.share) navigator.share({ title: `${P.name} — 같이 가도 돼?`, url: url.toString() }).catch(() => {});
+        else copyText(url.toString()).then((ok) => setStatus(ticket.querySelector("[data-copy-status]") as HTMLElement | null, ok ? "공유 링크를 복사했어요." : "링크를 복사하지 못했어요."));
+        return;
+      }
+      if (t.closest("[data-ics]")) {
+        const dateInput = ticket.querySelector("[data-visit-date]") as HTMLInputElement | null;
+        const statusEl = ticket.querySelector("[data-ics-status]") as HTMLElement | null;
+        if (!dateInput || !dateInput.value) { setStatus(statusEl, "방문 예정일을 먼저 골라 주세요."); dateInput?.focus(); return; }
+        const ics = buildIcs({
+          placeName: P.name, companionLabel: label, visitDate: dateInput.value, inquiry: P.inquiry[c],
+          url: `${new URL(P.placePath, location.origin).toString()}?with=${c}`, weekStart: P.weekStart, methodologyVersion: P.methodologyVersion,
+        });
+        const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob); link.download = `${P.slug}-${c}-${dateInput.value}.ics`;
+        document.body.appendChild(link); link.click(); link.remove();
+        setStatus(statusEl, "방문 전날 확인 일정 파일을 만들었어요.");
+      }
+    });
+  </script>
+</Base>

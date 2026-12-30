@@ -1,0 +1,103 @@
+{
+  "errors": [],
+  "notes": [
+    "ics UID unique: 90 / 90 (30곳 × 3동행, 같은 방문일 2027-01-05)",
+    "mobile home scrollWidth 390/390",
+    "home init: {\"name\":\"롯데리조트 속초\",\"badge\":\"자료 확인\",\"hp\":true,\"hpNone\":false,\"badgeNote\":true,\"catText\":\"호텔 및 숙박 모아 보기\"}",
+    "role=status copy regions: {\"copyLive\":1,\"quickStatusRole\":null}",
+    "390x844 home readability: {\"ticketTop\":403,\"inquiry\":{\"top\":634,\"bottom\":748,\"height\":114},\"quickCopyBtn\":{\"top\":788,\"bottom\":836,\"height\":48},\"inlineCopyVisible\":false,\"quickCopyVisible\":true,\"quickCopyMode\":\"copy\",\"quickCopyLabel\":\"출발 전 한마디 복사\"}",
+    "dog switch keeps place: {\"name\":\"롯데리조트 속초\",\"other\":{\"hidden\":false,\"text\":\"이번 자료에서는 이 장소의 반려견 동반 조건을 확인하지 못했어요. 이용이 제한된다는 뜻은 아니에요.\",\"btn\":\"반려견 안내가 있는 다른 여행지 7곳 보기\"}}",
+    "dog goto other: {\"name\":\"서울식물원\",\"chips\":[\"일부 구역 동반\",\"전 견종 대상\",\"목줄 필수\",\"맹견 입마개 필수\",\"배변봉투 지참·처리\"],\"hp\":true,\"hpNone\":false}",
+    "dog botanic: {\"text\":\"실내 및 온실주제원은 동반이 제한돼요.\",\"box\":{\"top\":620,\"bottom\":645},\"name\":\"서울식물원\",\"badge\":\"조건 확인\",\"conditions\":5,\"inquiry\":\"안녕하세요. 반려견과 방문하려고 합니다. 실내와 온실주제원은 반려견 동반이 제한된다고 안내되어 있는데, 현재 함께 이용할 수 있는 야외 구역과 주의사항을 알려주실 수 있을까요?\",\"hp\":\"http://botanicpark.seoul.go.kr/\",\"chips\":[\"일부 구역 동반\",\"전 견종 대상\",\"목줄 필수\",\"맹견 입마개 필수\",\"배변봉투 지참·처리\"],\"summary\":\"이용 조건 5개 자세히 보기\",\"noteTop\":970,\"linkBottom\":970}",
+    "390x844 dog botanic readability: {\"limit\":779,\"restrictions\":[{\"text\":\"실내 및 온실주제원은 동반이 제한돼요.\",\"top\":620,\"bottom\":645,\"height\":25}],\"chips\":[{\"text\":\"일부 구역 동반\",\"bottom\":700},{\"text\":\"전 견종 대상\",\"bottom\":700},{\"text\":\"목줄 필수\",\"bottom\":700},{\"text\":\"맹견 입마개 필수\",\"bottom\":729},{\"text\":\"배변봉투 지참·처리\",\"bottom\":729}],\"condSummary\":{\"top\":733,\"bottom\":765,\"height\":32},\"condSummaryText\":\"이용 조건 5개 자세히 보기\",\"inquiry\":{\"top\":803,\"bottom\":918,\"height\":114},\"quickCopyBtn\":{\"top\":788,\"bottom\":836,\"height\":48},\"quickCopyMode\":\"view\",\"quickCopyLabel\":\"출발 전 한마디 보기\"}",
+    "v1.2.1 dog botanic view step: {\"label\":\"출발 전 한마디 복사\",\"mode\":\"copy\",\"inquiryTop\":288,\"inquiryBottom\":403,\"barTop\":779,\"clipboard\":\"\",\"status\":\"\"}",
+    "dog botanic details opened: 5 원문 items",
+    "dog daecheon: {\"name\":\"대천해수욕장\",\"chips\":[\"일부 구역 동반\",\"목줄 필수\",\"해변 산책 상시 가능\",\"지정 펫비치에서만 입수\",\"안내소 등록 필수\",\"견주 구명조끼 필수\",\"배변봉투 지참·처리\"],\"summary\":\"이용 조건 5개 자세히 보기\",\"restrictions\":[\"맹견을 제외한 전 견종과 동반할 수 있어요.\",\"일반 해변 구역에서는 반려견이 물에 들어갈 수 없어요.\"]}",
+    "390x844 dog daecheon readability: {\"limit\":779,\"chips\":[{\"text\":\"일부 구역 동반\",\"bottom\":754},{\"text\":\"목줄 필수\",\"bottom\":754},{\"text\":\"해변 산책 상시 가능\",\"bottom\":783},{\"text\":\"지정 펫비치에서만 입수\",\"bottom\":783},{\"text\":\"안내소 등록 필수\",\"bottom\":812},{\"text\":\"견주 구명조끼 필수\",\"bottom\":812},{\"text\":\"배변봉투 지참·처리\",\"bottom\":841}],\"condSummary\":{\"top\":845,\"bottom\":877,\"height\":32},\"quickCopyMode\":\"view\"}",
+    "dog daecheon chips visible after scroll: [\"일부 구역 동반\",\"목줄 필수\",\"해변 산책 상시 가능\",\"지정 펫비치에서만 입수\",\"안내소 등록 필수\",\"견주 구명조끼 필수\",\"배변봉투 지참·처리\"]",
+    "stroller botanic: {\"badge\":\"추가 확인 필요\",\"hp\":\"http://botanicpark.seoul.go.kr/\",\"cat\":\"관광 명소 모아 보기\",\"catHref\":\"/categories/places-travel-attractions/?with=stroller\"}",
+    "place search '서울': {\"hidden\":false,\"items\":[\"gyeongbokgung\",\"mmca-seoul\",\"naksan-park\",\"lotte-hotel-world\",\"banpo-hangang-park\",\"seoul-botanic-park\",\"coex\",\"coex-aquarium\",\"hiker-ground\"],\"expanded\":\"true\",\"head\":\"‘서울’ 검색 결과 9곳\",\"live\":\"검색 결과 9곳\",\"barHidden\":true}",
+    "place search all (empty query): 30 options",
+    "place search keyboard pick: {\"place\":\"gyeongbokgung\",\"name\":\"경복궁\",\"companion\":\"stroller\",\"live\":\"경복궁 선택됨 · 추가 확인 필요\"}",
+    "focus after place pick: {\"active\":\"name\",\"tag\":\"H2\"}",
+    "first ArrowUp active: {\"active\":\"hiker-ground\",\"desc\":\"place-opt-8\"}",
+    "after Escape cancel: {\"value\":\"하이커 그라운드\",\"hidden\":true,\"expanded\":\"false\",\"live\":\"하이커 그라운드 선택 유지\",\"barHidden\":false}",
+    "after outside-click cancel: {\"value\":\"하이커 그라운드\",\"hidden\":true}",
+    "place search click pick: {\"place\":\"daecheon-beach\",\"name\":\"대천해수욕장\",\"companion\":\"stroller\"}",
+    "ics: daecheon-beach-stroller-2027-01-05.ics · UID visit-check-20270104-g4dw6v@gachi-gado-dwae · DESCRIPTION:여행지: 대천해수욕장\\n동행: 유모차\\n\\n방문 전에 물어볼 문장:\\n안녕하세요. 유모차를 가지고 방문하려고 합니다. 입구부터 해변까지 유모차를 접지 않고 이동할 수 있을까요? 수유실이 있는지 궁금합니다.\\n\\n출처: GenRank.com 2026-12-20 측정 주 · v7.2 / 한국관광공사\\n서비스: http://127.0.0.1:4399/places/daecheon-beach/?with=stroller\\n\\n이 일정은 여행지 예약이 아니라 방문 전날 확인할 일을 적어 둔 것입니다. 방문 조건은 바뀔 수 ",
+    "ics dog same place/date: UID visit-check-20270104-g2r4jb@gachi-gado-dwae",
+    "place with links after stroller tab: [\"/questions/travel-unesco-best-general/?with=stroller\",\"/categories/places-travel-unesco/?with=stroller\",\"/places/coex-aquarium/?with=stroller\",\"/places/lotte-world-adventure-busan/?with=stroller\"]",
+    "place #evidence-pet anchor: {\"hasAnchor\":true,\"rowText\":\"반려견 동반 가능 여부 자료 없음—acmpyTypeCd (반려동물 API\"}",
+    "#evidence-pet direct open: {\"exists\":true,\"inView\":true,\"text\":\"반려견 동반 가능 여부 조건부일부구역 동반가능acmpyTypeCd (반려동물 API)\",\"dogPanel\":true}",
+    "question ?with=dog links: {\"place\":10,\"placeSample\":[\"/places/coex/?with=dog\",\"/places/seoul-botanic-park/?with=dog\",\"/places/hiker-ground/?with=dog\"],\"other\":3}",
+    "national park question: 2026년 12월 20일 측정 · 한국어 지수 · v7.2 · GenRank.com 질문 원문  /  / 경관이 가장 빼어난 국립공원은? /  / AI 서비스 6개의 유효 답변 6/6개에서 상위 3위(role=answer, rank 1~3)에 오른 고유 후보는 5곳입니다. /  / 5원본 고유 엔티티 / 5개별 장소 제외(지역·브랜드 등) / 0실제 대조 대상 / 0공개 완료 · 검토 중 0 · 미대조 0 /  / 국립공원 · 원본 엔티티 = 제외 + 대조 대상 · 대조 대상 = 공개 + 검토 중 +",
+    "category ?with=dog place links: 15 · /places/naksan-park/?with=dog,/places/coex/?with=dog",
+    "findings case: {\"badge\":\"서울식물원 사례\",\"lead\":\"비를 피하려고 추천받은 서울식물원 — 반려견의 실내 및 온실주제원 동반은 제한돼요.\",\"points\":[\"AI 추천서울식물원은 비 오는 날 가기 좋은 실내 명소를 묻는 AI 답변에 등장했어요.\",\"공공자료한국관광공사의 반려동물 동반 자료에는 ‘실내 및 온실주제원은 동반이 제한돼요.’라고 안내돼 있어요.\",\"방문 전 행동비를 피하려는 일정이라면 방문 전에 반려견과 함께 이용할 수 있는 구역을 먼저 확인해 보세요.\"],\"tableRows\":[\"대조 단계장소 수\",\"‘비 오는 날’ 질문 공개 장소5\",\"반려견 동반 자료 확인1\",\"실내·온실주제원 동반 제한 확인1\",\"확인 비율 (실내 제한 확인 / 반려견 자료 확인)1 / 1\"],\"statNum\":null,\"evidenceHref\":\"/places/seoul-botanic-park/?with=dog#evidence-pet\",\"detailsText\":\"안녕하세요. 반려견과 방문하려고 합니다. 실내와 온실주제원은 반려견 동반이 제한된다고 안내\",\"detailsOpen\":false}",
+    "findings copy: 안녕하세요. 반려견과 방문하려고 합니다. 실내와 온실주제원은 반려견 동반이 제한된다고 안내되어 있는데, 현재…",
+    "findings copy-failure fallback: {\"open\":true,\"status\":\"자동 복사가 되지 않았어요. 아래 문장을 길게 눌러 복사해 주세요.\",\"visible\":true}",
+    "wheelchair list: 2026년 12월 20일 측정 · 한국어 지수 · v7.2 /  / 휠체어로 갈 수 있을까? /  / 휠체어를 사용하는 가족과 방문하기 전에 확인할 출입구·이동 경로·엘리베이터·화장실 정보를 AI 추천 여행지에서 대조했습니다. /  / 메인 질문: 입구부터 안쪽까지 이동할 수 있을까? /  / 휠체어 / 유모차 / 반려견 /  / 국내 여행지 후보 132곳 중 26곳에서 출입구 안내를 찾았어요. 접근로 안내만 있는 3곳까지 포함하면 아래에서 29곳의 이동 정보를 살펴볼 수 있어요. /  / 아래 29곳의 판정 결과예요. 공개 여행지 30곳 중 1곳은 출입구·접근로 안내가 모두 확인",
+    "wheelchair list chips: [\"19자료 확인\",\"10조건 확인\"]",
+    "with/wheelchair: 29 place links all carry ?with=wheelchair",
+    "with/stroller: 19 place links all carry ?with=stroller",
+    "with/dog: 7 place links all carry ?with=dog",
+    "90-combo direct loads checked: 90",
+    "homepage transitions checked (next button, no reload): 55; homepage state flips seen: has->none, none->has",
+    "complex transition sequence (hotel→botanic→beach→hotel): start 롯데리조트 속초/wheelchair → 서울식물원/wheelchair → 서울식물원/dog → 대천해수욕장/dog → 대천해수욕장/stroller → 롯데리조트 속초/stroller → 롯데리조트 속초/wheelchair",
+    "homepage mismatch count: 0 / 90 combinations",
+    "desktop findings 5: {\"exists\":true,\"badge\":\"서울식물원 사례\",\"lead\":\"비를 피하려고 추천받은 서울식물원 — 반려견의 실내 및 온실주제원 동반은 제한돼요.\",\"buttons\":[\"AI 추천 질문 원문 보기\",\"반려견 동반 근거 보기\",\"방문 전 문의 문장 복사\"],\"inView\":true,\"scrollY\":2549}",
+    "crawled 59 sitemap pages at 390px"
+  ],
+  "checkedAt": "2026-12-26T12:14:12.829Z",
+  "pagesCrawled": 59,
+  "homepageCombosChecked": 90,
+  "homepageTransitionsChecked": 55,
+  "homepageMismatches": 0,
+  "readability390x844": {
+    "homeDefault": {
+      "ticketTop": 403,
+      "inquiryBottom": 748,
+      "quickCopyBtn": {
+        "top": 788,
+        "bottom": 836,
+        "height": 48
+      },
+      "firstScreenLimit": 779
+    },
+    "dogBotanic": {
+      "ticketTop": 426,
+      "firstScreenLimit": 779,
+      "restrictionBottoms": [
+        645
+      ],
+      "chips": [
+        {
+          "text": "일부 구역 동반",
+          "bottom": 700
+        },
+        {
+          "text": "전 견종 대상",
+          "bottom": 700
+        },
+        {
+          "text": "목줄 필수",
+          "bottom": 700
+        },
+        {
+          "text": "맹견 입마개 필수",
+          "bottom": 729
+        },
+        {
+          "text": "배변봉투 지참·처리",
+          "bottom": 729
+        }
+      ],
+      "condSummaryBottom": 765,
+      "inquiryTop": 803,
+      "quickCopyBtn": {
+        "top": 788,
+        "bottom": 836,
+        "height": 48
+      }
+    }
+  }
+}

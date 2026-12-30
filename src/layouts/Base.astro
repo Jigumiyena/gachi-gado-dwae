@@ -1,0 +1,103 @@
+---
+import "../styles/global.css";
+import { snapshot } from "../lib/data";
+import { weekLabel } from "../lib/format";
+import { withBase } from "../lib/links";
+import { jsonForScript } from "../lib/safeJson";
+
+interface Props {
+  title: string;
+  description: string;
+  ogPath: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+  bodyClass?: string;
+}
+
+const { title, description, ogPath, canonicalPath, noindex = false, bodyClass } = Astro.props;
+
+if (!Astro.site) {
+  throw new Error("SITE_ORIGIN_REQUIRED");
+}
+// Astro.url.pathname 에는 base(하위 경로)가 포함된다.
+const pathname = canonicalPath ?? Astro.url.pathname;
+const canonical = new URL(pathname, Astro.site).href;
+const ogImage = new URL(withBase(ogPath), Astro.site).href;
+const homeUrl = new URL(withBase("/"), Astro.site).href;
+const siteName = "같이 가도 돼?";
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: siteName,
+  url: homeUrl,
+  inLanguage: "ko",
+  description,
+};
+---
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#fffcf4" />
+    <script is:inline>document.documentElement.classList.add("js");</script>
+    <link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" set:html={jsonForScript(jsonLd)} />
+  </head>
+  <body class={bodyClass}>
+    <a class="skip-link" href="#main">본문으로 바로가기</a>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href={withBase("/")}>같이 가도 돼?</a>
+        <nav class="site-nav" aria-label="주요 메뉴">
+          <a href={withBase("/with/wheelchair/")} class="nav-more">동행별</a>
+          <a href={withBase("/findings/")} class="nav-more">발견</a>
+          <a href={withBase("/method/")} class="nav-more">방법</a>
+          <a href={withBase("/sources/")} class="nav-more">출처</a>
+          <a href={withBase("/about/")} class="nav-about">이용 안내</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <nav aria-label="안내 페이지">
+          <a href={withBase("/with/wheelchair/")}>휠체어</a>
+          <a href={withBase("/with/stroller/")}>유모차</a>
+          <a href={withBase("/with/dog/")}>반려견</a>
+          <a href={withBase("/findings/")}>발견</a>
+          <a href={withBase("/method/")}>방법론</a>
+          <a href={withBase("/sources/")}>출처</a>
+          <a href={withBase("/status/")}>갱신 상태</a>
+          <a href={withBase("/accessibility/")}>접근성</a>
+          <a href={withBase("/about/")}>소개</a>
+        </nav>
+        <p>
+          출처: <a href="https://www.genrank.com/ko-kr" rel="noopener">GenRank.com</a> ·
+          시설 정보: 한국관광공사 무장애 여행 정보 · 반려동물 동반여행 서비스<br />
+          {weekLabel(snapshot.weekStart)} 측정 주 · 한국어 지수 v{snapshot.methodologyVersion} · 자료 조회일 {snapshot.collectedAt.slice(0, 10)}
+        </p>
+        <p>{snapshot.judgmentNote} AI 추천은 품질이나 판매 순위를 의미하지 않습니다.</p>
+      </div>
+    </footer>
+  </body>
+</html>

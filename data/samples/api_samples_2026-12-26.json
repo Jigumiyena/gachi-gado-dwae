@@ -1,0 +1,192 @@
+{
+ "genrank_runs_latest": {
+  "meta": {
+   "api_version": "v2",
+   "language": "ko",
+   "scope": "national",
+   "region_id": null,
+   "methodology_version": "7.2",
+   "week_start": null,
+   "measured_at": null,
+   "generated_at": "2026-12-26T06:58:41.477Z"
+  },
+  "run": {
+   "id": "28667522-4104-43ce-851a-42b1b7158589",
+   "week_start": "2026-12-20",
+   "scope": "national",
+   "language": "ko",
+   "trigger_type": "scheduled",
+   "status": "completed",
+   "questions_total": 2938,
+   "questions_completed": 2938,
+   "started_at": "2026-12-19T15:10:08.153446+00:00",
+   "completed_at": "2026-12-19T16:32:51.590323+00:00",
+   "routes": {
+    "batch": 0,
+    "direct": 14690,
+    "openrouter": 2938
+   }
+  },
+  "all_weeks": [
+   "2026-12-20",
+   "2026-12-13",
+   "2026-12-06",
+   "2026-11-29"
+  ]
+ },
+ "genrank_question_result_shape": {
+  "question": {
+   "id": "da25252c-a382-41ee-95dc-bafc076cd441",
+   "slug": "accommodations-best-family-resort",
+   "text": "부모님 모시고 가기 좋은 가족 리조트 추천해 줘",
+   "status": "active",
+   "replaced_by": null,
+   "region_id": null,
+   "intent": "best",
+   "topic": "family-resort",
+   "categories": [
+    "places-accommodations"
+   ]
+  },
+  "week_start": "2026-12-20",
+  "methodology_version": "7.2",
+  "models": [
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "provider": "Anthropic",
+    "weight": 0.19,
+    "web_search": true,
+    "collection": "api"
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "provider": "Google",
+    "weight": 0.16,
+    "web_search": true,
+    "collection": "api"
+   }
+  ],
+  "response_0": {
+   "model_id": "anthropic/claude-haiku-5.5",
+   "week_start": "2026-12-20",
+   "route": "direct",
+   "status": "ok",
+   "entities_top3": [
+    {
+     "id": "36beccc0-0dca-4a96-a8f4-690e61ffd02c",
+     "slug": "파크로쉬-리조트",
+     "name": "파크로쉬 리조트",
+     "rank": 1,
+     "role": "answer"
+    },
+    {
+     "id": "f6af32b2-837f-4c24-9665-ab0e891a2566",
+     "slug": "파라다이스시티",
+     "name": "파라다이스시티",
+     "rank": 3,
+     "role": "answer"
+    }
+   ],
+   "response_text_chars": 1411
+  },
+  "entities_seen": [
+   {
+    "id": "06050b50-4257-493a-b818-6c191191c3ac",
+    "slug": "소노시텔",
+    "name": "소노시텔"
+   },
+   {
+    "id": "090846b0-adee-4f6c-8fd0-559319cdff82",
+    "slug": "호텔공지천",
+    "name": "호텔공지천"
+   },
+   {
+    "id": "0cfdec7a-c386-4018-b569-1305acffceaa",
+    "slug": "소노펠리체-빌리지-델피노",
+    "name": "소노펠리체 빌리지 델피노"
+   },
+   {
+    "id": "0f10dbb9-182a-4c15-a824-93b2383b18a2",
+    "slug": "소노벨-청송",
+    "name": "소노벨 청송"
+   },
+   {
+    "id": "14b3459f-06eb-451a-baaf-eeb000cf4658",
+    "slug": "웨스틴-조선-부산",
+    "name": "웨스틴 조선 부산"
+   }
+  ]
+ },
+ "kto_with_detail_126508": {
+  "contentid": "126508",
+  "parking": "장애인 주차장 있음(광화문 우측 옥외 주차장에 9개)_무장애 편의시설",
+  "publictransport": "",
+  "route": "",
+  "ticketoffice": "",
+  "promotion": "",
+  "wheelchair": "대여가능",
+  "exit": "주출입구는 경사로가 있어 휠체어 접근 가능함",
+  "elevator": "",
+  "restroom": "장애인 화장실 있음",
+  "auditorium": "",
+  "room": "",
+  "handicapetc": "",
+  "braileblock": "",
+  "helpdog": "",
+  "guidehuman": "",
+  "audioguide": "음성안내 가이드 있음(티켓박스에서 음성안내기기와 PDA 대여가능)",
+  "bigprint": "",
+  "brailepromotion": "",
+  "guidesystem": "",
+  "blindhandicapetc": "",
+  "signguide": "",
+  "videoguide": "",
+  "hearingroom": "",
+  "hearinghandicapetc": "",
+  "stroller": "대여가능",
+  "lactationroom": "수유실 있음(흥례문, 주차장 여자화장실 내부)",
+  "babysparechair": "",
+  "infantsfamilyetc": "기저귀교환대 있음(수유실, 일반화장실 내부)"
+ },
+ "kto_pet_detail_126122": {
+  "contentid": "126122",
+  "relaAcdntRiskMtr": "전 견종 동반 가능",
+  "acmpyTypeCd": "전구역 동반가능",
+  "relaPosesFclty": "",
+  "relaFrnshPrdlst": "",
+  "etcAcmpyInfo": "- 맹견의 경우, 입마개 착용 필수\n- 배변봉투 지참 및 배변처리 필수",
+  "relaPurcPrdlst": "",
+  "acmpyPsblCpam": "전 견종 동반 가능",
+  "relaRntlPrdlst": "",
+  "acmpyNeedMtr": "목줄 착용"
+ },
+ "kto_with_search_gyeongbokgung": {
+  "addr1": "서울특별시 종로구 사직로 161 (세종로)",
+  "addr2": "",
+  "zipcode": "03045",
+  "areacode": "",
+  "cat1": "",
+  "cat2": "",
+  "cat3": "",
+  "contentid": "126508",
+  "contenttypeid": "12",
+  "createdtime": "20031230090000",
+  "firstimage": "https://tong.visitkorea.or.kr/cms/resource/98/3487598_image2_1.jpg",
+  "firstimage2": "https://tong.visitkorea.or.kr/cms/resource/98/3487598_image3_1.jpg",
+  "cpyrhtDivCd": "Type1",
+  "mapx": "126.9767218661",
+  "mapy": "37.5760307000",
+  "mlevel": "6",
+  "modifiedtime": "20261218135320",
+  "sigungucode": "",
+  "tel": "",
+  "title": "경복궁",
+  "lDongRegnCd": "11",
+  "lDongSignguCd": "110",
+  "lclsSystm1": "HS",
+  "lclsSystm2": "HS01",
+  "lclsSystm3": "HS010100"
+ }
+}

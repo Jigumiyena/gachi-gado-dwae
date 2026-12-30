@@ -1,0 +1,65 @@
+---
+import Base from "../../layouts/Base.astro";
+import Badge from "../../components/Badge.astro";
+import Icon from "../../components/Icon.astro";
+import { categories, placeBySlug, questionBySlug, snapshot } from "../../lib/data";
+import { COMPANIONS, COMPANION_LABEL, regionLabel, weekLabel } from "../../lib/format";
+import { categoryUrl, placePath, questionPath, withBase } from "../../lib/links";
+
+export function getStaticPaths() {
+  return categories.map((c) => ({ params: { key: c.key } }));
+}
+
+const c = categories.find((x) => x.key === Astro.params.key)!;
+const qs = c.questions.map((s) => questionBySlug.get(s)!).filter(Boolean);
+const ps = c.placeSlugs.map((s) => placeBySlug.get(s)!).filter(Boolean);
+const desc = `${c.name} 카테고리의 GenRank.com 추천 질문 ${qs.length}개와, 그 답변에서 공공데이터로 확인된 국내 여행지 ${ps.length}곳의 휠체어·유모차·반려견 정보를 정리했습니다. ${weekLabel(snapshot.weekStart)} 측정.`;
+---
+<Base title={`${c.name} 여행 준비 확인 | 같이 가도 돼?`} description={desc} ogPath={`/og/category-${c.key}.png`}>
+  <p class="data-date">
+    {weekLabel(snapshot.weekStart)} 측정 · 한국어 지수 · v{snapshot.methodologyVersion} ·{" "}
+    <a href={categoryUrl(c.key)} rel="noopener">GenRank.com 카테고리 원문 <Icon name="external" size={12} /></a>
+  </p>
+  <h1>{c.name}</h1>
+  <p>이 카테고리의 추천 질문 {qs.length}개에서 공공데이터로 확인된 장소 {ps.length}곳을 모았습니다.</p>
+
+  <h2>질문</h2>
+  <ul class="card-grid">
+    {qs.map((q) => (
+      <li class="card">
+        <h3 class="card__title"><a class="card__link" href={questionPath(q.slug)} data-with-link>{q.text}</a></h3>
+        <p class="card__meta">후보 {q.candidateEntityCount}곳 · 공개 {q.publishedPlaceSlugs.length}곳</p>
+      </li>
+    ))}
+  </ul>
+
+  <h2>확인된 장소</h2>
+  {ps.length === 0 && <p>이 카테고리에서는 아직 공공데이터로 확인된 장소가 없습니다.</p>}
+  <ul class="card-grid">
+    {ps.map((p) => (
+      <li class="card">
+        <h3 class="card__title"><a class="card__link" href={placePath(p.slug)} data-place-link>{p.name}</a></h3>
+        <p class="card__meta">{regionLabel(p)}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          {COMPANIONS.map((k) => (
+            <Badge badge={p.assessments[k].badge} label={`${COMPANION_LABEL[k]} ${p.assessments[k].badgeLabel}`} small />
+          ))}
+        </div>
+      </li>
+    ))}
+  </ul>
+
+  <p class="small">출처: <a href="https://www.genrank.com/ko-kr" rel="noopener">GenRank.com</a> · 시설 정보: 한국관광공사 · 자료 조회일 {snapshot.collectedAt.slice(0, 10)} · <a href={withBase("/findings/")}>발견 보기 →</a></p>
+
+  <script>
+    // 이 페이지에 ?with= 가 붙어 들어오면 장소·질문 링크에도 같은 동행을 유지한다 (GPT 88회차 P1-4).
+    const w = new URLSearchParams(location.search).get("with");
+    if (w && ["wheelchair", "stroller", "dog"].includes(w)) {
+      document.querySelectorAll<HTMLAnchorElement>("a[data-place-link], a[data-with-link]").forEach((a) => {
+        const u = new URL(a.getAttribute("href") || "", location.href);
+        u.searchParams.set("with", w);
+        a.setAttribute("href", u.pathname + u.search + u.hash);
+      });
+    }
+  </script>
+</Base>

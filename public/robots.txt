@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jigumiyena.github.io/gachi-gado-dwae/sitemap.xml

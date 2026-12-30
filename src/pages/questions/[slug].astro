@@ -1,0 +1,147 @@
+---
+import Base from "../../layouts/Base.astro";
+import Badge from "../../components/Badge.astro";
+import Icon from "../../components/Icon.astro";
+import { categories, placeBySlug, questions, snapshot } from "../../lib/data";
+import { COMPANIONS, COMPANION_LABEL, regionLabel, weekLabel } from "../../lib/format";
+import { categoryPath, placePath, questionPath, questionUrl, withBase } from "../../lib/links";
+import type { Companion } from "../../lib/types";
+
+export function getStaticPaths() {
+  return questions.map((q) => ({ params: { slug: q.slug } }));
+}
+
+const q = questions.find((x) => x.slug === Astro.params.slug)!;
+const idx = questions.findIndex((x) => x.slug === q.slug);
+const prev = questions[(idx - 1 + questions.length) % questions.length];
+const next = questions[(idx + 1) % questions.length];
+const published = q.publishedPlaceSlugs.map((s) => placeBySlug.get(s)!).filter(Boolean);
+const excluded = q.candidates.filter((c) => c.status === "excluded");
+const review = q.candidates.filter((c) => c.status === "review");
+const unmatched = q.candidates.filter((c) => c.status === "unmatched");
+const qCats = q.categories.map((k) => categories.find((c) => c.key === k)).filter(Boolean);
+// 대조 대상이 0곳인 경우(예: 국립공원 원본 5 = 제외 5)를 '대조했으나 미확인'과 구분한다 (GPT 87회차 P0-D).
+const noComparisonTarget = q.comparisonTargetCount === 0;
+const desc =
+  published.length > 0
+    ? `“${q.text}” 질문의 유효 AI 답변에서 상위 3위 안에 든 고유 후보 ${q.candidateEntityCount}곳 중 제외 ${q.excludedCount}곳을 뺀 ${q.comparisonTargetCount}곳을 대조해 ${published.length}곳을 공개했습니다. ${weekLabel(q.weekStart)} GenRank.com 측정.`
+    : noComparisonTarget
+      ? `“${q.text}” 질문의 AI 답변 후보 ${q.candidateEntityCount}곳은 모두 개별 장소 기준에 맞지 않는 제외 대상이어서 대조할 후보가 없었습니다. 이번 분류 결과만으로 실제 이용 가능 여부를 판단할 수는 없습니다. ${weekLabel(q.weekStart)} GenRank.com 측정.`
+      : `“${q.text}” 질문의 유효 AI 답변에서 상위 3위 안에 든 고유 후보 ${q.candidateEntityCount}곳 중 제외 ${q.excludedCount}곳을 뺀 ${q.comparisonTargetCount}곳은 이번에 대조한 한국관광공사 자료에서 같은 시설을 확인하지 못했습니다. ${weekLabel(q.weekStart)} GenRank.com 측정.`;
+---
+<Base title={`${q.text} — 여행지 동행 확인 | 같이 가도 돼?`} description={desc} ogPath={`/og/question-${q.slug}.png`}>
+  <p class="data-date">
+    {weekLabel(q.weekStart)} 측정 · 한국어 지수 · v{q.methodologyVersion} ·{" "}
+    <a href={questionUrl(q.slug)} rel="noopener">GenRank.com 질문 원문 <Icon name="external" size={12} /></a>
+  </p>
+  <h1>{q.text}</h1>
+  <p>
+    AI 서비스 {q.modelCount}개의 유효 답변 {q.okResponseCount}/{q.responseCount}개에서 <strong>상위 3위(role=answer, rank 1~3)</strong>에 오른 고유 후보는{" "}
+    <strong>{q.candidateEntityCount}곳</strong>입니다.
+  </p>
+  <ul class="stat-row" aria-label="후보 분모와 대조 결과">
+    <li><span class="stat"><span class="stat__num">{q.candidateEntityCount}</span><span class="stat__label">원본 고유 엔티티</span></span></li>
+    <li><span class="stat"><span class="stat__num">{q.excludedCount}</span><span class="stat__label">개별 장소 제외(지역·브랜드 등)</span></span></li>
+    <li><span class="stat"><span class="stat__num">{q.comparisonTargetCount}</span><span class="stat__label">실제 대조 대상</span></span></li>
+    <li><span class="stat"><span class="stat__num">{published.length}</span><span class="stat__label">공개 완료 · 검토 중 {review.length} · 미대조 {unmatched.length}</span></span></li>
+  </ul>
+  <p class="small">
+    {qCats.map((c) => <><a href={categoryPath(c!.key)} data-with-link>{c!.name}</a> </>)}
+    {" · "}원본 엔티티 = 제외 + 대조 대상 · 대조 대상 = 공개 + 검토 중 + 미대조
+  </p>
+
+  {published.length > 0 ? (
+    <>
+      <h2>공공데이터로 확인된 장소</h2>
+      <ul class="card-grid">
+        {published.map((p) => (
+          <li class="card">
+            <h3 class="card__title"><a class="card__link" href={placePath(p.slug)} data-place-link>{p.name}</a></h3>
+            <p class="card__meta">{regionLabel(p)} · 이 질문에서 개별 AI 답변 최고 {p.genrank.questionMentions.find((m) => m.questionSlug === q.slug)?.bestRank}번째 등장</p>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px">
+              {COMPANIONS.map((c) => (
+                <Badge badge={p.assessments[c as Companion].badge} label={`${COMPANION_LABEL[c]} ${p.assessments[c as Companion].badgeLabel}`} small />
+              ))}
+            </div>
+            <p class="small" style="margin:0">
+              {p.assessments.wheelchair.restrictions[0] ?? p.assessments.wheelchair.conditions[0] ?? p.assessments.wheelchair.confirmed[0] ?? p.assessments.wheelchair.headline}
+              {p.assessments.dog.restrictions[0] ? ` · 반려견: ${p.assessments.dog.restrictions[0]}` : ""}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </>
+  ) : noComparisonTarget ? (
+    <div class="empty-state">
+      <p class="inquiry-text" style="font-style:normal"><strong>이번 질문에서는 개별 시설로 대조할 후보가 없었어요.</strong></p>
+      <p>
+        AI 답변에 등장한 {q.candidateEntityCount}개 후보는 이번 분석의 개별 장소 기준에 맞지 않아 대조 대상에서 제외했습니다.
+        이번 분류 결과만으로 실제 이용 가능 여부를 판단할 수는 없어요.
+      </p>
+      <p class="actions-secondary">
+        <a class="btn-secondary" href={withBase("/method/")}>대조 기준 보기</a>
+      </p>
+    </div>
+  ) : (
+    <div class="empty-state">
+      <p class="inquiry-text" style="font-style:normal">
+        AI 답변에 등장한 고유 후보 {q.candidateEntityCount}곳 중 지점이 특정되지 않은 브랜드·지역명 등 제외 대상 {q.excludedCount}곳을 뺀{" "}
+        <strong>{q.comparisonTargetCount}곳</strong>을 이번 공공자료와 대조했습니다.
+        이번에는 같은 시설의 조건을 확인하지 못했습니다. 실제 동반 가능 여부는 시설에 직접 확인해 주세요.
+      </p>
+      <p class="actions-secondary">
+        {q.slug === "accommodations-best-pet-friendly" && (
+          <a class="btn-secondary" href={withBase("/with/dog/")}>반려견 안내가 있는 여행지 보기</a>
+        )}
+        <a class="btn-secondary" href={withBase("/method/")}>대조 기준 보기</a>
+      </p>
+    </div>
+  )}
+
+  <h2>후보 전체와 대조 상태</h2>
+  <p class="small">
+    같은 이름의 다른 지점, 지역 충돌, 복합 시설명은 자동 연결하지 않았습니다.
+    “미대조”는 “갈 수 없다”가 아니라 “이번 자료로는 같은 장소인지 확인하지 못했다”는 뜻입니다.
+    지역 이름·브랜드처럼 개별 장소가 아닌 항목은 “제외 대상”으로 따로 셉니다.
+  </p>
+  <div class="prose">
+    <table>
+      <thead><tr><th>후보 항목</th><th>상태</th></tr></thead>
+      <tbody>
+        {q.candidates.map((c) => (
+          <tr>
+            <td>{c.status === "published" ? <a href={placePath(c.slug)} data-place-link>{c.name}</a> : c.name}</td>
+            <td>
+              {c.status === "published" && <span class="tag tag--published">공개 · 대조 완료</span>}
+              {c.status === "review" && <span class="tag tag--review">검토 중 · 자동 매칭 {c.grade}</span>}
+              {c.status === "unmatched" && <span class="tag tag--unmatched">같은 장소인지 확인하지 못했어요</span>}
+              {c.status === "excluded" && <span class="tag tag--excluded">제외 대상 · {c.reason}</span>}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <p class="small">
+    출처: <a href="https://www.genrank.com/ko-kr" rel="noopener">GenRank.com</a> · 시설 정보: 한국관광공사 · 자료 조회일 {snapshot.collectedAt.slice(0, 10)} · 측정 주 {weekLabel(q.weekStart)} · v{q.methodologyVersion}
+  </p>
+
+  <hr class="sep-line" />
+  <nav aria-label="다른 질문" class="actions-secondary">
+    <a class="btn-secondary" href={questionPath(prev.slug)} rel="prev" data-with-link>← {prev.text.slice(0, 22)}{prev.text.length > 22 ? "…" : ""}</a>
+    <a class="btn-secondary" href={questionPath(next.slug)} rel="next" data-with-link>{next.text.slice(0, 22)}{next.text.length > 22 ? "…" : ""} →</a>
+  </nav>
+
+  <script>
+    // 이 페이지에 ?with= 가 붙어 들어오면 장소·질문·카테고리 링크에도 같은 동행을 유지한다 (GPT 88회차 P1-4).
+    const w = new URLSearchParams(location.search).get("with");
+    if (w && ["wheelchair", "stroller", "dog"].includes(w)) {
+      document.querySelectorAll<HTMLAnchorElement>("a[data-place-link], a[data-with-link]").forEach((a) => {
+        const u = new URL(a.getAttribute("href") || "", location.href);
+        u.searchParams.set("with", w);
+        a.setAttribute("href", u.pathname + u.search + u.hash);
+      });
+    }
+  </script>
+</Base>
