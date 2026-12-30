@@ -643,10 +643,13 @@ html.js .panel[hidden] { display: none !important; }
 }
 .audit-banner p { margin: 2px 0; }
 .audit-banner__title { font-weight: 700; }
-#online-audit th[scope="row"] { width: 28%; }
+#online-audit th[scope="row"] { width: 22%; }
+#online-audit td:last-child { white-space: nowrap; width: 1%; }
 
 /* v1.2 — 모바일 390×844 첫 화면 압축: 제한·칩·원문 토글까지 화면 안에 들어오게 간격·타이포를 다듬는다 */
 @media (max-width: 480px) {
+  #online-audit th[scope="row"] { width: 26%; }
+  #online-audit td:last-child { white-space: normal; width: auto; }
   main { padding-block: 8px 104px; }
   .site-header__inner { min-height: 44px; padding-block: 6px; }
   .data-date { margin-top: 2px; font-size: 0.8125rem; }
