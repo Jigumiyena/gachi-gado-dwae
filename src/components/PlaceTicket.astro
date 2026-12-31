@@ -51,10 +51,12 @@ const quickCopy = variant === "home";
   <p class="ticket__loc" data-field="location">{regionLabel(place)}</p>
 
   <div class="ticket__verdict">
-    <span class={`badge badge--${a.badge}`} data-field="badge" data-badge={a.badge}>
-      <Icon name={BADGE_ICON[a.badge]} size={18} />
-      <span data-field="badgeLabel">{a.badgeLabel}</span>
-    </span>
+    <div class="ticket__badges" data-field="badges">
+      <span class={`badge badge--${a.badge}`} data-field="badge" data-badge={a.badge}>
+        <Icon name={BADGE_ICON[a.badge]} size={18} />
+        <span data-field="badgeLabel">{a.badgeLabel}</span>
+      </span>
+    </div>
     {a.scopeLabel && <span class="scope-chip" data-field="scope">{a.scopeLabel}</span>}
     <p class="headline" data-field="headline">{a.headline}</p>
   </div>

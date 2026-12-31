@@ -617,8 +617,10 @@ for (const slug of ["gyeonggi-childrens-museum", "korean-folk-village", "lotte-r
     "휠체어 · 공개 30곳 중 자료 충돌 3곳 · 이용 제한 7곳 · 추가 확인만 20곳",
     "충돌 있는 곳만",
     "제한 있는 곳만",
-    "직접 대조한 10곳",
-    "준비물·대여 판단이 바뀌는 곳 4곳 · 방문·숙소 선택이 바뀌는 곳 3곳 · 원문에 확인 전화번호가 있는 곳 3곳",
+    "직접 대조한 10곳 중 7곳",
+    "그중 <strong>6곳</strong>",
+    "준비물·대여 4곳 · 방문·숙소 3곳, 1곳 중복",
+    "확인 전화번호가 있는 곳은 별도로 3곳",
   ]) if (!vis.includes(needle) && !vis.includes(escapeHtml(needle))) errors.push(`home v1.6 visible: missing "${needle}"`);
   if (/undefined|NaN/.test(vis)) errors.push("home v1.6: visible text contains undefined/NaN");
   // 기본 목록(휠체어 · 전체 30곳)은 충돌 → 제한 → 확인 순서로 정렬된다
@@ -634,6 +636,15 @@ for (const slug of ["gyeonggi-childrens-museum", "korean-folk-village", "lotte-r
   if (kinds.filter((k) => k === "conflict").length !== 3 || kinds.filter((k) => k === "limit").length !== 7) {
     errors.push(`home v1.6: wheelchair warning counts mismatch (conflict ${kinds.filter((k) => k === "conflict").length}, limit ${kinds.filter((k) => k === "limit").length})`);
   }
+  // v1.6.1 P0-2: 대표 사례에 장소명 · 동행 선택/검색이 대표 사례보다 먼저 · 승차권 배지 묶음 · 갱신 안내 축약
+  if (!raw.includes('data-field="badges"')) errors.push("home v1.6.1: missing ticket badges container");
+  if (!vis.includes("· 실제 자료 대조")) errors.push("home v1.6.1: missing conflict place label");
+  if (!vis.includes("자료 사용 중")) errors.push("home v1.6.1: missing compact week banner summary");
+  const pickerAt = raw.indexOf('id="picker-label"');
+  const conflictAt = raw.indexOf("data-conflict-root");
+  if (pickerAt < 0 || conflictAt < 0 || pickerAt > conflictAt) errors.push("home v1.6.1: companion picker should come before conflict spotlight");
+  const searchAt = raw.indexOf("data-place-search");
+  if (searchAt < 0 || conflictAt < 0 || searchAt > conflictAt) errors.push("home v1.6.1: place search should come before conflict spotlight");
 }
 {
   const vis = stripScripts(await readFile(path.join(DIST, "findings", "index.html"), "utf8"));
@@ -644,17 +655,25 @@ for (const slug of ["gyeonggi-childrens-museum", "korean-folk-village", "lotte-r
     "방문·숙소 선택이 바뀌는 곳",
     "원문에 확인 전화번호가 있는 곳",
     "031-270-8600", "02-3701-9500", "051-240-4000",
-    "조건을 하나 바꾸면 문제가 풀리는 조합",
+    "조건을 바꿨을 때 달라지는 조합",
     "56개 / 210",
     "90개",
     "4개 / 210",
+    "74개(35.2%)",
+    "210가족의 실제 방문 결과나 여행 실패 확률이 아닙니다",
+    "반려견 미동행은 대표 발견에서 뺐습니다",
+    "반려견 관련 확인 항목이 하나 이상 제외됩니다",
+    "자료 차이·보완 또는 확인 사항이 있던 곳",
+    "준비물·방문 판단이 바뀌는 곳",
+    "원문에 확인 전화번호가 있는 곳 (별도)",
     "자료 충돌이 하나라도 있는 조합",
     "이용 제한이 하나라도 있는 조합",
     "추가 확인만 남는 조합",
     "반려견 동반 자료가 있는 7곳 중 4곳은 ‘일부 구역’ 조건",
     "data-zone-table",
     "일부 구역 동반",
-    "기간 한정",
+    "2026년 운영 종료",
+    "2026년 운영 기간(7월 24일~8월 9일, 10:00~19:00)은 종료됐어요",
   ]) if (!vis.includes(needle) && !vis.includes(escapeHtml(needle))) errors.push(`findings v1.6: missing "${needle}"`);
   if (/undefined|NaN/.test(vis)) errors.push("findings v1.6: visible text contains undefined/NaN");
   for (const needle of ["자료 충돌이 하나라도 있는 조합 <strong>37개</strong>", "이용 제한이 하나라도 있는 조합 <strong>41개</strong>", "추가 확인만 남는 조합 <strong>136개</strong>", "확인할 항목이 없는 조합 <strong>0개</strong>"]) {

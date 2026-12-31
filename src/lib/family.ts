@@ -5,7 +5,7 @@
  * `conflicts.ts` 의 사람 검수 사실에서만 파생한다. 수치·가능 여부를 새로 만들지 않는다.
  * 서버(SSR 첫 카드)와 브라우저(조건 변경 시 다시 그리기)가 같은 함수를 쓴다.
  */
-import type { Badge, Companion, Evidence, OnlineAudit } from "./types";
+import type { Badge, Companion, Evidence, OnlineAudit, Venue } from "./types";
 import { conflictById, conflictsForPlace } from "./conflicts";
 
 export const COMPANION_ORDER: Companion[] = ["wheelchair", "stroller", "dog"];
@@ -108,9 +108,11 @@ export type FamilyPlace = {
   assessments: Record<Companion, FamilyCompanionData>;
   evidence: FamilyEvidence;
   onlineAudit?: OnlineAudit;
+  /** 숙박/방문 표현과 이동 구역 이름 — 문의 문장(familyInquiry)에 쓴다 */
+  venue?: Pick<Venue, "stay" | "areas">;
 };
 
-type Issue = {
+export type FamilyIssue = {
   id: string;
   companion: Companion;
   severity: "conflict" | "limit" | "missing";
@@ -152,8 +154,8 @@ function noCompanionData(fp: FamilyPlace, c: Companion): boolean {
   return fp.evidence.petAllowed.state === "unknown";
 }
 
-function generateIssues(fp: FamilyPlace, companions: Companion[], plan: PlanState): Issue[] {
-  const out: Issue[] = [];
+function generateIssues(fp: FamilyPlace, companions: Companion[], plan: PlanState): FamilyIssue[] {
+  const out: FamilyIssue[] = [];
   const cases = conflictsForPlace(fp.slug);
 
   for (const c of companions) {
@@ -167,7 +169,7 @@ function generateIssues(fp: FamilyPlace, companions: Companion[], plan: PlanStat
       const note = cs.notes[c];
       if (!note) continue;
       const rawFix = cs.fixByCompanion?.[c];
-      const fix: Issue["fix"] = rawFix === "rental" || rawFix === "weather" ? rawFix : undefined;
+      const fix: FamilyIssue["fix"] = rawFix === "rental" || rawFix === "weather" ? rawFix : undefined;
       if (rawFix === "weather") {
         if (plan.weather === "rain") {
           out.push({
@@ -280,7 +282,26 @@ function availability(fp: FamilyPlace, selection: Companion[]): { rental: boolea
   };
 }
 
-export function computeFamilyPlan(fp: FamilyPlace, selectionInput: Companion[], planInput: PlanState): FamilyPlanView {
+/**
+ * v1.6.1 — 가족 계획의 내부 상태를 그대로 꺼낸다.
+ * 문의 문장(familyInquiry.ts)이 '지금 남은 문제'와 '조건 변경으로 해결된 문제'를
+ * 화면의 가족 카드와 똑같은 계산으로 쓰도록 하기 위한 진입점이다.
+ */
+export type FamilyPlanDetail = {
+  selection: Companion[];
+  avail: { rental: boolean; weather: boolean };
+  /** 이 장소·선택에서 실제로 적용되는 계획 (해당 없는 토글은 기본값으로 되돌림) */
+  plan: PlanState;
+  baselineSelection: Companion[];
+  /** 지금 계획에서 아직 남은 문제 */
+  issues: FamilyIssue[];
+  /** 조건을 바꾸지 않았을 때(기본 계획) 기준 문제 */
+  baselineIssues: FamilyIssue[];
+  /** 조건을 바꿔서 해결된 문제 */
+  resolvedIssues: FamilyIssue[];
+};
+
+export function familyPlanDetail(fp: FamilyPlace, selectionInput: Companion[], planInput: PlanState): FamilyPlanDetail {
   const selection = orderCompanions(selectionInput);
   const safeSelection: Companion[] = selection.length ? selection : ["wheelchair"];
   const avail = availability(fp, safeSelection);
@@ -289,14 +310,20 @@ export function computeFamilyPlan(fp: FamilyPlace, selectionInput: Companion[], 
     weather: avail.weather ? planInput.weather : "rain",
     dogOff: planInput.dogOff,
   };
-
-  const cur = generateIssues(fp, safeSelection, plan);
+  const issues = generateIssues(fp, safeSelection, plan);
   const baselineSelection: Companion[] = safeSelection.includes("dog")
     ? safeSelection
     : plan.dogOff ? orderCompanions([...safeSelection, "dog"]) : safeSelection;
-  const base = generateIssues(fp, baselineSelection, DEFAULT_PLAN);
-  const curIds = new Set(cur.map((i) => i.id));
-  const resolved = base.filter((i) => !curIds.has(i.id)).map((i) => ({ text: i.text, note: i.fixNote }));
+  const baselineIssues = generateIssues(fp, baselineSelection, DEFAULT_PLAN);
+  const curIds = new Set(issues.map((i) => i.id));
+  const resolvedIssues = baselineIssues.filter((i) => !curIds.has(i.id));
+  return { selection: safeSelection, avail, plan, baselineSelection, issues, baselineIssues, resolvedIssues };
+}
+
+export function computeFamilyPlan(fp: FamilyPlace, selectionInput: Companion[], planInput: PlanState): FamilyPlanView {
+  const detail = familyPlanDetail(fp, selectionInput, planInput);
+  const { selection: safeSelection, avail, plan, issues: cur, baselineIssues: base, resolvedIssues } = detail;
+  const resolved = resolvedIssues.map((i) => ({ text: i.text, note: i.fixNote }));
   const remaining = cur.map((i) => ({ text: i.text }));
 
   const verdicts: FamilyVerdict[] = safeSelection.map((c) => {

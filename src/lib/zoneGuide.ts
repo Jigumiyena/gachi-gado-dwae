@@ -10,7 +10,7 @@
  */
 import type { Place } from "./types";
 
-export type ZoneAllowed = "yes" | "conditional" | "no";
+export type ZoneAllowed = "yes" | "conditional" | "no" | "ended";
 
 export type ZoneRow = {
   /** 구역 또는 이용 방법 */
@@ -55,9 +55,9 @@ export const ZONE_GUIDES: ZoneGuide[] = [
       },
       {
         zone: "펫비치 (갈매기광장 앞 80m)",
-        allowed: "conditional",
-        allowedLabel: "기간 한정",
-        note: "2026년에는 7월 24일~8월 9일 10:00~19:00에만 운영했어요. 안내소 등록·목줄·견주 구명조끼가 필요하고 맹견 5종은 출입할 수 없어요.",
+        allowed: "ended",
+        allowedLabel: "2026년 운영 종료",
+        note: "2026년 운영 기간(7월 24일~8월 9일, 10:00~19:00)은 종료됐어요. 2027년 운영 일정은 아직 확인되지 않았어요. 운영할 때는 안내소 등록·목줄·견주 구명조끼가 필요하고 맹견 5종은 출입할 수 없어요.",
         quotes: [
           "2026년 펫비치는 보령머드축제 기간인 7월 24일~8월 9일(17일)에만 갈매기광장(3망루) 앞 80m 구간에서 10:00~19:00 운영",
           "안내소 등록·목줄·견주 구명조끼가 필요하고 맹견 5종은 출입 불가",

@@ -111,62 +111,76 @@ const placeHref = (slug: string, companion?: string) => placePath(slug) + (compa
   <section class="prose action-change" id="action-change">
     <h2>자료가 달라서 실제 행동이 바뀌는 곳</h2>
     <p>
-      AI 추천 여행지 중 직접 대조한 {action.audited}곳에서 {action.diff}곳의 안내에 차이 또는 추가 확인 사항이 있었습니다.
-      그 차이 때문에 무엇을 바꿔야 하는지 셋으로 나눠 세었습니다.
+      AI 추천 여행지 중 직접 대조한 {action.audited}곳 중 <strong>{action.diff}곳</strong>의 안내에 차이 또는 추가 확인 사항이 있었습니다.
+      그중 실제로 준비물이나 방문 계획을 다시 검토할 근거가 된 곳은 <strong>{action.change.count}곳</strong>입니다
+      (준비물·대여 {action.supplies.count}곳 + 방문·숙소 {action.visit.count}곳, {action.change.overlap}곳은 두 가지에 함께 해당).
+      원문에서 확인 전화번호를 찾은 {action.call.count}곳은 행동 변화와 성격이 달라 따로 셉니다.
     </p>
+    <ul class="action-summary" data-action-summary>
+      <li><span class="action-summary__num">{action.diff}<span> / {action.audited}</span></span><span class="action-summary__label">자료 차이·보완 또는 확인 사항이 있던 곳</span></li>
+      <li><span class="action-summary__num">{action.change.count}<span> / {action.audited}</span></span><span class="action-summary__label">준비물·방문 판단이 바뀌는 곳</span></li>
+      <li><span class="action-summary__num">{action.call.count}<span> / {action.audited}</span></span><span class="action-summary__label">원문에 확인 전화번호가 있는 곳 (별도)</span></li>
+    </ul>
+    <h3 class="action-change__sub">행동이 바뀌는 곳 — 준비물·방문 판단</h3>
     <ul class="action-change__list">
       <li class="action-change__item">
         <p class="action-change__num">{action.supplies.count}<span> / {action.supplies.total}</span></p>
-        <h3>{action.supplies.label}</h3>
+        <h4>{action.supplies.label}</h4>
         <p class="small">현장 대여를 계획했다가 준비물을 직접 챙기는 쪽으로 바꿔야 하는 곳: {action.supplies.slugs.map((s, i) => (<>{i > 0 && ", "}<a href={placeHref(s)}>{placeBySlug.get(s)!.name}</a></>))}</p>
       </li>
       <li class="action-change__item">
         <p class="action-change__num">{action.visit.count}<span> / {action.visit.total}</span></p>
-        <h3>{action.visit.label}</h3>
+        <h4>{action.visit.label}</h4>
         <p class="small">공식 안내에서 확인된 이용 제한(입장·입실 불가·기간 한정)으로 장소·숙소·방문일을 바꿔야 하는 곳: {action.visit.slugs.map((s, i) => (<>{i > 0 && ", "}<a href={placeHref(s)}>{placeBySlug.get(s)!.name}</a></>))}</p>
       </li>
-      <li class="action-change__item">
-        <p class="action-change__num">{action.call.count}<span> / {action.call.total}</span></p>
-        <h3>{action.call.label}</h3>
-        <p class="small">
-          대조 결과나 다음 행동에 확인 전화번호가 적힌 곳:{" "}
-          {action.call.slugs.map((s, i) => {
-            const p = placeBySlug.get(s)!;
-            const a = p.onlineAudit!;
-            const text = [a.summary, ...a.items.map((x) => x.text)].join(" ");
-            const phone = action.call.phones.find((ph) => text.includes(ph));
-            return (<>{i > 0 && ", "}<a href={placeHref(s)}>{p.name}</a>{phone ? ` ${phone}` : ""}</>);
-          })}
-        </p>
-      </li>
     </ul>
+    <p class="small">두 가지를 합치면 {action.change.count}곳입니다 — {action.overlaps.filter((o) => o.labels.includes("준비물·대여") && o.labels.includes("방문·숙소")).map((o) => o.name).join(", ")}은 두 가지에 함께 해당해 한 번만 셉니다.</p>
+    <h3 class="action-change__sub">별도 — 원문에서 확인 전화번호를 찾은 곳</h3>
+    <div class="action-change__call">
+      <p class="action-change__num">{action.call.count}<span> / {action.call.total}</span></p>
+      <h4>{action.call.label}</h4>
+      <p class="small">
+        대조 결과나 다음 행동에 확인 전화번호가 적힌 곳(행동 변화 6곳과 별도 집계):{" "}
+        {action.call.slugs.map((s, i) => {
+          const p = placeBySlug.get(s)!;
+          const a = p.onlineAudit!;
+          const text = [a.summary, ...a.items.map((x) => x.text)].join(" ");
+          const phone = action.call.phones.find((ph) => text.includes(ph));
+          return (<>{i > 0 && ", "}<a href={placeHref(s)}>{p.name}</a>{phone ? ` ${phone}` : ""}</>);
+        })}
+      </p>
+    </div>
     <p class="small">
-      세 가지 중 하나 이상에 해당하는 곳은 {action.union}곳입니다. 선정한 {action.audited}곳은 전체 여행지를 대표하는 무작위 표본이 아닙니다.
-      {action.overlaps.length > 0 && (
-        <> 한 곳이 두 가지에 함께 들어가면 각각에 포함됩니다 — {action.overlaps.map((o, i) => (<>{i > 0 && ", "}{o.name}({o.labels.join("·")})</>))}.</>
-      )}
+      자료 차이·보완 {action.diff}곳 · 행동이 바뀌는 곳 {action.change.count}곳 · 확인 전화번호 {action.call.count}곳을 모두 합쳐 하나 이상에 해당하는 곳은 {action.union}곳입니다(확인 전화번호만 있는 {action.union - action.change.count}곳 포함).
+      선정한 {action.audited}곳은 전체 여행지를 대표하는 무작위 표본이 아닙니다.
+      한 곳이 두 가지에 함께 들어가면 각각에 포함됩니다 — {action.overlaps.map((o, i) => (<>{i > 0 && ", "}{o.name}({o.labels.join("·")})</>))}.
     </p>
-    <p class="small"><strong>계산 정의</strong> — 준비물·대여는 검수한 충돌 사례 중 현장 대여와 연결된 사례가 있는 곳, 방문·숙소 선택은 공식 안내에서 이용 제한(입장·입실 불가, 기간 한정)이 확인된 반려동물 사례가 있는 곳, 확인 전화는 대조 요약·항목이나 다음 행동 문장에 전화번호가 적힌 곳을 셉니다.</p>
+    <p class="small"><strong>계산 정의</strong> — 자료 차이는 대조 요약이 ‘차이·보완 있음’인 곳, 행동이 바뀌는 곳은 준비물·대여(검수한 충돌 사례 중 현장 대여와 연결된 사례가 있는 곳)와 방문·숙소 선택(공식 안내에서 입장·입실 불가, 기간 한정이 확인된 반려동물 사례가 있는 곳)을 합친 곳, 확인 전화는 대조 요약·항목이나 다음 행동 문장에 전화번호가 적힌 곳을 셉니다.</p>
   </section>
 
   <section class="prose" id="toggle-effect">
-    <h2>조건을 하나 바꾸면 문제가 풀리는 조합</h2>
+    <h2>조건을 바꿨을 때 달라지는 조합</h2>
     <p>
       공개 {toggleFx.places}곳 × 동행 조합 7가지 = {toggleFx.combos}개 조합을 기본 계획(현장 대여 · 비 오는 날)으로 계산했습니다.
-      동행을 고르면 ‘조건 하나 바꿔 보기’ 토글이 실제로 문제를 해결하는 범위를 센 값입니다.
+      이 가운데 <strong>{dist.flagged}개({dist.flaggedPct}%)</strong>에서 자료 차이(충돌) 또는 이용 제한이 하나라도 확인됐습니다.
+      같은 {toggleFx.places}곳을 조건별로 반복 계산한 값이며, 210가족의 실제 방문 결과나 여행 실패 확률이 아닙니다.
     </p>
     <ul class="toggle-fx">
-      <li><strong>현장 대여 ↔ 직접 준비</strong> — 토글이 뜨는 조합 <strong>{toggleFx.rental.combos}개 / {toggleFx.combos}</strong>. 그중 {toggleFx.rental.resolved}개 조합에서 해결되는 문제가 1개 이상 생깁니다.</li>
-      <li><strong>반려견 동행 ↔ 미동행</strong> — 반려견과 다른 동행을 함께 고른 조합 <strong>{toggleFx.dog.combos}개</strong> 중 {toggleFx.dog.resolved}개 조합에서 해결되는 문제가 생깁니다.</li>
-      <li><strong>비 오는 날 ↔ 맑은 날</strong> — 토글이 뜨는 조합 <strong>{toggleFx.weather.combos}개 / {toggleFx.combos}</strong>. {toggleFx.weather.placeSlugs.map((s) => placeBySlug.get(s)?.name ?? s).join(", ")}에서 반려견을 포함한 조합뿐입니다.</li>
+      <li><strong>현장 대여 ↔ 직접 준비</strong> — 토글이 뜨는 조합 <strong>{toggleFx.rental.combos}개 / {toggleFx.combos}</strong>. 그중 {toggleFx.rental.resolved}개 조합에서 해결되는 문제가 1개 이상 생깁니다(준비물을 직접 챙기는 변경).</li>
+      <li><strong>비 오는 날 ↔ 맑은 날</strong> — 토글이 뜨는 조합 <strong>{toggleFx.weather.combos}개 / {toggleFx.combos}</strong>. {toggleFx.weather.placeSlugs.map((s) => placeBySlug.get(s)?.name ?? s).join(", ")}에서 반려견을 포함한 조합뿐이라 표본이 작습니다.</li>
     </ul>
+    <p class="toggle-fx__note small">
+      <strong>참고 — 반려견 미동행은 대표 발견에서 뺐습니다.</strong>
+      반려견과 다른 동행을 함께 고른 {toggleFx.dog.combos}개 조합에서 ‘미동행’으로 바꾸면, 계산 규칙에 따라 반려견 관련 확인 항목이 하나 이상 제외됩니다({toggleFx.dog.resolved}개 조합).
+      이는 동행 조건을 빼면 그 동행의 문의 항목이 빠지는 구조상의 결과이며, 여행이 가능해졌거나 남은 문제가 모두 해결됐다는 뜻이 아닙니다.
+    </p>
     <p>
       같은 {dist.total}개 조합을 ‘우선 경고’로 나눠 세면, 자료 충돌이 하나라도 있는 조합 <strong>{dist.conflict}개</strong>,
-      이용 제한이 하나라도 있는 조합 <strong>{dist.limit}개</strong>(둘 다 있는 조합 {dist.both}개),
+      이용 제한이 하나라도 있는 조합 <strong>{dist.limit}개</strong>(충돌과 제한이 함께 있는 조합 {dist.both}개 → 충돌 또는 제한은 {dist.flagged}개),
       충돌·제한 없이 추가 확인만 남는 조합 <strong>{dist.checkOnly}개</strong>, 확인할 항목이 없는 조합 <strong>{dist.ok}개</strong>입니다.
       홈의 ‘선택한 동행에서 확인할 곳’ 목록이 이 기준으로 매긴 배지와 필터입니다.
     </p>
-    <p class="small"><strong>계산 정의</strong> — 조합마다 <code>가족 전체 확인 결과</code> 판정(자료 차이·추천·제한 충돌 / 이용 제한 / 추가 확인)을 기본 계획으로 계산합니다. 토글 실효는 그 토글을 눌렀을 때 ‘해결된 문제’가 1개 이상 생기는 조합을 셉니다. 날씨 토글은 검수한 10곳 중 서울식물원 1곳에만 근거가 있어 조합 수가 적습니다.</p>
+    <p class="small"><strong>계산 정의</strong> — 조합마다 <code>가족 전체 확인 결과</code> 판정(자료 차이·추천·제한 충돌 / 이용 제한 / 추가 확인)을 기본 계획으로 계산합니다. ‘충돌 또는 제한’은 충돌이 있는 조합 {dist.conflict}개와 제한이 있는 조합 {dist.limit}개에서 둘 다 있는 {dist.both}개를 뺀 값입니다. 토글 실효는 그 토글을 눌렀을 때 ‘해결된 문제’가 1개 이상 생기는 조합을 셉니다. 날씨 토글은 검수한 10곳 중 서울식물원 1곳에만 근거가 있어 조합 수가 적습니다.</p>
   </section>
 
   <section class="prose" id="pet-zones">
@@ -193,7 +207,7 @@ const placeHref = (slug: string, companion?: string) => placePath(slug) + (compa
         {g.limit && <p class="small">{g.limit}</p>}
       </div>
     ))}
-    <p class="small">근거: 한국관광공사 반려동물 동반여행 서비스(2026-12-18 수정 · 2026-12-26 조회)와 시설 공식 안내(2026-12-30 온라인 대조). 공공자료에 없는 구역 이름·경계는 만들어 넣지 않았고, 현장에서 확인해야 합니다.</p>
+    <p class="small">근거: 한국관광공사 반려동물 동반여행 서비스(2026-12-18 수정 · 2026-12-26 조회)와 시설 공식 안내(2026-12-30 온라인 대조). 공공자료에 없는 구역 이름·경계는 만들어 넣지 않았고, 현장에서 확인해야 합니다. ‘2026년 운영 종료’는 그 해 운영 기간이 끝났다는 뜻이며, 다음 해 운영 여부는 운영기관에 확인해야 합니다.</p>
   </section>
 
   <section class="prose">

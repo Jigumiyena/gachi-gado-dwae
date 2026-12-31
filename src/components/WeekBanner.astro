@@ -1,15 +1,24 @@
 ---
 import Icon from "./Icon.astro";
-import { snapshot, weekShort } from "../lib/data";
+import { places, snapshot, weekShort } from "../lib/data";
 import { withBase } from "../lib/links";
+import refreshStatus from "../../data/refresh-status.json";
 
-// 측정 주 갱신일 · 재확인 안내 배너 (v1.3, 2026-12-31).
+// 측정 주 갱신일 · 재확인 안내 배너 (v1.3, 2026-12-31 · v1.6.1 P0-2 축약).
 // 서버(정적 빌드)에서는 지금 보여 주는 스냅샷의 측정 주·조회일·다음 확인 예정일을 그대로 적고,
 // 브라우저에서는 측정 주가 7일을 넘기면 "재확인 필요" 안내로 바꾼다(src/lib/weekNotice.ts).
+// v1.6.1 — 카드 높이를 줄이려고 항상 보이는 부분은 제목 + 한 줄 요약만 두고,
+// 날짜 구분·전체 안내·링크는 <details> 안에 접어 둔다.
 const collectedDate = snapshot.collectedAt.slice(0, 10);
+const auditDates = places.filter((p) => p.onlineAudit).map((p) => p.onlineAudit!.date).sort();
+const auditDate = auditDates.length ? auditDates[auditDates.length - 1] : "";
+const checkedYmd = typeof refreshStatus.checkedAt === "string" ? refreshStatus.checkedAt.slice(0, 10) : "";
+const latestWeek = typeof refreshStatus.latestCompletedWeek === "string" ? refreshStatus.latestCompletedWeek : "";
+const latestVer = typeof refreshStatus.latestMethodologyVersion === "string" ? refreshStatus.latestMethodologyVersion : "";
+const newWeek = Boolean(refreshStatus.newWeekAvailable);
 ---
 <aside
-  class="week-banner"
+  class="week-banner week-banner--compact"
   data-week-banner
   data-week-start={snapshot.weekStart}
   data-collected-date={collectedDate}
@@ -17,18 +26,34 @@ const collectedDate = snapshot.collectedAt.slice(0, 10);
   aria-label="측정 주와 자료 갱신 안내"
 >
   <p class="week-banner__title">
-    <Icon name="calendar" size={18} />
+    <Icon name="calendar" size={16} />
     <span data-week-title>측정 주 {weekShort(snapshot.weekStart)} · 한국어 지수 v{snapshot.methodologyVersion}</span>
   </p>
-  <p class="week-banner__body" data-week-body>
-    GenRank.com은 매주 새 측정 주 결과를 발표해요. 새 주 자료는 검증 규칙을 통과한 뒤에만 반영하고, 반영되면 <a href={withBase("/status/")}>갱신 상태</a>에 함께 표시해요.
-    자료 조회일 {collectedDate} · 다음 자료 재확인 예정일 {snapshot.nextVerificationDate}.
+  <p class="week-banner__summary small" data-week-summary>
+    {newWeek && latestWeek ? (
+      <>{weekShort(snapshot.weekStart)} 자료 사용 중 · 새 측정 주({weekShort(latestWeek)}{latestVer ? ` · v${latestVer}` : ""}) 검토 대기 · <a href={withBase("/status/")}>갱신 상태</a></>
+    ) : (
+      <>{weekShort(snapshot.weekStart)} 자료 사용 중 · <a href={withBase("/status/")}>갱신 상태 보기</a></>
+    )}
   </p>
-  <p class="small week-banner__links">
-    <a href={withBase("/status/")}>갱신 상태 보기</a> ·
-    <a href="https://www.genrank.com/ko-kr" rel="noopener">GenRank.com에서 새 측정 결과 보기 <Icon name="external" size={12} /></a> ·
-    <a href={withBase("/method/")}>갱신 규칙 보기</a>
-  </p>
+  <details class="week-banner__details">
+    <summary>자료 날짜와 갱신 안내 자세히</summary>
+    <p class="week-banner__body" data-week-body>
+      GenRank.com은 매주 새 측정 주 결과를 발표해요. 새 주 자료는 검증 규칙을 통과한 뒤에만 반영하고, 반영되면 <a href={withBase("/status/")}>갱신 상태</a>에 함께 표시해요.
+    </p>
+    <ul class="week-banner__dates small">
+      <li><strong>측정 주 {weekShort(snapshot.weekStart)}</strong> — GenRank.com AI 답변을 모은 주</li>
+      <li><strong>공공자료 마지막 조회일 {collectedDate}</strong> — 한국관광공사 자료를 마지막으로 불러온 날</li>
+      {auditDate && <li><strong>공식 안내 온라인 대조일 {auditDate}</strong> — 시설 공식 안내와 비교한 사람 검수 날짜</li>}
+      {checkedYmd && <li><strong>최신 측정 주 확인일 {checkedYmd}</strong> — GenRank.com에 새 측정 주가 나왔는지 확인한 날</li>}
+      <li><strong>다음 정기 자료 확인 예정일 {snapshot.nextVerificationDate}</strong></li>
+    </ul>
+    <p class="small week-banner__links">
+      <a href={withBase("/status/")}>갱신 상태 보기</a> ·
+      <a href="https://www.genrank.com/ko-kr" rel="noopener">GenRank.com에서 새 측정 결과 보기 <Icon name="external" size={12} /></a> ·
+      <a href={withBase("/method/")}>갱신 규칙 보기</a>
+    </p>
+  </details>
 </aside>
 
 <script>

@@ -79,12 +79,13 @@ export const CONFLICT_CASES: ConflictCase[] = [
       sources: [KTO_WITH_SOURCE],
     },
     right: {
-      label: "공식 안내 · 경기도어린이박물관 누리집 FAQ (2024-11-06)",
-      value: "유모차와 휠체어는 대여하지 않습니다. 개인 유모차와 휠체어를 가지고 오실 수 있습니다.",
+      label: "공식 안내 · 경기도어린이박물관 누리집 FAQ·무장애 관람 안내 (2024-11-06)",
+      value: "유모차와 휠체어는 대여하지 않습니다. 개인 유모차와 휠체어를 가지고 오실 수 있습니다. 개인 휠체어·유모차는 1~3층 전 층에서 이용할 수 있고 실내외 엘리베이터가 있습니다.",
       date: CHECKED_DATE,
       sources: [
         { label: "경기도어린이박물관 누리집", url: "https://gcm.ggcf.kr/" },
         { label: "경기도어린이박물관 관람안내 FAQ", url: "https://gcm.ggcf.kr/boards/visit/articles/615" },
+        { label: "경기도어린이박물관 무장애 관람 안내", url: "https://gcm.ggcf.kr/boards/visit/articles/611" },
       ],
     },
     rule: "공공자료(2026-12-18 수정)와 공식 FAQ(2024-11-06)가 서로 반대됩니다. 어느 한쪽을 오류로 단정하지 않고 ‘차이·보완’으로 표시하며, 방문 전 전화 확인을 안내합니다.",

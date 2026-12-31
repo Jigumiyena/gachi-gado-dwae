@@ -69,6 +69,7 @@ const client = {
   slug: p.slug,
   name: p.name,
   placePath: placePath(p.slug),
+  homePath: withBase("/"),
   weekStart: snapshot.weekStart,
   methodologyVersion: snapshot.methodologyVersion,
   inquiry: Object.fromEntries(COMPANIONS.map((c) => [c, p.assessments[c].inquiry])),
@@ -263,6 +264,7 @@ const catOf = (slug: string) => categories.filter((c) => c.questions.includes(sl
   <script type="application/json" id="place-data" is:inline set:html={jsonForScript(client)}></script>
   <script>
     import { buildIcs } from "../../lib/ics";
+    import { parseCombo } from "../../lib/family";
     import {
       addRecentPlace,
       loadRecentPlaces,
@@ -280,6 +282,7 @@ const catOf = (slug: string) => categories.filter((c) => c.questions.includes(sl
     const tabs = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-tab]"));
     const panels = Array.from(document.querySelectorAll<HTMLElement>("[data-panel]"));
     let current = "wheelchair";
+    const LABEL_KO: Record<string, string> = { wheelchair: "휠체어", stroller: "유모차", dog: "반려견" };
 
     // ── 오류 안내 (v1.3) ──
     function showAppError(msg: string) {
@@ -354,8 +357,9 @@ const catOf = (slug: string) => categories.filter((c) => c.questions.includes(sl
       return `${path}?${sp.toString()}${hash ? "#" + hash : ""}`;
     }
 
-    function show(c: string, push: boolean) {
+    function show(c: string, push: boolean, combo?: string[]) {
       current = c;
+      const withValue = combo && combo.length ? combo.join(",") : c;
       tabs.forEach((t) => {
         const on = t.dataset.tab === c;
         t.setAttribute("aria-selected", on ? "true" : "false");
@@ -372,16 +376,38 @@ const catOf = (slug: string) => categories.filter((c) => c.questions.includes(sl
       });
       if (push) {
         const url = new URL(location.href);
-        url.searchParams.set("with", c);
+        url.searchParams.set("with", withValue);
         history.replaceState(null, "", url.toString());
       }
     }
 
+    // v1.6.1 P0-1 — 홈에서 복수 동행(?with=wheelchair,stroller)으로 들어오면 조건을 잃지 않게 안내를 띄운다.
+    function renderComboNotice(combo: string[]) {
+      if (combo.length <= 1) return;
+      const tabsEl = document.querySelector(".tabs");
+      if (!tabsEl || !P) return;
+      const sp = new URLSearchParams(location.search);
+      const qs = [`with=${combo.join(",")}`, `place=${encodeURIComponent(P.slug)}`];
+      for (const k of ["rental", "weather", "dog"]) {
+        const v = sp.get(k);
+        if (v) qs.push(`${k}=${encodeURIComponent(v)}`);
+      }
+      const comboLabel = combo.map((c) => LABEL_KO[c] ?? c).join(" + ");
+      const note = document.createElement("p");
+      note.className = "combo-notice small";
+      note.setAttribute("data-combo-notice", "");
+      note.innerHTML = `가족 동행(${comboLabel}) 상태로 들어왔어요. 지금은 ${LABEL_KO[combo[0]] ?? combo[0]} 상세를 보고 있어요. <a href="${P.homePath}?${qs.join("&")}">첫 화면에서 ${comboLabel} 결과 이어 보기 →</a>`;
+      tabsEl.insertAdjacentElement("afterend", note);
+    }
+
     const initial = new URLSearchParams(location.search).get("with");
     try {
-      if (initial && ["wheelchair", "stroller", "dog"].includes(initial)) show(initial, false);
+      // v1.6.1: 단일 ?with=dog(이전)과 복수 ?with=wheelchair,stroller 를 모두 받는다
+      const combo = parseCombo(initial) as string[];
+      if (combo.length) show(combo[0], false, combo);
       else show("wheelchair", false);
       initLocalState();
+      renderComboNotice(combo);
     } catch (err) {
       console.error(err);
       showAppError("정보를 표시하지 못했어요. 페이지를 새로고침해 주세요.");

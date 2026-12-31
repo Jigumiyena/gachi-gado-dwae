@@ -44,6 +44,8 @@ export type ComboSummary = {
   limit: number;
   /** 충돌·제한 없이 추가 확인만 남는 곳 */
   checkOnly: number;
+  /** 자료 충돌과 이용 제한이 함께 있는 곳 (충돌 + 제한의 합에서 빠지므로 중복 표시) */
+  both: number;
   /** 확인할 항목이 없는 곳 */
   ok: number;
   items: ComboWarning[];
@@ -91,6 +93,7 @@ export function comboWarnings(places: FamilyPlace[], selection: Companion[], nam
     conflict: items.filter((w) => w.conflicts > 0).length,
     limit: items.filter((w) => w.limits > 0).length,
     checkOnly: items.filter((w) => w.kind === "check").length,
+    both: items.filter((w) => w.conflicts > 0 && w.limits > 0).length,
     ok: items.filter((w) => w.kind === "ok").length,
     items,
   };
@@ -103,7 +106,12 @@ export function filterComboItems(summary: ComboSummary, filter: ListFilter): Com
 }
 
 export function comboSummaryText(s: ComboSummary): string {
-  return `${s.comboLabel} · 공개 ${s.total}곳 중 자료 충돌 ${s.conflict}곳 · 이용 제한 ${s.limit}곳 · 추가 확인만 ${s.checkOnly}곳`;
+  return `${s.comboLabel} · 공개 ${s.total}곳 중 자료 충돌 ${s.conflict}곳 · 이용 제한 ${s.limit}곳${s.both > 0 ? `(두 가지 함께 ${s.both}곳)` : ""} · 추가 확인만 ${s.checkOnly}곳`;
+}
+
+/** 홈 상단 경고 한 줄 — 충돌과 제한이 겹치는 곳이 있으면 숫자 옆에 함께 표시한다 (v1.6.1 P0-3). */
+export function comboWarnLine(s: ComboSummary): string {
+  return `공개 ${s.total}곳 중 자료 충돌 ${s.conflict}곳 · 이용 제한 ${s.limit}곳${s.both > 0 ? `(두 가지 함께 ${s.both}곳)` : ""} · 추가 확인만 ${s.checkOnly}곳`;
 }
 
 function esc(s: string): string {
@@ -143,6 +151,10 @@ export type ComboDistribution = {
   conflict: number;
   limit: number;
   both: number;
+  /** 충돌 또는 제한이 하나라도 있는 조합 = conflict + limit - both */
+  flagged: number;
+  /** flagged / total 비율(%). 소수 첫째 자리까지 */
+  flaggedPct: number;
   checkOnly: number;
   ok: number;
 };
@@ -161,7 +173,9 @@ export function comboDistribution(places: FamilyPlace[], names: Record<string, s
     checkOnly += s.checkOnly;
     ok += s.ok;
   }
-  return { total: places.length * FAMILY_COMBOS.length, conflict, limit, both, checkOnly, ok };
+  const total = places.length * FAMILY_COMBOS.length;
+  const flagged = conflict + limit - both;
+  return { total, conflict, limit, both, flagged, flaggedPct: Math.round((flagged / total) * 1000) / 10, checkOnly, ok };
 }
 
 /** 조건 바꿔 보기 토글의 실효 범위 — 210개 조합에서 실제로 문제를 해결하는 조합 수 */

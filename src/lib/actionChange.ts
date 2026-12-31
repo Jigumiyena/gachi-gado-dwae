@@ -32,6 +32,8 @@ export type AuditActionSummary = {
   audited: number;
   diff: number;
   union: number;
+  /** v1.6.1 — 준비물·대여 + 방문·숙소 (확인 전화번호는 빼고) 합친 '행동이 바뀌는 곳' */
+  change: { count: number; slugs: string[]; names: string[]; overlap: number };
   supplies: ActionChangeGroup;
   visit: ActionChangeGroup;
   call: ActionChangeGroup;
@@ -106,6 +108,10 @@ export function auditActionSummary(places: Place[]): AuditActionSummary {
     group("call", callSlugs, phones),
   ];
 
+  const changeSet = new Set<string>([...suppliesSlugs, ...visitSlugs]);
+  const changeSlugs = inAudited(changeSet);
+  const changeOverlap = suppliesSlugs.filter((s) => visitSet.has(s)).length;
+
   const unionSet = new Set<string>([...suppliesSlugs, ...visitSlugs, ...callSlugs]);
   const overlaps: ActionChangeOverlap[] = [...unionSet]
     .map((slug) => ({
@@ -120,6 +126,7 @@ export function auditActionSummary(places: Place[]): AuditActionSummary {
     audited: total,
     diff,
     union: unionSet.size,
+    change: { count: changeSlugs.length, slugs: changeSlugs, names: changeSlugs.map(nameOf), overlap: changeOverlap },
     supplies: groups[0],
     visit: groups[1],
     call: groups[2],

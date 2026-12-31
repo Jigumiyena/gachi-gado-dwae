@@ -1,12 +1,14 @@
 ---
 /**
  * v1.5 P0-1 — 홈 첫 화면의 자료 충돌 스포트라이트.
- * 대표 사례 1건을 바로 보여 주고, '두 자료 직접 비교하기'로 양쪽 출처·확인일·판정 규칙을 펼친다.
+ * v1.6.1 P0-2 — 모바일 첫 화면을 압축한다. 항상 보이는 카드는
+ *   장소명(경기도어린이박물관 · 실제 자료 대조) + 질문형 제목 + 한 줄 설명 + 비교 버튼(~160–210px)뿐이고,
+ *   양쪽 자료 비교·해결 행동·다른 사례·대조 범위 각주는 버튼과 <details> 안에 접어 둔다.
  * 다른 사례는 누르면 같은 패널에서 바뀐다 (JS 없으면 장소 페이지 #online-audit 로 이동).
  */
 import { CONFLICT_CASES, spotlightConflicts } from "../lib/conflicts";
 import { places } from "../lib/data";
-import { placePath } from "../lib/links";
+import { placePath, withBase } from "../lib/links";
 import { jsonForScript } from "../lib/safeJson";
 
 const { primary, others } = spotlightConflicts();
@@ -28,11 +30,10 @@ const toClient = (c: typeof primary): ClientConflict => ({
 const clientCases = CONFLICT_CASES.map(toClient);
 const primaryPath = hrefOf(primary.placeSlug);
 ---
-<section class="conflict" aria-labelledby="conflict-heading" data-conflict-root data-conflict-primary={primary.id}>
-  <p class="conflict__kicker">출발 전에 다시 볼 것 · 공공자료와 공식 안내 대조</p>
+<section class="conflict conflict--compact" aria-labelledby="conflict-heading" data-conflict-root data-conflict-primary={primary.id}>
+  <p class="conflict__place" data-conflict-place-label><strong>{placeNameOf(primary.placeSlug)}</strong> · 실제 자료 대조</p>
   <h2 id="conflict-heading" class="conflict__title" data-conflict-heading tabindex="-1">{primary.headline}</h2>
   <p class="conflict__lead" data-conflict-lead>{primary.lead}</p>
-  <p class="conflict__now" data-conflict-now><strong>그래서 이렇게 하세요.</strong> {primary.action}</p>
   <button type="button" class="primary conflict__btn" data-conflict-open aria-expanded="false" aria-controls="conflict-panel">두 자료 직접 비교하기</button>
 
   <div class="conflict__panel" id="conflict-panel" data-conflict-panel hidden>
@@ -40,6 +41,8 @@ const primaryPath = hrefOf(primary.placeSlug);
       <span class="conflict__kind" data-conflict-kind>{primary.kindLabel}</span>
       <span data-conflict-place-name>{placeNameOf(primary.placeSlug)}</span>
     </p>
+    <p class="conflict__lead-full small" data-conflict-lead-full>{primary.lead}</p>
+    <p class="conflict__now" data-conflict-now><strong>그래서 이렇게 하세요.</strong> {primary.action}</p>
     <div class="conflict__sides">
       <div class="conflict__side conflict__side--left">
         <p class="conflict__side-label" data-conflict-left-label>{primary.left.label}</p>
@@ -67,7 +70,7 @@ const primaryPath = hrefOf(primary.placeSlug);
   </div>
 
   <details class="conflict__more">
-    <summary class="conflict__more-label">다른 사례 {others.length}개 — 눌러서 바로 비교</summary>
+    <summary class="conflict__more-label">다른 사례 {others.length}개 · 대조 범위 보기</summary>
     <ul class="conflict__list" data-conflict-list>
       {others.map((c) => (
         <li>
@@ -79,11 +82,11 @@ const primaryPath = hrefOf(primary.placeSlug);
         </li>
       ))}
     </ul>
+    <p class="conflict__note small">
+      AI 추천 여행지 중 직접 대조한 {audited.length}곳에서 {diffCount}곳의 안내에 차이 또는 추가 확인 사항이 있었습니다. 선정한 {audited.length}곳은 전체 여행지를 대표하는 무작위 표본이 아닙니다.
+    </p>
+    <p class="small"><a href={withBase("/findings/#action-change")}>자료 대조로 바뀌는 행동 자세히 보기 →</a></p>
   </details>
-
-  <p class="conflict__note small">
-    AI 추천 여행지 중 직접 대조한 {audited.length}곳에서 {diffCount}곳의 안내에 차이 또는 추가 확인 사항이 있었습니다. 선정한 {audited.length}곳은 전체 여행지를 대표하는 무작위 표본이 아닙니다.
-  </p>
 
   <script type="application/json" id="conflict-data" is:inline set:html={jsonForScript(clientCases)}></script>
   <script>
@@ -118,9 +121,11 @@ const primaryPath = hrefOf(primary.placeSlug);
         if (!c) return;
         activeId = id;
         const text = (sel: string, value: string) => { const el = q<HTMLElement>(sel); if (el) el.textContent = value; };
+        const placeLabel = q<HTMLElement>("[data-conflict-place-label]");
+        if (placeLabel) placeLabel.innerHTML = `<strong>${esc(c.placeName)}</strong> · 실제 자료 대조`;
         text("[data-conflict-heading]", c.headline);
         text("[data-conflict-lead]", c.lead);
-        text("[data-conflict-now]", "");
+        text("[data-conflict-lead-full]", c.lead);
         const now = q<HTMLElement>("[data-conflict-now]");
         if (now) now.innerHTML = `<strong>그래서 이렇게 하세요.</strong> ${esc(c.action)}`;
         text("[data-conflict-kind]", c.kindLabel);

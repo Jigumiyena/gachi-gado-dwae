@@ -1,20 +1,26 @@
 {
-  "checkedAt": "2026-12-26T12:14:19.018Z",
+  "checkedAt": "2026-12-31T04:03:42.079Z",
   "rows": [
     {
       "width": 320,
       "height": 568,
       "overflowPx": 0,
-      "firstResultPartiallyVisible": true,
-      "firstResultFullyVisible": true,
+      "firstResultPartiallyVisible": false,
+      "firstResultFullyVisible": false,
       "primaryPartiallyVisible": true,
       "primaryFullyVisible": true,
       "primaryBottom": 560,
       "primaryKind": "quick",
       "quickCopyVisible": true,
       "quickCopyTop": 503,
-      "smallTouchCount": 16,
+      "smallTouchCount": 28,
       "smallTouchSample": [
+        {
+          "tag": "A",
+          "text": "목록에서 보기",
+          "w": 82,
+          "h": 14
+        },
         {
           "tag": "A",
           "text": "비 오는 날, 반려견과 서울식물원에 ",
@@ -23,30 +29,24 @@
         },
         {
           "tag": "SUMMARY",
-          "text": "확인된 내용 3개 더 보기",
-          "w": 258,
-          "h": 36
+          "text": "다른 사례 8개 · 대조 범위 보기",
+          "w": 262,
+          "h": 40
         },
         {
           "tag": "A",
-          "text": "GenRank.com",
-          "w": 87,
+          "text": "자료 대조로 바뀌는 행동 자세히 보기",
+          "w": 230,
           "h": 14
         },
         {
-          "tag": "A",
-          "text": "근거 보기",
-          "w": 56,
-          "h": 14
-        },
-        {
-          "tag": "A",
-          "text": "발견 ⑤ 비 오는 날 추천받은 여행지",
-          "w": 257,
-          "h": 42
+          "tag": "BUTTON",
+          "text": "현장 대여",
+          "w": 76,
+          "h": 40
         }
       ],
-      "overflowAt200Pct": 0,
+      "overflowAt200Pct": 91,
       "consoleErrors": 0,
       "screenshot": "docs/screenshots/home-320x568.png"
     },
@@ -54,16 +54,22 @@
       "width": 375,
       "height": 812,
       "overflowPx": 0,
-      "firstResultPartiallyVisible": true,
-      "firstResultFullyVisible": true,
+      "firstResultPartiallyVisible": false,
+      "firstResultFullyVisible": false,
       "primaryPartiallyVisible": true,
       "primaryFullyVisible": true,
       "primaryBottom": 804,
       "primaryKind": "quick",
       "quickCopyVisible": true,
       "quickCopyTop": 747,
-      "smallTouchCount": 16,
+      "smallTouchCount": 28,
       "smallTouchSample": [
+        {
+          "tag": "A",
+          "text": "목록에서 보기",
+          "w": 82,
+          "h": 14
+        },
         {
           "tag": "A",
           "text": "비 오는 날, 반려견과 서울식물원에 ",
@@ -72,30 +78,24 @@
         },
         {
           "tag": "SUMMARY",
-          "text": "확인된 내용 3개 더 보기",
-          "w": 305,
-          "h": 36
+          "text": "다른 사례 8개 · 대조 범위 보기",
+          "w": 309,
+          "h": 40
         },
         {
           "tag": "A",
-          "text": "GenRank.com",
-          "w": 87,
+          "text": "자료 대조로 바뀌는 행동 자세히 보기",
+          "w": 230,
           "h": 14
         },
         {
-          "tag": "A",
-          "text": "근거 보기",
-          "w": 56,
-          "h": 14
-        },
-        {
-          "tag": "A",
-          "text": "발견 ⑤ 비 오는 날 추천받은 여행지",
-          "w": 302,
-          "h": 42
+          "tag": "BUTTON",
+          "text": "현장 대여",
+          "w": 76,
+          "h": 40
         }
       ],
-      "overflowAt200Pct": 0,
+      "overflowAt200Pct": 40,
       "consoleErrors": 0,
       "screenshot": "docs/screenshots/home-375x812.png"
     },
@@ -103,16 +103,22 @@
       "width": 390,
       "height": 844,
       "overflowPx": 0,
-      "firstResultPartiallyVisible": true,
-      "firstResultFullyVisible": true,
+      "firstResultPartiallyVisible": false,
+      "firstResultFullyVisible": false,
       "primaryPartiallyVisible": true,
       "primaryFullyVisible": true,
       "primaryBottom": 836,
       "primaryKind": "quick",
       "quickCopyVisible": true,
       "quickCopyTop": 779,
-      "smallTouchCount": 16,
+      "smallTouchCount": 28,
       "smallTouchSample": [
+        {
+          "tag": "A",
+          "text": "목록에서 보기",
+          "w": 82,
+          "h": 14
+        },
         {
           "tag": "A",
           "text": "비 오는 날, 반려견과 서울식물원에 ",
@@ -121,30 +127,24 @@
         },
         {
           "tag": "SUMMARY",
-          "text": "확인된 내용 3개 더 보기",
-          "w": 320,
-          "h": 36
+          "text": "다른 사례 8개 · 대조 범위 보기",
+          "w": 324,
+          "h": 40
         },
         {
           "tag": "A",
-          "text": "GenRank.com",
-          "w": 87,
+          "text": "자료 대조로 바뀌는 행동 자세히 보기",
+          "w": 230,
           "h": 14
         },
         {
-          "tag": "A",
-          "text": "근거 보기",
-          "w": 56,
-          "h": 14
-        },
-        {
-          "tag": "A",
-          "text": "발견 ⑤ 비 오는 날 추천받은 여행지",
-          "w": 302,
-          "h": 42
+          "tag": "BUTTON",
+          "text": "현장 대여",
+          "w": 76,
+          "h": 40
         }
       ],
-      "overflowAt200Pct": 0,
+      "overflowAt200Pct": 25,
       "consoleErrors": 0,
       "screenshot": "docs/screenshots/home-390x844.png"
     },
@@ -152,16 +152,22 @@
       "width": 430,
       "height": 932,
       "overflowPx": 0,
-      "firstResultPartiallyVisible": true,
-      "firstResultFullyVisible": true,
+      "firstResultPartiallyVisible": false,
+      "firstResultFullyVisible": false,
       "primaryPartiallyVisible": true,
       "primaryFullyVisible": true,
       "primaryBottom": 924,
       "primaryKind": "quick",
       "quickCopyVisible": true,
       "quickCopyTop": 867,
-      "smallTouchCount": 17,
+      "smallTouchCount": 29,
       "smallTouchSample": [
+        {
+          "tag": "A",
+          "text": "목록에서 보기",
+          "w": 82,
+          "h": 14
+        },
         {
           "tag": "A",
           "text": "비 오는 날, 반려견과 서울식물원에 ",
@@ -170,27 +176,21 @@
         },
         {
           "tag": "SUMMARY",
-          "text": "확인된 내용 3개 더 보기",
-          "w": 360,
-          "h": 36
-        },
-        {
-          "tag": "SUMMARY",
-          "text": "일정 담기 — 방문 전날 확인할 일 ",
-          "w": 330,
-          "h": 32
+          "text": "다른 사례 8개 · 대조 범위 보기",
+          "w": 364,
+          "h": 40
         },
         {
           "tag": "A",
-          "text": "GenRank.com",
-          "w": 87,
+          "text": "자료 대조로 바뀌는 행동 자세히 보기",
+          "w": 230,
           "h": 14
         },
         {
-          "tag": "A",
-          "text": "근거 보기",
-          "w": 352,
-          "h": 36
+          "tag": "BUTTON",
+          "text": "현장 대여",
+          "w": 76,
+          "h": 40
         }
       ],
       "overflowAt200Pct": 0,
@@ -201,15 +201,15 @@
       "width": 768,
       "height": 1024,
       "overflowPx": 0,
-      "firstResultPartiallyVisible": true,
-      "firstResultFullyVisible": true,
+      "firstResultPartiallyVisible": false,
+      "firstResultFullyVisible": false,
       "primaryPartiallyVisible": true,
       "primaryFullyVisible": true,
       "primaryBottom": 1016,
       "primaryKind": "quick",
       "quickCopyVisible": true,
       "quickCopyTop": 959,
-      "smallTouchCount": 20,
+      "smallTouchCount": 33,
       "smallTouchSample": [
         {
           "tag": "A",
@@ -231,18 +231,18 @@
         },
         {
           "tag": "A",
+          "text": "목록에서 보기",
+          "w": 82,
+          "h": 14
+        },
+        {
+          "tag": "A",
           "text": "비 오는 날, 반려견과 서울식물원에 ",
           "w": 296,
           "h": 25
-        },
-        {
-          "tag": "SUMMARY",
-          "text": "확인된 내용 3개 더 보기",
-          "w": 686,
-          "h": 36
         }
       ],
-      "overflowAt200Pct": 0,
+      "overflowAt200Pct": 31,
       "consoleErrors": 0,
       "screenshot": "docs/screenshots/home-768x1024.png"
     },
@@ -250,15 +250,15 @@
       "width": 1024,
       "height": 768,
       "overflowPx": 0,
-      "firstResultPartiallyVisible": true,
-      "firstResultFullyVisible": true,
-      "primaryPartiallyVisible": true,
-      "primaryFullyVisible": true,
-      "primaryBottom": 756,
+      "firstResultPartiallyVisible": false,
+      "firstResultFullyVisible": false,
+      "primaryPartiallyVisible": false,
+      "primaryFullyVisible": false,
+      "primaryBottom": 1695,
       "primaryKind": "inline",
       "quickCopyVisible": false,
       "quickCopyTop": null,
-      "smallTouchCount": 20,
+      "smallTouchCount": 33,
       "smallTouchSample": [
         {
           "tag": "A",
@@ -280,15 +280,15 @@
         },
         {
           "tag": "A",
+          "text": "목록에서 보기",
+          "w": 82,
+          "h": 14
+        },
+        {
+          "tag": "A",
           "text": "비 오는 날, 반려견과 서울식물원에 ",
           "w": 296,
           "h": 25
-        },
-        {
-          "tag": "SUMMARY",
-          "text": "확인된 내용 3개 더 보기",
-          "w": 686,
-          "h": 36
         }
       ],
       "overflowAt200Pct": 0,
@@ -299,15 +299,15 @@
       "width": 1440,
       "height": 900,
       "overflowPx": 0,
-      "firstResultPartiallyVisible": true,
-      "firstResultFullyVisible": true,
-      "primaryPartiallyVisible": true,
-      "primaryFullyVisible": true,
-      "primaryBottom": 756,
+      "firstResultPartiallyVisible": false,
+      "firstResultFullyVisible": false,
+      "primaryPartiallyVisible": false,
+      "primaryFullyVisible": false,
+      "primaryBottom": 1695,
       "primaryKind": "inline",
       "quickCopyVisible": false,
       "quickCopyTop": null,
-      "smallTouchCount": 20,
+      "smallTouchCount": 33,
       "smallTouchSample": [
         {
           "tag": "A",
@@ -329,15 +329,15 @@
         },
         {
           "tag": "A",
+          "text": "목록에서 보기",
+          "w": 82,
+          "h": 14
+        },
+        {
+          "tag": "A",
           "text": "비 오는 날, 반려견과 서울식물원에 ",
           "w": 296,
           "h": 25
-        },
-        {
-          "tag": "SUMMARY",
-          "text": "확인된 내용 3개 더 보기",
-          "w": 686,
-          "h": 36
         }
       ],
       "overflowAt200Pct": 0,
