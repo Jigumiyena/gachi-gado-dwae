@@ -7,6 +7,8 @@
 - `data/raw/`(원본 응답)는 공개 저장소에 넣지 않는다.
 
 ## GenRank.com API v2 — 2026-12-26 오늘 사용 159회
+
+> 호출 코드는 두 곳에 나란히 있습니다: **Node.js `scripts/fetch-genrank.mjs`** (Node 22+ 내장 fetch, `npm run fetch:genrank -- --list` 로 엔드포인트 확인) 와 **Python `scripts/python/grk_fetch.py`**. 둘 다 베이스 URL `https://www.genrank.com/api/v2/` 에 같은 경로로 요청하고, `GENRANK_API_KEY` 가 없으면 즉시 중단하며 키·Authorization 헤더를 출력하지 않습니다.
 | 호출 | 경로 | 횟수(할당) |
 | --- | --- | --- |
 | 완료 측정 주 확인 | `GET /api/v2/runs?language=ko` | 1 |

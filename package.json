@@ -16,6 +16,7 @@
     "validate": "node scripts/validate.mjs",
     "check": "npm run test && npm run build && npm run validate",
     "og": "python3 scripts/python/og_images.py",
+    "fetch:genrank": "node scripts/fetch-genrank.mjs",
     "data": "python3 scripts/python/build_data.py",
     "lint:links": "node scripts/validate.mjs"
   },

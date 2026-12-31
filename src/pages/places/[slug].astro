@@ -4,6 +4,7 @@ import Badge from "../../components/Badge.astro";
 import Icon from "../../components/Icon.astro";
 import PlaceTicket from "../../components/PlaceTicket.astro";
 import SourceBlock from "../../components/SourceBlock.astro";
+import WeekBanner from "../../components/WeekBanner.astro";
 import {
   categories,
   placeBySlug,
@@ -74,6 +75,7 @@ const catOf = (slug: string) => categories.filter((c) => c.questions.includes(sl
 ---
 <Base title={placeTitle(p)} description={placeDescription(p)} ogPath={`/og/place-${p.slug}.png`}>
   <p class="data-date">{weekLabel(snapshot.weekStart)} 측정 · 한국어 지수 · v{snapshot.methodologyVersion}</p>
+  <p class="app-status" data-app-status role="alert" hidden></p>
   <h1>{p.name}</h1>
   <p style="margin:0 0 4px"><strong>{p.address}</strong></p>
   <p class="small" style="margin:0 0 12px">
@@ -90,6 +92,8 @@ const catOf = (slug: string) => categories.filter((c) => c.questions.includes(sl
       <p>{p.onlineAudit.summary}</p>
     </div>
   )}
+
+  <WeekBanner />
 
   <div class="tabs" role="tablist" aria-label="동행 선택">
     {COMPANIONS.map((c, i) => (
@@ -230,12 +234,88 @@ const catOf = (slug: string) => categories.filter((c) => c.questions.includes(sl
   <script type="application/json" id="place-data" is:inline set:html={jsonForScript(client)}></script>
   <script>
     import { buildIcs } from "../../lib/ics";
+    import {
+      addRecentPlace,
+      loadRecentPlaces,
+      loadSavedPlaces,
+      RECENT_PLACES_KEY,
+      SAVED_PLACES_KEY,
+      toggleSavedPlace,
+      writeList,
+      type SavedPlaceEntry,
+      type StorageLike,
+    } from "../../lib/localStore";
 
     const el = document.getElementById("place-data");
     const P = el ? JSON.parse(el.textContent || "{}") : null;
     const tabs = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-tab]"));
     const panels = Array.from(document.querySelectorAll<HTMLElement>("[data-panel]"));
     let current = "wheelchair";
+
+    // ── 오류 안내 (v1.3) ──
+    function showAppError(msg: string) {
+      const node = document.querySelector<HTMLElement>("[data-app-status]");
+      if (!node) return;
+      node.textContent = msg;
+      node.hidden = false;
+    }
+    document.querySelector<HTMLElement>("[data-app-status]")?.addEventListener("click", (ev) => {
+      (ev.currentTarget as HTMLElement).hidden = true;
+    });
+
+    // ── 저장(찜) · 최근 본 곳 (v1.3, localStorage 전용 — 서버로 보내지 않음) ──
+    function getStorage(): StorageLike | null {
+      try {
+        const s = window.localStorage;
+        const probe = "gachi-gado-dwae:probe";
+        s.setItem(probe, "1"); s.removeItem(probe);
+        return s;
+      } catch { return null; }
+    }
+    let storageOk = false;
+    let savedPlaces: SavedPlaceEntry[] = [];
+    function syncSaveButtons() {
+      if (!P) return;
+      const on = savedPlaces.some((x) => x.slug === P.slug);
+      document.querySelectorAll<HTMLButtonElement>("[data-save-place]").forEach((btn) => {
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+        const label = btn.querySelector<HTMLElement>("[data-save-label]");
+        if (label) label.textContent = on ? "저장됨 · 해제" : "이 장소 저장";
+        btn.setAttribute("aria-label", on ? `${P.name} 저장 해제` : `${P.name} 저장하기`);
+      });
+    }
+    function setSaveStatus(ticket: HTMLElement | null, msg: string) {
+      const node = ticket?.querySelector<HTMLElement>("[data-save-status]");
+      if (!node) return;
+      node.textContent = msg;
+      window.setTimeout(() => { if (node.textContent === msg) node.textContent = ""; }, 8000);
+    }
+    function initLocalState() {
+      if (!P) return;
+      const store = getStorage();
+      const s = loadSavedPlaces(store);
+      storageOk = s.ok && !!store;
+      savedPlaces = s.items;
+      syncSaveButtons();
+      if (storageOk) {
+        const rec = loadRecentPlaces(store);
+        writeList(store, RECENT_PLACES_KEY, addRecentPlace(rec.items, { slug: P.slug, name: P.name }, Date.now()));
+      }
+    }
+    function toggleSaveForPage(ticket: HTMLElement | null) {
+      if (!P) return;
+      if (!storageOk) { setSaveStatus(ticket, "이 브라우저에서는 저장이 제한돼요(시크릿 모드 등). 저장 없이도 모든 기능을 그대로 쓸 수 있어요."); return; }
+      const wasSaved = savedPlaces.some((x) => x.slug === P.slug);
+      const next = toggleSavedPlace(savedPlaces, { slug: P.slug, name: P.name }, Date.now());
+      if (!writeList(getStorage(), SAVED_PLACES_KEY, next)) {
+        storageOk = false;
+        setSaveStatus(ticket, "저장 목록을 브라우저에 쓰지 못했어요. 저장 공간이 가득 찼을 수 있어요.");
+        return;
+      }
+      savedPlaces = next;
+      syncSaveButtons();
+      setSaveStatus(ticket, wasSaved ? `‘${P.name}’ 저장을 해제했어요.` : `‘${P.name}’ 저장했어요. 같은 브라우저로 다시 오면 첫 화면의 ‘저장한 장소’에서 바로 볼 수 있어요.`);
+    }
 
     function setWithParam(link: string, c: string) {
       const [base, hash = ""] = link.split("#");
@@ -269,8 +349,22 @@ const catOf = (slug: string) => categories.filter((c) => c.questions.includes(sl
     }
 
     const initial = new URLSearchParams(location.search).get("with");
-    if (initial && ["wheelchair", "stroller", "dog"].includes(initial)) show(initial, false);
-    else show("wheelchair", false);
+    try {
+      if (initial && ["wheelchair", "stroller", "dog"].includes(initial)) show(initial, false);
+      else show("wheelchair", false);
+      initLocalState();
+    } catch (err) {
+      console.error(err);
+      showAppError("정보를 표시하지 못했어요. 페이지를 새로고침해 주세요.");
+    }
+    window.addEventListener("error", () => showAppError("예기치 못한 오류가 났어요. 페이지를 새로고침해 주세요."));
+    window.addEventListener("unhandledrejection", () => showAppError("처리하지 못한 요청이 있어요. 페이지를 새로고침해 주세요."));
+    window.addEventListener("storage", (ev) => {
+      if (ev.key !== SAVED_PLACES_KEY) return;
+      const s = loadSavedPlaces(getStorage());
+      savedPlaces = s.items;
+      syncSaveButtons();
+    });
 
     tabs.forEach((t) => t.addEventListener("click", (e) => {
       e.preventDefault();
@@ -308,6 +402,10 @@ const catOf = (slug: string) => categories.filter((c) => c.questions.includes(sl
       if (!ticket) return;
       const c = (ticket.dataset.companion || "wheelchair") as "wheelchair" | "stroller" | "dog";
       const label = { wheelchair: "휠체어", stroller: "유모차", dog: "반려견" }[c];
+      if (t.closest("[data-save-place]")) {
+        toggleSaveForPage(ticket);
+        return;
+      }
       if (t.closest("[data-copy]")) {
         const inquiry = ticket.querySelector('[data-field="inquiry"]')?.textContent ?? "";
         copyText(inquiry).then((ok) => setStatus(ticket.querySelector("[data-copy-status]") as HTMLElement | null, ok ? "문의 문장을 복사했어요. 예약처나 문의 창에 붙여 넣어 보세요." : "복사하지 못했어요. 문장을 길게 눌러 직접 복사해 주세요."));

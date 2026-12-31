@@ -1,16 +1,66 @@
 # 같이 가도 돼?
 
-AI가 추천한 곳, 우리 가족도 갈 수 있을까?
+**AI가 추천한 곳, 우리 가족도 갈 수 있을까?** — 휠체어·유모차·반려견과 떠나기 전에 “정말 갈 수 있는지”와 “무엇을 물어봐야 하는지”를 정리해 주는 웹서비스.
 
-「같이 가도 돼?」는 GenRank.com API에서 확인한 AI 추천 답변을 한국관광공사의 무장애 여행 정보와 반려동물 동반여행 정보에 연결하는 웹서비스입니다.
+| | |
+| --- | --- |
+| **라이브** | https://jigumiyena.github.io/gachi-gado-dwae/ |
+| **저장소** | https://github.com/Jigumiyena/gachi-gado-dwae (`main`, 커밋 이력: https://github.com/Jigumiyena/gachi-gado-dwae/commits/main) |
+| **시연 영상 (60초, YouTube 공개)** | https://youtu.be/NqBtv0tThbM |
+| **GenRank.com API v2** | `https://www.genrank.com/api/v2/` — 호출 코드 `scripts/fetch-genrank.mjs` (Node.js) · `scripts/python/grk_fetch.py` (Python) |
+| **데이터 기준** | GenRank.com 한국어 지수 **2026-12-20 측정 주 · methodology v7.2** / 한국관광공사 자료 조회일 **2026-12-26** |
+| **버전** | **v1.3** (2026-12-31) — 예선 지적 보완: GenRank API 호출 코드 노출 · README 화면 스크린샷 · 저장한 장소/최근 본 곳 · 빈 결과·오류·초기화 안내 · 측정 주 갱신 배너 |
 
-휠체어를 이용하는 가족, 유모차와 함께하는 보호자, 반려견과 여행하는 사람이 방문 전에 확인해야 할 조건을 구분하고, 시설에 직접 물어볼 문의 문장을 만들어 복사할 수 있습니다.
+![홈 화면 — 데스크톱 1440×900](docs/screenshots/home-1440x900.png)
 
-공공자료에 기재된 사실과 확인되지 않은 조건을 구분합니다. 자료가 없다는 이유로 이용 불가를 판정하지 않습니다.
+![홈 화면 — 모바일 390×844](docs/screenshots/home-390x844.png)
 
-- 실측 기준: GenRank.com 한국어 지수 **2026-12-20 측정 주 · methodology v7.2** / 한국관광공사 자료 조회일 **2026-12-26**
-- 비용 0원 · 공개 저장소 `Jigumiyena/gachi-gado-dwae` + GitHub Pages 배포 완료 · GenRank 최종 제출은 하지 않음(민우 확인 후) · **v1.2.2** (P0-7: 대표 10곳 온라인 자료 대조 · 인라인 JSON 이스케이프 · 배포 준비, 2026-12-30)
-- 이전 검수: GPT 86회차 → `review/genrank_together_v11_changes_2026-12-26.md` / GPT 87회차 → `review/genrank_together_v111_changes_2026-12-26.md` / GPT 88회차 → `review/genrank_together_v12_changes_2026-12-26.md` / GPT 89회차 `downloads/pickle-hq/89_chatgpt_genrank_together_v12_review_2026-12-26.md` → 이번 반영 내역 `review/genrank_together_v121_changes_2026-12-26.md`
+**저장한 장소 · 최근 본 곳 · 측정 주 갱신 안내** (브라우저 `localStorage`, 서버 전송 없음)
+
+![저장한 장소·최근 본 곳·측정 주 갱신 안내](docs/screenshots/features-saved-recent-banner-1440x900.png)
+
+**빈 검색 결과 안내 + 검색어 초기화** (모바일 390×844)
+
+![빈 검색 결과 안내](docs/screenshots/features-empty-search-390x844.png)
+
+---
+
+## 0. GenRank.com API v2 호출 — 코드 경로와 엔드포인트 (먼저 볼 것)
+
+「같이 가도 돼?」는 Astro 정적 사이트(SSG)입니다. 브라우저에서는 API를 부르지 않고, **빌드 전 수집 단계에서 아래 코드가 `https://www.genrank.com/api/v2/` 를 실제로 호출**해 AI 추천 데이터를 받아 `data/release/*.json` 으로 가공합니다. API 키는 환경변수 `GENRANK_API_KEY` 로만 주입하며 저장소·코드·화면에 키 값이 없습니다.
+
+| 순서 | 실제 호출 (GET, `https://www.genrank.com/api/v2/` 아래) | 목적 | 호출 코드 |
+| --- | --- | --- | --- |
+| 1 | `/api/v2/runs?language=ko` | 완료된 측정 주 확인 (`week_start`, `methodology_version`) | `scripts/fetch-genrank.mjs` · `scripts/python/grk_fetch.py` |
+| 2 | `/api/v2/categories?language=ko&q=여행` · `/api/v2/categories/{key}?language=ko` · `/api/v2/categories/{key}/questions?language=ko&limit=200` | 여행 카테고리와 질문 목록 | `scripts/fetch-genrank.mjs` · `scripts/python/grk_fetch.py` |
+| 3 | `/api/v2/questions/results?language=ko&slugs={질문 슬러그 13개}` | 질문별 AI 서비스 6곳 답변과 상위 1~3위 엔티티 | `scripts/fetch-genrank.mjs` · `scripts/python/grk_fetch.py` |
+| 4 | `/api/v2/entities/{slug}?language=ko` | 후보 132곳 엔티티 상세(유형·별칭·설명) | `scripts/fetch-genrank.mjs` · `scripts/python/collect_entities.py` |
+
+### Node.js 호출 코드 — `scripts/fetch-genrank.mjs` (Node 22+ 내장 `fetch`, 추가 의존성 0)
+
+```bash
+node scripts/fetch-genrank.mjs --list            # 호출하는 엔드포인트 6개와 실제 URL 출력
+node scripts/fetch-genrank.mjs --dry-run runs "runs?language=ko"
+# DRY_RUN runs → GET https://www.genrank.com/api/v2/runs?language=ko
+
+# 실제 호출 (키는 볼트에서 환경변수로만 주입 — 저장소·코드에 쓰지 않음)
+GENRANK_API_KEY=... node scripts/fetch-genrank.mjs runs "runs?language=ko"
+GENRANK_API_KEY=... node scripts/fetch-genrank.mjs questions "questions/results?language=ko&slugs=accommodations-best-family-resort"
+GENRANK_API_KEY=... node scripts/fetch-genrank.mjs entities/gyeongbokgung "entities/gyeongbokgung?language=ko"
+# → data/raw/genrank/<out_name>.json · <out_name>.headers.json  (data/raw 는 .gitignore — 공개 저장소 제외)
+```
+
+- 베이스 URL 상수 `GENRANK_API_BASE = "https://www.genrank.com/api/v2/"` — `buildGenRankUrl(apiPath)` 가 `https://www.genrank.com/api/v2/` 밖의 주소·다른 호스트·`..` 경로를 거부합니다.
+- 요청 함수 `requestGenRank(apiPath, { apiKey })` — `fetch(url, { headers: { Authorization: "Bearer " + apiKey, Accept: "application/json" } })`, 20초 타임아웃(`AbortSignal.timeout`), 429(호출 한도)·5xx·타임아웃·네트워크 오류를 구분해 처리하고 **키와 Authorization 헤더는 출력하지 않습니다.** 응답 헤더는 할당량·캐시 등 안전한 목록만 저장합니다.
+- 같은 역할의 Python 스크립트: `scripts/python/grk_fetch.py` (`urllib.request`, 같은 경로·같은 안전 헤더). 전체 수집 순서와 실제 호출 수는 `docs/api-usage.md`.
+- 수집한 GenRank API 응답은 `scripts/python/match_places.py` → `scripts/python/build_data.py` 를 거쳐 `data/release/*.json` 이 되고, 화면의 AI 추천 질문·순위·출처 링크(`GenRank.com` 원문)로 표시됩니다.
+
+### 이번 보완(v1.3, 2026-12-31)에서 더한 것
+
+- **저장한 장소(찜) · 최근 본 곳**: 승차권의 `이 장소 저장` 버튼 → `localStorage` 에 최대 30곳 / 최근 본 곳 6곳. 새로고침·재방문에도 유지되고, 홈의 `저장한 장소 · 최근 본 곳` 에서 한 번에 이동합니다. 저장이 막힌 브라우저(시크릿 모드 등)에서는 저장 없이 그대로 동작하고 안내를 보여 줍니다.
+- **빈 결과 · 오류 · 필터 초기화 안내**: 검색 결과가 없으면 `검색어 지우고 전체 30곳 보기` · `{동행} 안내가 있는 여행지 목록 보기` 를, 화면을 그리다 실패하면 상단 오류 안내(`role="alert"`)를 보여 줍니다. `동행 · 검색 처음 상태로` 버튼으로 기본 화면(휠체어 · 롯데리조트 속초)으로 되돌립니다.
+- **새 주 측정 데이터 갱신일 · 재확인 안내 배너**: 홈과 장소 페이지에 `측정 주 12월 20일 · 한국어 지수 v7.2 · 자료 조회일 2026-12-26 · 다음 재확인 예정일` 을 표시하고, 측정 주가 7일을 넘기면 “오늘까지 11일 지나 새 측정 주가 아직 반영되지 않았어요” 안내로 바뀝니다(`src/lib/weekNotice.ts`). GenRank.com 새 측정 결과·`갱신 상태`·`갱신 규칙` 링크 포함.
+- **README 최상단**: 라이브·저장소·시연 영상 URL, 실제 화면 스크린샷 5장, GenRank API v2 호출 코드와 엔드포인트를 첫 화면에 배치.
 
 ## 데이터 처리 원칙
 
@@ -49,7 +99,7 @@ AI가 추천한 곳, 우리 가족도 갈 수 있을까?
 | 발견 ⑤ AI 추천 문맥 ↔ 반려견 동반 조건 (v1.1.1 신규) | **1 / 1** — ‘비 오는 날 실내 명소’ 공개 5곳 중 반려견 자료 확인 1곳(서울식물원) = 실내·온실주제원 동반 제한 |
 | 정적 페이지 | **60개** (홈 1 · 동행 3 · 장소 30 · 질문 13 · 카테고리 6 · 안내 6 · 404 1) |
 | OG 이미지 | 60장 (1200×630 PNG, 글자·벡터만) |
-| 단위 테스트 | **173 passed** (Vitest 11 files) — `badge 23 · inquiry 19 · data 7 · v11 24 · v111 22 · v12 24 · v121 24 · p07 6 · snapshot-v72 5 · ics 8 · match 11` |
+| 단위 테스트 | **184 passed** (Vitest 12 files) — `badge 23 · inquiry 19 · data 7 · v11 24 · v111 22 · v12 24 · v121 24 · p07 6 · v13 11 · snapshot-v72 5 · ics 8 · match 11` |
 | 빌드 검증 `npm run validate` | 오류 0 · 금지 문구 0 · 근거 없는 문의 0 · 전제 오류 0 · 제한 생략 0 · 조건 생략 0 · 분모 불일치 0 · 깨진 내부 링크 0 · 깨진 외부 URL 0 (루트·하위 경로 `BASE_PATH` 양쪽) |
 | 브라우저 검증 | Playwright 59페이지 390px 순회 콘솔 오류 0 · 가로 넘침 0px · **홈 90조합(30곳×3동행) 불일치 0건** · 무리로드 전환 55회 + **복합 전환 순서(호텔→식물원→해변→호텔)** · **ICS 고유 UID 90/90** · 여행지 검색 키보드·클릭 선택 · `#evidence-pet` 직행 · 복사 실패 대체 동선 · 질문·카테고리 `?with=` 유지 확인 |
 | 모바일 7개 폭 | 320~1440 가로 넘침 0px · 글씨 200% 넘침 0px · 콘솔 오류 0 (`docs/mobile-audit.md`: 주 버튼(복사)이 **모든 폭에서 첫 화면 완전 노출** — 모바일은 하단 고정 바, 데스크톱은 인라인) |
@@ -63,7 +113,7 @@ AI가 추천한 곳, 우리 가족도 갈 수 있을까?
 npm ci             # package-lock.json 기준 설치
 npm run build      # astro build → postbuild(sitemap.xml · robots.txt)
 npm run preview    # http://localhost:4321
-npm test           # vitest run (173 tests)
+npm test           # vitest run (184 tests)
 npm run validate   # dist 메타·OG·링크·sitemap·금지 문구·문의·분모 검사
 npm run check      # test + build + validate
 ```
@@ -104,16 +154,17 @@ work/genrank-together/
 │   ├── matched.json    매칭 판정 기록 (132곳) · candidates_filtered.json (keep 132 · excluded 24)
 │   └── raw/            [.gitignore] 실제 API 원본 응답 (커밋 금지, ZIP 제외)
 ├── scripts/
+│   ├── fetch-genrank.mjs  GenRank.com API v2 호출 (Node 22+ fetch) — runs · categories · questions/results · entities
 │   ├── python/         grk_fetch · search_tour · collect_entities · match_places · fetch_details · build_data · og_images
 │   ├── postbuild.mjs · validate.mjs · screenshot.mjs · audit-mobile.mjs
 ├── .github/workflows/  deploy.yml — GitHub Pages 배포 (test → build → validate → deploy)
 ├── src/
-│   ├── lib/            types · badge · inquiry · ics · links · format · match · findings · data · homepage · chips · safeJson
-│   ├── components/     Icon · Badge · PlaceTicket · SourceBlock
+│   ├── lib/            types · badge · inquiry · ics · links · format · match · findings · data · homepage · chips · safeJson · localStore · weekNotice
+│   ├── components/     Icon · Badge · PlaceTicket · SourceBlock · WeekBanner
 │   ├── layouts/Base.astro
 │   ├── pages/          index · with/[companion] · places/[slug] · questions/[slug] · categories/[key] · findings · method · sources · accessibility · status · about · 404
 │   └── styles/global.css
-├── tests/              badge · inquiry · ics · match · data · snapshot-v72 · v11 · v111 · v12 · v121 · p07 (173 tests)
+├── tests/              badge · inquiry · ics · match · data · snapshot-v72 · v11 · v111 · v12 · v121 · p07 · v13 (184 tests)
 ├── public/og/          60 OG PNG · favicon.svg
 ├── docs/               data-method · api-usage · rights · ai-usage · mobile-audit · release-checklist · screenshot-report.json
 └── review/             [.gitignore] ChatGPT 검수용 요약 패키지 (v1.0 · v1.1 · v1.1.1 · v1.2 · v1.2.1 변경 명세) — 공개 저장소 제외, 로컬 유지
@@ -121,7 +172,7 @@ work/genrank-together/
 
 ## 6. 데이터 수집·가공 (재현 순서)
 0. `npm ci` — `package-lock.json` 으로 의존성 고정 설치.
-1. `scripts/python/grk_fetch.py` — GenRank `/runs`, `/categories`, `/categories/{key}`, `/categories/{key}/questions`, `/questions/results`(13문항 일괄), `/entities/{slug}`.
+1. GenRank API v2 (`https://www.genrank.com/api/v2/`) — `scripts/fetch-genrank.mjs` (Node, `node scripts/fetch-genrank.mjs --list`) 또는 `scripts/python/grk_fetch.py` (Python): `/runs`, `/categories`, `/categories/{key}`, `/categories/{key}/questions`, `/questions/results`(13문항 일괄), `/entities/{slug}`.
 2. `scripts/python/search_tour.py` — 관광공사 `KorWithService2/searchKeyword2`, `KorPetTourService2/searchKeyword2` (후보 132곳 × 2).
 3. `scripts/python/collect_entities.py` — GenRank 엔티티 상세 132곳(유형·별칭·설명).
 4. `scripts/python/match_places.py` — 정규화·점수·차단·등급 → `data/matched.json` (이 단계에서 상세 조회 대상 content id 확정).
@@ -188,6 +239,6 @@ work/genrank-together/
 - 자세한 내용: `docs/rights.md`.
 
 ## 10. 아직 하지 않은 것
-- GenRank 최종 제출(민우 확인 후) · 60초 시연 영상 제작 · 자동 갱신 Actions.
-- 사람 검수(온라인 자료 대조) 나머지 20곳 · B/C 등급 검토 · 애견 숙소 9개 별칭 재검색 · v7.3 스냅샷 · 빈 결과 페이지 행동 수단 보강.
+- 자동 갱신 Actions — 새 측정 주 수집은 아직 수동(스크립트 실행)이며, 측정 주가 7일을 넘기면 화면 배너로 재확인을 안내합니다.
+- 사람 검수(온라인 자료 대조) 나머지 20곳 · B/C 등급 검토 · 애견 숙소 9개 별칭 재검색 · v7.3 스냅샷.
 - 갤럭시 Z 폴드5 실기기 확인, axe 자동 접근성 감사.

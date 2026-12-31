@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import PlaceTicket from "../components/PlaceTicket.astro";
+import WeekBanner from "../components/WeekBanner.astro";
 import {
   DEFAULT_DOG_SLUG,
   DEFAULT_SLUG,
@@ -86,6 +87,11 @@ const clientData = {
     stroller: placesForCompanion("stroller").map((p) => p.slug),
     dog: placesForCompanion("dog").map((p) => p.slug),
   },
+  listPaths: {
+    wheelchair: withBase("/with/wheelchair/"),
+    stroller: withBase("/with/stroller/"),
+    dog: withBase("/with/dog/"),
+  },
   otherCount: {
     wheelchair: placesForCompanion("wheelchair").length,
     stroller: placesForCompanion("stroller").length,
@@ -100,6 +106,7 @@ const clientData = {
   ogPath="/og/home.png"
 >
   <p class="data-date">{weekShort(snapshot.weekStart)} 측정 주 · AI 서비스 {snapshot.modelCount}곳 · 한국어 지수 v{snapshot.methodologyVersion}</p>
+  <p class="app-status" data-app-status role="alert" hidden></p>
   <h1>AI가 추천한 곳,<br />우리 가족도 갈 수 있을까?</h1>
 
   <section class="picker" aria-labelledby="picker-label">
@@ -158,6 +165,29 @@ const clientData = {
     </button>
   </p>
 
+  <WeekBanner />
+
+  <section class="keep" aria-labelledby="keep-heading" data-keep>
+    <h2 id="keep-heading">저장한 장소 · 최근 본 곳</h2>
+    <p class="small">
+      마음에 드는 곳은 승차권의 <strong>이 장소 저장</strong>을 누르면 이 브라우저에 모아 둘 수 있어요. 서버로 보내지 않고, 다음에 같은 브라우저로 다시 오면 그대로 남아 있어요.
+      <button type="button" class="link-btn" data-reset-filters>동행 · 검색 처음 상태로</button>
+    </p>
+    <div class="keep__group">
+      <h3 class="keep__title">저장한 장소 <span class="keep__count" data-saved-count>0</span></h3>
+      <ul class="keep-list" data-saved-list aria-label="저장한 장소"></ul>
+      <p class="small keep__empty" data-saved-empty>아직 저장한 장소가 없어요. 승차권의 <strong>이 장소 저장</strong>을 누르면 여기에 모여요.</p>
+      <button type="button" class="btn-secondary keep__clear" data-clear-saved hidden>저장 목록 비우기</button>
+    </div>
+    <div class="keep__group">
+      <h3 class="keep__title">최근 본 곳 <span class="keep__count" data-recent-count>0</span></h3>
+      <ul class="keep-list" data-recent-list aria-label="최근 본 곳"></ul>
+      <p class="small keep__empty" data-recent-empty>아직 둘러본 곳이 없어요. 여행지를 고르면 최근 본 곳 6곳까지 여기에 남아요.</p>
+      <button type="button" class="btn-secondary keep__clear" data-clear-recent hidden>최근 본 곳 지우기</button>
+    </div>
+    <p class="keep__status small" data-keep-status aria-live="polite"></p>
+  </section>
+
   <section aria-labelledby="findings-heading">
     <h2 id="findings-heading">공공데이터와 대조해 찾은 것</h2>
     <ul class="stat-row">
@@ -188,6 +218,19 @@ const clientData = {
     import { buildIcs } from "../lib/ics";
     import { validHomepage } from "../lib/homepage";
     import { conditionChips } from "../lib/chips";
+    import {
+      addRecentPlace,
+      clearList,
+      loadRecentPlaces,
+      loadSavedPlaces,
+      RECENT_PLACES_KEY,
+      SAVED_PLACES_KEY,
+      toggleSavedPlace,
+      writeList,
+      type RecentPlaceEntry,
+      type SavedPlaceEntry,
+      type StorageLike,
+    } from "../lib/localStore";
 
     type C = "wheelchair" | "stroller" | "dog";
     type A = {
@@ -204,7 +247,7 @@ const clientData = {
     type Data = {
       weekStart: string; methodologyVersion: string; total: number; entranceKnown: number; petKnown: number;
       summary: Record<C, string>; defaultSlug: Record<C, string>; order: Record<C, string[]>;
-      otherCount: Record<C, number>; places: Record<string, P>;
+      otherCount: Record<C, number>; places: Record<string, P>; listPaths: Record<C, string>;
     };
     const dataEl = document.getElementById("places-data");
     if (!dataEl) throw new Error("missing places-data");
@@ -246,6 +289,124 @@ const clientData = {
     }
     function withWith(link: string, c: C) {
       return `${link}${link.includes("?") ? "&" : "?"}with=${c}`;
+    }
+    const COMPANION_KO: Record<C, string> = { wheelchair: "휠체어", stroller: "유모차", dog: "반려견" };
+
+    // ── 오류 안내 (v1.3): 화면을 그리다 실패해도 빈 화면 대신 원인과 다음 행동을 알린다. ──
+    let appStatusEl: HTMLElement | null = null;
+    function showAppError(msg: string) {
+      if (!appStatusEl) appStatusEl = $<HTMLElement>("[data-app-status]");
+      if (!appStatusEl) return;
+      appStatusEl.textContent = msg;
+      appStatusEl.hidden = false;
+    }
+    const appStatusNode = $<HTMLElement>("[data-app-status]");
+    appStatusNode?.addEventListener("click", () => { appStatusNode.hidden = true; });
+
+    // ── 저장한 장소 · 최근 본 곳 (v1.3, localStorage 전용 — 서버로 보내지 않음) ──
+    let savedPlaces: SavedPlaceEntry[] = [];
+    let recentPlaces: RecentPlaceEntry[] = [];
+    let storageOk = false;
+    let keepStatusTimer = 0;
+    function getStorage(): StorageLike | null {
+      try {
+        const s = window.localStorage;
+        const probe = "gachi-gado-dwae:probe";
+        s.setItem(probe, "1"); s.removeItem(probe);
+        return s;
+      } catch { return null; }
+    }
+    function setKeepStatus(msg: string) {
+      const el = $<HTMLElement>("[data-keep-status]");
+      if (!el) return;
+      el.textContent = msg;
+      if (keepStatusTimer) window.clearTimeout(keepStatusTimer);
+      if (msg) keepStatusTimer = window.setTimeout(() => { if (el.textContent === msg) el.textContent = ""; }, 8000);
+    }
+    function keepItemHtml(entry: { slug: string; name: string }) {
+      const p = DATA.places[entry.slug];
+      if (!p) return "";
+      const cur = entry.slug === state.slug ? ' aria-current="true"' : "";
+      return `<li><button type="button" class="keep-chip" data-keep-slug="${escapeHtml(entry.slug)}"${cur}><span class="keep-chip__name">${escapeHtml(p.name)}</span><span class="keep-chip__meta">${escapeHtml(p.location)}</span></button></li>`;
+    }
+    function updateSaveButtons() {
+      const p = DATA.places[state.slug];
+      const on = savedPlaces.some((x) => x.slug === state.slug);
+      document.querySelectorAll<HTMLButtonElement>("[data-save-place]").forEach((btn) => {
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+        const label = btn.querySelector<HTMLElement>("[data-save-label]");
+        if (label) label.textContent = on ? "저장됨 · 해제" : "이 장소 저장";
+        btn.setAttribute("aria-label", p ? (on ? `${p.name} 저장 해제` : `${p.name} 저장하기`) : "이 장소 저장");
+      });
+    }
+    function renderKeep() {
+      const savedValid = savedPlaces.filter((x) => Object.hasOwn(DATA.places, x.slug));
+      const recentValid = recentPlaces.filter((x) => Object.hasOwn(DATA.places, x.slug));
+      const savedList = $<HTMLUListElement>("[data-saved-list]");
+      const recentList = $<HTMLUListElement>("[data-recent-list]");
+      if (savedList) { savedList.innerHTML = savedValid.map(keepItemHtml).join(""); savedList.hidden = savedValid.length === 0; }
+      if (recentList) { recentList.innerHTML = recentValid.map(keepItemHtml).join(""); recentList.hidden = recentValid.length === 0; }
+      const savedCount = $<HTMLElement>("[data-saved-count]"); if (savedCount) savedCount.textContent = String(savedValid.length);
+      const recentCount = $<HTMLElement>("[data-recent-count]"); if (recentCount) recentCount.textContent = String(recentValid.length);
+      const savedEmpty = $<HTMLElement>("[data-saved-empty]"); if (savedEmpty) savedEmpty.hidden = savedValid.length > 0;
+      const recentEmpty = $<HTMLElement>("[data-recent-empty]"); if (recentEmpty) recentEmpty.hidden = recentValid.length > 0;
+      const clearSaved = $<HTMLButtonElement>("[data-clear-saved]"); if (clearSaved) clearSaved.hidden = savedValid.length === 0;
+      const clearRecent = $<HTMLButtonElement>("[data-clear-recent]"); if (clearRecent) clearRecent.hidden = recentValid.length === 0;
+      updateSaveButtons();
+    }
+    function initKeep() {
+      const store = getStorage();
+      const s = loadSavedPlaces(store);
+      const r = loadRecentPlaces(store);
+      storageOk = s.ok && r.ok && !!store;
+      savedPlaces = s.items;
+      recentPlaces = r.items;
+      renderKeep();
+      if (!storageOk) setKeepStatus("이 브라우저에서는 저장 목록을 쓸 수 없어요(시크릿 모드이거나 브라우저 저장이 막힌 상태예요). 저장 없이도 나머지 기능은 그대로 동작해요.");
+    }
+    function recordRecent(slug: string) {
+      const p = DATA.places[slug];
+      if (!p || !storageOk) return;
+      recentPlaces = addRecentPlace(recentPlaces, { slug, name: p.name }, Date.now());
+      if (!writeList(getStorage(), RECENT_PLACES_KEY, recentPlaces)) {
+        storageOk = false;
+        setKeepStatus("최근 본 곳을 브라우저에 저장하지 못했어요. 저장 공간이 가득 찼을 수 있어요.");
+      }
+      renderKeep();
+    }
+    function toggleSave(slug: string) {
+      const p = DATA.places[slug];
+      if (!p) return;
+      if (!storageOk) {
+        setKeepStatus("이 브라우저에서는 저장이 제한돼요(시크릿 모드 등). 저장 없이도 모든 기능을 그대로 쓸 수 있어요.");
+        return;
+      }
+      const wasSaved = savedPlaces.some((x) => x.slug === slug);
+      const next = toggleSavedPlace(savedPlaces, { slug, name: p.name }, Date.now());
+      if (!writeList(getStorage(), SAVED_PLACES_KEY, next)) {
+        storageOk = false;
+        setKeepStatus("저장 목록을 브라우저에 쓰지 못했어요. 저장 공간이 가득 찼을 수 있어요.");
+        return;
+      }
+      savedPlaces = next;
+      renderKeep();
+      setKeepStatus(wasSaved ? `‘${p.name}’ 저장을 해제했어요.` : `‘${p.name}’ 저장했어요. 같은 브라우저로 다시 오면 ‘저장한 장소’에서 바로 볼 수 있어요.`);
+    }
+    function resetFilters() {
+      state.companion = "wheelchair";
+      state.slug = DATA.defaultSlug.wheelchair;
+      closeSearchList();
+      if (searchEl) searchEl.value = DATA.places[state.slug].name;
+      safeRender();
+      setKeepStatus("동행과 검색을 처음 상태로 되돌렸어요.");
+    }
+    function safeRender() {
+      try {
+        renderTicket();
+      } catch (err) {
+        console.error(err);
+        showAppError("정보를 표시하지 못했어요. 페이지를 새로고침하거나 다른 여행지를 골라 주세요.");
+      }
     }
 
     // ── 원하는 여행지 직접 선택 (v1.2, GPT 88회차 P1-4): 공개 30곳을 검색해 바로 고른다. 서버 호출 없음. ──
@@ -305,7 +466,12 @@ const clientData = {
       activeIdx = -1;
       searchEl.removeAttribute("aria-activedescendant");
       if (!searchResults.length) {
-        resultsEl.innerHTML = `<li class="place-results__note" role="presentation">‘${escapeHtml(raw)}’ 검색 결과가 없어요. 다른 이름이나 지역으로 찾아보세요.</li>`;
+        resultsEl.innerHTML =
+          `<li class="place-results__note" role="presentation">‘${escapeHtml(raw)}’ 검색 결과가 없어요. 다른 이름이나 지역으로 찾아보세요.</li>` +
+          `<li class="place-results__actions" role="presentation">` +
+          `<button type="button" class="btn-secondary" data-reset-search>검색어 지우고 전체 ${PLACE_INDEX.length}곳 보기</button>` +
+          `<a class="btn-secondary" href="${DATA.listPaths[state.companion]}">${COMPANION_KO[state.companion]} 안내가 있는 여행지 목록 보기</a>` +
+          `</li>`;
       } else {
         const head = showAll
           ? `공개 ${PLACE_INDEX.length}곳 · 이름이나 지역을 입력하면 좁혀져요`
@@ -324,7 +490,7 @@ const clientData = {
     function selectPlace(slug: string) {
       if (!Object.hasOwn(DATA.places, slug)) return;
       state.slug = slug;
-      renderTicket();
+      safeRender();
       closeSearchList();
       const p = DATA.places[slug];
       if (searchEl) { searchEl.value = p.name; searchEl.blur(); }
@@ -516,6 +682,8 @@ const clientData = {
       url.searchParams.set("place", state.slug);
       history.replaceState(null, "", url.toString());
       updateQuickCopyLabel();
+      recordRecent(state.slug);
+      updateSaveButtons();
     }
 
     document.addEventListener("click", (ev) => {
@@ -530,16 +698,44 @@ const clientData = {
         // 바깥 클릭으로 검색을 닫으면 입력값을 현재 선택 장소로 복원한다 (GPT 89회차 P1-13).
         cancelPlaceSearch(false);
       }
+      const saveBtn = t.closest("[data-save-place]");
+      if (saveBtn) { toggleSave(state.slug); return; }
+      const keepSlugBtn = t.closest("[data-keep-slug]") as HTMLElement | null;
+      if (keepSlugBtn && keepSlugBtn.dataset.keepSlug) { selectPlace(keepSlugBtn.dataset.keepSlug); return; }
+      const resetSearchBtn = t.closest("[data-reset-search]");
+      if (resetSearchBtn) {
+        if (searchEl) { searchEl.value = ""; searchEl.focus(); }
+        updateSearchList();
+        return;
+      }
+      const resetFiltersBtn = t.closest("[data-reset-filters]");
+      if (resetFiltersBtn) { resetFilters(); return; }
+      const clearSavedBtn = t.closest("[data-clear-saved]");
+      if (clearSavedBtn) {
+        savedPlaces = [];
+        clearList(getStorage(), SAVED_PLACES_KEY);
+        renderKeep();
+        setKeepStatus("저장 목록을 비웠어요.");
+        return;
+      }
+      const clearRecentBtn = t.closest("[data-clear-recent]");
+      if (clearRecentBtn) {
+        recentPlaces = [];
+        clearList(getStorage(), RECENT_PLACES_KEY);
+        renderKeep();
+        setKeepStatus("최근 본 곳을 지웠어요.");
+        return;
+      }
       const compBtn = t.closest("[data-companion-btn]") as HTMLButtonElement | null;
       if (compBtn) {
         state.companion = compBtn.dataset.companionBtn as C;
-        renderTicket();
+        safeRender();
         return;
       }
       const gotoOther = t.closest("[data-goto-other]");
       if (gotoOther) {
         state.slug = DATA.defaultSlug[state.companion];
-        renderTicket();
+        safeRender();
         $("[data-ticket]")?.scrollIntoView({ behavior: "smooth", block: "start" });
         return;
       }
@@ -548,7 +744,7 @@ const clientData = {
         const order = DATA.order[state.companion];
         const idx = order.indexOf(state.slug);
         state.slug = order[(idx + 1) % order.length];
-        renderTicket();
+        safeRender();
         const ticket = $("[data-ticket]");
         ticket?.scrollIntoView({ behavior: "smooth", block: "start" });
         return;
@@ -658,6 +854,12 @@ const clientData = {
       }
     }
 
-    renderTicket();
+    window.addEventListener("error", () => showAppError("예기치 못한 오류가 났어요. 페이지를 새로고침해 주세요."));
+    window.addEventListener("unhandledrejection", () => showAppError("처리하지 못한 요청이 있어요. 페이지를 새로고침해 주세요."));
+    window.addEventListener("storage", (ev) => {
+      if (ev.key === SAVED_PLACES_KEY || ev.key === RECENT_PLACES_KEY) initKeep();
+    });
+    initKeep();
+    safeRender();
   </script>
 </Base>

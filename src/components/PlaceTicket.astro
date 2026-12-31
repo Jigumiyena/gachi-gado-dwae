@@ -141,6 +141,10 @@ const quickCopy = variant === "home";
   </div>
 
   <div class="actions-secondary">
+    {/* v1.3: 브라우저 localStorage 에 저장(찜) — 서버로 보내지 않는다. 상태는 index/place 스크립트가 맞춘다. */}
+    <button type="button" class="btn-secondary save-btn" data-save-place aria-pressed="false">
+      <Icon name="bookmark" size={18} /> <span data-save-label>이 장소 저장</span>
+    </button>
     <a class="btn-secondary" data-link="map" href={mapUrl(place.name, place.address)} target="_blank" rel="noopener">
       <Icon name="map-pin" size={18} /> 지도 열기
     </a>
@@ -151,6 +155,8 @@ const quickCopy = variant === "home";
       <Icon name="info" size={18} /> 장소 자세히 보기
     </a>
   </div>
+
+  <p class="save-status small" data-save-status aria-live="polite"></p>
 
   <details class="visit-plan" data-visit-plan>
     <summary><Icon name="calendar" size={18} /> 일정 담기 — 방문 전날 확인할 일 (.ics)</summary>
