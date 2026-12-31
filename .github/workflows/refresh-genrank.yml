@@ -1,0 +1,108 @@
+name: Weekly GenRank refresh check
+
+# 주간 자동 갱신 — 매주 월요일 GenRank.com API v2 (GET /api/v2/runs?language=ko) 로
+# 새로 완료된 측정 주가 나왔는지 확인한다.
+#  · secrets.GENRANK_API_KEY 가 없으면 아무 것도 하지 않고 성공으로 끝난다 (건너뛰기, exit 0).
+#  · 새 측정 주가 있으면 data/refresh-status.json 을 갱신하고 검토 이슈를 하나 연다.
+#  · 화면이 읽는 data/release/*.json 은 자동으로 덮어쓰지 않는다 —
+#    수집 → npm test · npm run validate 통과 → 사람 검수 뒤에만 반영한다.
+#  · 키는 GitHub Secrets 에서만 읽으며 이 파일·저장소에 값이 없다.
+
+on:
+  schedule:
+    - cron: "17 22 * * 0" # 월요일 07:17 KST (일요일 22:17 UTC)
+    - cron: "17 3 * * 1" # 월요일 12:17 KST 재확인
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: genrank-weekly-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh-check:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check GENRANK_API_KEY secret
+        id: secret
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+        run: |
+          if [ -z "$GENRANK_API_KEY" ]; then
+            echo "::notice title=GenRank 주간 갱신 건너뜀::GENRANK_API_KEY secret 이 없어 이번 주 확인을 건너뜁니다."
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Node
+        if: steps.secret.outputs.present == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Check the latest completed measurement week (GenRank API v2 /runs)
+        id: week
+        if: steps.secret.outputs.present == 'true'
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+        run: node scripts/weekly-refresh.mjs
+
+      - name: Commit data/refresh-status.json when the status changed
+        if: steps.secret.outputs.present == 'true'
+        env:
+          SNAPSHOT_WEEK: ${{ steps.week.outputs.snapshot_week }}
+          LATEST_WEEK: ${{ steps.week.outputs.latest_week }}
+        run: |
+          if git diff --quiet -- data/refresh-status.json; then
+            echo "상태 변화 없음 — 커밋하지 않습니다."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/refresh-status.json
+          git commit -m "chore(refresh): 주간 GenRank 확인 — 최신 측정 주 ${LATEST_WEEK:-?} / 반영 ${SNAPSHOT_WEEK:-?}"
+          git push
+
+      - name: Open a review issue when a new measurement week is available
+        if: steps.secret.outputs.present == 'true' && steps.week.outputs.new_week == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LATEST_WEEK: ${{ steps.week.outputs.latest_week }}
+          LATEST_METHODOLOGY: ${{ steps.week.outputs.latest_methodology }}
+          SNAPSHOT_WEEK: ${{ steps.week.outputs.snapshot_week }}
+          METHODOLOGY_CHANGED: ${{ steps.week.outputs.methodology_changed }}
+        run: |
+          title="새 GenRank 측정 주 ${LATEST_WEEK} 감지 — 자료 갱신 후보 검토"
+          existing=$(gh issue list --state open --search "${LATEST_WEEK} in:title" --json number --jq 'length')
+          if [ "${existing}" != "0" ]; then
+            echo "이미 열린 검토 이슈가 있어 새로 만들지 않습니다: ${title}"
+            exit 0
+          fi
+          body_file="$(mktemp)"
+          {
+            echo "주간 자동 확인(\`.github/workflows/refresh-genrank.yml\`)이 새로 완료된 GenRank 측정 주를 찾았습니다."
+            echo
+            echo "- 최신 완료 측정 주: **${LATEST_WEEK}** (API 기준 methodology ${LATEST_METHODOLOGY})"
+            echo "- 사이트에 반영된 측정 주: **${SNAPSHOT_WEEK}**"
+            echo "- 방법론 변경: **${METHODOLOGY_CHANGED}**"
+            echo "- 기록: \`data/refresh-status.json\` · 근거: \`GET https://www.genrank.com/api/v2/runs?language=ko\`"
+            echo
+            echo "### 갱신 절차 (docs/api-usage.md · README §6)"
+            echo "1. \`python3 scripts/python/grk_fetch.py runs \"runs?language=ko\"\`"
+            echo "2. \`python3 scripts/python/grk_fetch.py questions_results_bulk \"questions/results?language=ko&slugs=<질문 슬러그 13개>\"\`"
+            echo "3. \`python3 scripts/python/search_tour.py 132\` → \`collect_entities.py 140\` → \`match_places.py\` → \`fetch_details.py 90\` → \`build_data.py\`"
+            echo "4. \`npm test\` · \`BASE_PATH=/gachi-gado-dwae npm run build\` · \`npm run validate\`"
+            echo "5. 통과하면 커밋 → 새 커밋으로 대회 재제출"
+            echo
+            echo "방법론 버전이 바뀐 주는 해석 차이를 먼저 검토한 뒤 반영합니다. 화면 데이터(\`data/release/*.json\`)는 테스트·검증을 통과하기 전에는 바꾸지 않습니다."
+          } > "$body_file"
+          gh issue create --title "$title" --body-file "$body_file"
