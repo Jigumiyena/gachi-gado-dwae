@@ -604,6 +604,66 @@ for (const slug of ["gyeonggi-childrens-museum", "korean-folk-village", "lotte-r
   if (vis.includes("data-conflict-place")) errors.push("gyeongbokgung: conflict block should not appear (no conflict case)");
 }
 
+// ── v1.6 (2026-12-31): 조합 우선 경고 배지·필터 · 행동 변화 집계 · 토글 실효 분포 · 구역별 O/X 표 ──
+{
+  const raw = await readFile(path.join(DIST, "index.html"), "utf8");
+  const vis = stripScripts(raw);
+  for (const needle of [
+    "data-combo-list", "data-combo-summary", "data-combo-filter", "data-combo-places", "data-combo-warn-line", "data-action-change-line",
+    "data-list-filter=\"all\"", "data-list-filter=\"conflict\"", "data-list-filter=\"limit\"",
+  ]) if (!raw.includes(needle)) errors.push(`home v1.6: missing ${needle}`);
+  for (const needle of [
+    "선택한 동행에서 확인할 곳",
+    "휠체어 · 공개 30곳 중 자료 충돌 3곳 · 이용 제한 7곳 · 추가 확인만 20곳",
+    "충돌 있는 곳만",
+    "제한 있는 곳만",
+    "직접 대조한 10곳",
+    "준비물·대여 판단이 바뀌는 곳 4곳 · 방문·숙소 선택이 바뀌는 곳 3곳 · 원문에 확인 전화번호가 있는 곳 3곳",
+  ]) if (!vis.includes(needle) && !vis.includes(escapeHtml(needle))) errors.push(`home v1.6 visible: missing "${needle}"`);
+  if (/undefined|NaN/.test(vis)) errors.push("home v1.6: visible text contains undefined/NaN");
+  // 기본 목록(휠체어 · 전체 30곳)은 충돌 → 제한 → 확인 순서로 정렬된다
+  const listBlock = (raw.match(/<ul class="combo-places"[^>]*>([\s\S]*?)<\/ul>/) || ["", ""])[1];
+  const selects = [...listBlock.matchAll(/data-select-place="([^"]+)"/g)].map((m) => m[1]);
+  if (selects.length !== 30) errors.push(`home v1.6: combo list should render 30 places, got ${selects.length}`);
+  if (selects[0] !== "gyeonggi-childrens-museum") errors.push(`home v1.6: first list item should be a conflict place (경기도어린이박물관), got ${selects[0]}`);
+  const kinds = [...listBlock.matchAll(/data-warn-kind="([^"]+)"/g)].map((m) => m[1]);
+  const rank = { conflict: 0, limit: 1, check: 2, ok: 3 };
+  for (let i = 1; i < kinds.length; i++) {
+    if (rank[kinds[i]] < rank[kinds[i - 1]]) { errors.push("home v1.6: combo list is not sorted by warning priority"); break; }
+  }
+  if (kinds.filter((k) => k === "conflict").length !== 3 || kinds.filter((k) => k === "limit").length !== 7) {
+    errors.push(`home v1.6: wheelchair warning counts mismatch (conflict ${kinds.filter((k) => k === "conflict").length}, limit ${kinds.filter((k) => k === "limit").length})`);
+  }
+}
+{
+  const vis = stripScripts(await readFile(path.join(DIST, "findings", "index.html"), "utf8"));
+  for (const needle of [
+    "id=\"action-change\"", "id=\"toggle-effect\"", "id=\"pet-zones\"",
+    "자료가 달라서 실제 행동이 바뀌는 곳",
+    "준비물·대여 판단이 바뀌는 곳",
+    "방문·숙소 선택이 바뀌는 곳",
+    "원문에 확인 전화번호가 있는 곳",
+    "031-270-8600", "02-3701-9500", "051-240-4000",
+    "조건을 하나 바꾸면 문제가 풀리는 조합",
+    "56개 / 210",
+    "90개",
+    "4개 / 210",
+    "자료 충돌이 하나라도 있는 조합",
+    "이용 제한이 하나라도 있는 조합",
+    "추가 확인만 남는 조합",
+    "반려견 동반 자료가 있는 7곳 중 4곳은 ‘일부 구역’ 조건",
+    "data-zone-table",
+    "일부 구역 동반",
+    "기간 한정",
+  ]) if (!vis.includes(needle) && !vis.includes(escapeHtml(needle))) errors.push(`findings v1.6: missing "${needle}"`);
+  if (/undefined|NaN/.test(vis)) errors.push("findings v1.6: visible text contains undefined/NaN");
+  for (const needle of ["자료 충돌이 하나라도 있는 조합 <strong>37개</strong>", "이용 제한이 하나라도 있는 조합 <strong>41개</strong>", "추가 확인만 남는 조합 <strong>136개</strong>", "확인할 항목이 없는 조합 <strong>0개</strong>"]) {
+    if (!vis.includes(needle)) errors.push(`findings v1.6: missing computed count "${needle}"`);
+  }
+  const tables = (vis.match(/data-zone-table/g) || []).length;
+  if (tables !== 4) errors.push(`findings v1.6: expected 4 zone tables, got ${tables}`);
+}
+
 const report = {
   base: BASE || "/",
   htmlPages: htmlFiles.length,

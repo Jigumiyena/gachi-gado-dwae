@@ -1,9 +1,13 @@
 ---
 import Base from "../layouts/Base.astro";
 import Badge from "../components/Badge.astro";
-import { findings, placeBySlug, snapshot } from "../lib/data";
+import { findings, placeBySlug, places, snapshot } from "../lib/data";
 import { COMPANION_LABEL, COMPANIONS, regionLabel, weekLabel } from "../lib/format";
 import { placePath, questionUrl, withBase } from "../lib/links";
+import { auditActionSummary } from "../lib/actionChange";
+import { comboDistribution, toggleEffectSummary } from "../lib/comboWarnings";
+import type { FamilyPlace } from "../lib/family";
+import { ZONE_GUIDES, petZoneSummary } from "../lib/zoneGuide";
 
 const strollerGap = findings.find((f) => f.id === "stroller-rental-gap")!;
 const aiGap = findings.find((f) => f.id === "ai-context-gap")!;
@@ -11,6 +15,15 @@ const aiPlace = placeBySlug.get(aiGap.caseSlug ?? "seoul-botanic-park")!;
 const aiCompanion = aiGap.companion ?? "dog";
 const aiInquiry = aiPlace.assessments[aiCompanion].inquiry;
 const desc = `GenRank.com AI 추천 국내 여행지 후보 ${snapshot.counts.domesticCandidates}곳을 한국관광공사 무장애·반려동물 자료와 대조해 찾은 다섯 가지 사실. 출입구 안내 확인율, 휠체어 대여와 출입구·접근로 조건, 유모차 대여와 '접근로' 항목의 공백, 반려견 동반 조건, 그리고 비 오는 날 실내 명소로 추천된 서울식물원과 반려견 동반 조건의 차이.`;
+
+// v1.6 추가 계산 ①②③④ — 모두 데이터에서 계산한다.
+const familyPlaces: FamilyPlace[] = places;
+const placeNames: Record<string, string> = Object.fromEntries(places.map((p) => [p.slug, p.name]));
+const action = auditActionSummary(places);
+const toggleFx = toggleEffectSummary(familyPlaces);
+const dist = comboDistribution(familyPlaces, placeNames);
+const zones = petZoneSummary(places);
+const placeHref = (slug: string, companion?: string) => placePath(slug) + (companion ? `?with=${companion}` : "");
 ---
 <Base
   title="AI 추천 여행지에서 찾은 것 — 출입구·접근로·반려견 조건 | 같이 가도 돼?"
@@ -94,6 +107,94 @@ const desc = `GenRank.com AI 추천 국내 여행지 후보 ${snapshot.counts.do
       </section>
     )
   ))}
+
+  <section class="prose action-change" id="action-change">
+    <h2>자료가 달라서 실제 행동이 바뀌는 곳</h2>
+    <p>
+      AI 추천 여행지 중 직접 대조한 {action.audited}곳에서 {action.diff}곳의 안내에 차이 또는 추가 확인 사항이 있었습니다.
+      그 차이 때문에 무엇을 바꿔야 하는지 셋으로 나눠 세었습니다.
+    </p>
+    <ul class="action-change__list">
+      <li class="action-change__item">
+        <p class="action-change__num">{action.supplies.count}<span> / {action.supplies.total}</span></p>
+        <h3>{action.supplies.label}</h3>
+        <p class="small">현장 대여를 계획했다가 준비물을 직접 챙기는 쪽으로 바꿔야 하는 곳: {action.supplies.slugs.map((s, i) => (<>{i > 0 && ", "}<a href={placeHref(s)}>{placeBySlug.get(s)!.name}</a></>))}</p>
+      </li>
+      <li class="action-change__item">
+        <p class="action-change__num">{action.visit.count}<span> / {action.visit.total}</span></p>
+        <h3>{action.visit.label}</h3>
+        <p class="small">공식 안내에서 확인된 이용 제한(입장·입실 불가·기간 한정)으로 장소·숙소·방문일을 바꿔야 하는 곳: {action.visit.slugs.map((s, i) => (<>{i > 0 && ", "}<a href={placeHref(s)}>{placeBySlug.get(s)!.name}</a></>))}</p>
+      </li>
+      <li class="action-change__item">
+        <p class="action-change__num">{action.call.count}<span> / {action.call.total}</span></p>
+        <h3>{action.call.label}</h3>
+        <p class="small">
+          대조 결과나 다음 행동에 확인 전화번호가 적힌 곳:{" "}
+          {action.call.slugs.map((s, i) => {
+            const p = placeBySlug.get(s)!;
+            const a = p.onlineAudit!;
+            const text = [a.summary, ...a.items.map((x) => x.text)].join(" ");
+            const phone = action.call.phones.find((ph) => text.includes(ph));
+            return (<>{i > 0 && ", "}<a href={placeHref(s)}>{p.name}</a>{phone ? ` ${phone}` : ""}</>);
+          })}
+        </p>
+      </li>
+    </ul>
+    <p class="small">
+      세 가지 중 하나 이상에 해당하는 곳은 {action.union}곳입니다. 선정한 {action.audited}곳은 전체 여행지를 대표하는 무작위 표본이 아닙니다.
+      {action.overlaps.length > 0 && (
+        <> 한 곳이 두 가지에 함께 들어가면 각각에 포함됩니다 — {action.overlaps.map((o, i) => (<>{i > 0 && ", "}{o.name}({o.labels.join("·")})</>))}.</>
+      )}
+    </p>
+    <p class="small"><strong>계산 정의</strong> — 준비물·대여는 검수한 충돌 사례 중 현장 대여와 연결된 사례가 있는 곳, 방문·숙소 선택은 공식 안내에서 이용 제한(입장·입실 불가, 기간 한정)이 확인된 반려동물 사례가 있는 곳, 확인 전화는 대조 요약·항목이나 다음 행동 문장에 전화번호가 적힌 곳을 셉니다.</p>
+  </section>
+
+  <section class="prose" id="toggle-effect">
+    <h2>조건을 하나 바꾸면 문제가 풀리는 조합</h2>
+    <p>
+      공개 {toggleFx.places}곳 × 동행 조합 7가지 = {toggleFx.combos}개 조합을 기본 계획(현장 대여 · 비 오는 날)으로 계산했습니다.
+      동행을 고르면 ‘조건 하나 바꿔 보기’ 토글이 실제로 문제를 해결하는 범위를 센 값입니다.
+    </p>
+    <ul class="toggle-fx">
+      <li><strong>현장 대여 ↔ 직접 준비</strong> — 토글이 뜨는 조합 <strong>{toggleFx.rental.combos}개 / {toggleFx.combos}</strong>. 그중 {toggleFx.rental.resolved}개 조합에서 해결되는 문제가 1개 이상 생깁니다.</li>
+      <li><strong>반려견 동행 ↔ 미동행</strong> — 반려견과 다른 동행을 함께 고른 조합 <strong>{toggleFx.dog.combos}개</strong> 중 {toggleFx.dog.resolved}개 조합에서 해결되는 문제가 생깁니다.</li>
+      <li><strong>비 오는 날 ↔ 맑은 날</strong> — 토글이 뜨는 조합 <strong>{toggleFx.weather.combos}개 / {toggleFx.combos}</strong>. {toggleFx.weather.placeSlugs.map((s) => placeBySlug.get(s)?.name ?? s).join(", ")}에서 반려견을 포함한 조합뿐입니다.</li>
+    </ul>
+    <p>
+      같은 {dist.total}개 조합을 ‘우선 경고’로 나눠 세면, 자료 충돌이 하나라도 있는 조합 <strong>{dist.conflict}개</strong>,
+      이용 제한이 하나라도 있는 조합 <strong>{dist.limit}개</strong>(둘 다 있는 조합 {dist.both}개),
+      충돌·제한 없이 추가 확인만 남는 조합 <strong>{dist.checkOnly}개</strong>, 확인할 항목이 없는 조합 <strong>{dist.ok}개</strong>입니다.
+      홈의 ‘선택한 동행에서 확인할 곳’ 목록이 이 기준으로 매긴 배지와 필터입니다.
+    </p>
+    <p class="small"><strong>계산 정의</strong> — 조합마다 <code>가족 전체 확인 결과</code> 판정(자료 차이·추천·제한 충돌 / 이용 제한 / 추가 확인)을 기본 계획으로 계산합니다. 토글 실효는 그 토글을 눌렀을 때 ‘해결된 문제’가 1개 이상 생기는 조합을 셉니다. 날씨 토글은 검수한 10곳 중 서울식물원 1곳에만 근거가 있어 조합 수가 적습니다.</p>
+  </section>
+
+  <section class="prose" id="pet-zones">
+    <h2>반려견 동반 자료가 있는 {zones.petPlaces}곳 중 {zones.partial}곳은 ‘일부 구역’ 조건</h2>
+    <p>
+      반려견 동반 자료가 확인된 {zones.petPlaces}곳 중 {zones.partial}곳은 구역이나 이용 방법에 조건이 붙습니다(실내 동반 제한이 적힌 곳 {zones.indoorRestricted}곳).
+      공공자료에는 구역 경계나 좌표가 없어서, 자료 원문에 적힌 사실만 구역별로 나눠 표로 정리했습니다.
+    </p>
+    {ZONE_GUIDES.map((g) => (
+      <div class="zone-guide">
+        <h3><a href={`${placeHref(g.slug, "dog")}#evidence-pet`}>{g.name}</a> <span class="zone-guide__scope">{g.scopeLabel}</span></h3>
+        <table class="zone-table" data-zone-table>
+          <thead><tr><th scope="col">구역 · 이용</th><th scope="col">반려견</th><th scope="col">자료 원문에 적힌 조건</th></tr></thead>
+          <tbody>
+            {g.rows.map((r) => (
+              <tr>
+                <td class="zone-table__zone">{r.zone}</td>
+                <td><span class={`zone-flag zone-flag--${r.allowed}`}>{r.allowedLabel}</span></td>
+                <td>{r.note}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {g.limit && <p class="small">{g.limit}</p>}
+      </div>
+    ))}
+    <p class="small">근거: 한국관광공사 반려동물 동반여행 서비스(2026-12-18 수정 · 2026-12-26 조회)와 시설 공식 안내(2026-12-30 온라인 대조). 공공자료에 없는 구역 이름·경계는 만들어 넣지 않았고, 현장에서 확인해야 합니다.</p>
+  </section>
 
   <section class="prose">
     <h2>유모차 대여 안내가 있는데 통행 조건은?</h2>

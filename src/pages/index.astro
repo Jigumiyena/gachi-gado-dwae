@@ -6,6 +6,9 @@ import WeekBanner from "../components/WeekBanner.astro";
 import ConflictSpotlight from "../components/ConflictSpotlight.astro";
 import FamilyCard from "../components/FamilyCard.astro";
 import { computeFamilyPlan, DEFAULT_PLAN } from "../lib/family";
+import type { FamilyPlace } from "../lib/family";
+import { auditActionSummary } from "../lib/actionChange";
+import { comboListHtml, comboSummaryText, comboWarnings } from "../lib/comboWarnings";
 import {
   DEFAULT_DOG_SLUG,
   DEFAULT_SLUG,
@@ -37,6 +40,15 @@ const aiGap = findings.find((f) => f.id === "ai-context-gap")!;
 const caseName = aiGap.case?.badgeLabel?.replace(/\s*사례$/, "") ?? "";
 
 const initialFamily = computeFamilyPlan(defaultPlace, ["wheelchair"], DEFAULT_PLAN);
+
+// v1.6 — 선택한 동행 조합의 우선 경고(자료 충돌 · 이용 제한 · 추가 확인만)와 필터 목록,
+// 대표 10곳 대조로 행동이 바뀌는 곳 집계. 모두 데이터에서 계산한다.
+const familyPlaces: FamilyPlace[] = places;
+const placeNames: Record<string, string> = Object.fromEntries(places.map((p) => [p.slug, p.name]));
+const placeLocations: Record<string, string> = Object.fromEntries(places.map((p) => [p.slug, regionLabel(p)]));
+const initialWarnings = comboWarnings(familyPlaces, ["wheelchair"], placeNames);
+const initialListHtml = comboListHtml(initialWarnings, "all", defaultPlace.slug, placeLocations);
+const actionChange = auditActionSummary(places);
 
 const summaryByCompanion: Record<Companion, string> = {
   wheelchair: homeSummary("wheelchair"),
@@ -146,6 +158,7 @@ const clientData = {
       ))}
     </div>
     <p class="picker__combo small" data-combo-line aria-live="polite">선택한 동행: {COMPANION_LABEL.wheelchair} · 1개</p>
+    <p class="combo-warn-line small"><span data-combo-warn-line aria-live="polite">공개 {initialWarnings.total}곳 중 자료 충돌 {initialWarnings.conflict}곳 · 이용 제한 {initialWarnings.limit}곳 · 추가 확인만 {initialWarnings.checkOnly}곳</span> · <a href="#combo-list">목록에서 보기</a></p>
   </section>
 
   <section class="place-search" aria-labelledby="place-search-label">
@@ -194,6 +207,19 @@ const clientData = {
     </button>
   </p>
 
+  <section class="combo-list" id="combo-list" aria-labelledby="combo-list-heading" data-combo-list>
+    <h2 id="combo-list-heading">선택한 동행에서 확인할 곳</h2>
+    <p class="combo-list__summary" data-combo-summary aria-live="polite">{comboSummaryText(initialWarnings)}</p>
+    <div class="combo-filter" role="group" aria-label="여행지 목록 필터" data-combo-filter>
+      <button type="button" class="filter-btn" data-list-filter="all" aria-pressed="true">전체 <span data-filter-count="all">{initialWarnings.total}</span></button>
+      <button type="button" class="filter-btn" data-list-filter="conflict" aria-pressed="false">충돌 있는 곳만 <span data-filter-count="conflict">{initialWarnings.conflict}</span></button>
+      <button type="button" class="filter-btn" data-list-filter="limit" aria-pressed="false">제한 있는 곳만 <span data-filter-count="limit">{initialWarnings.limit}</span></button>
+    </div>
+    <p class="small combo-list__note">기본 계획(현장 대여 · 비 오는 날) 기준으로 공개 {initialWarnings.total}곳 × 동행 조합 7가지 = 210개 조합을 계산한 결과예요. 충돌과 제한이 함께 있는 곳은 두 필터에 모두 나와요.</p>
+    <ul class="combo-places" data-combo-places aria-label="선택한 동행의 여행지 목록" set:html={initialListHtml}></ul>
+    <p class="visually-hidden" role="status" aria-live="polite" data-combo-live></p>
+  </section>
+
   <WeekBanner />
 
   <section class="keep" aria-labelledby="keep-heading" data-keep>
@@ -226,6 +252,7 @@ const clientData = {
       <li><a class="stat" href={withBase("/findings/#pet-conditions")}><span class="stat__num">{pet.numerator}/{pet.denominator}</span><span class="stat__label">반려견 동반 자료에 별도 조건이 적힌 곳</span></a></li>
     </ul>
     <p class="finding-callout"><a href={withBase("/findings/#ai-context-gap")}><strong>발견 ⑤</strong> {aiGap.title}</a></p>
+    <p class="finding-callout" data-action-change-line><a href={withBase("/findings/#action-change")}><strong>직접 대조한 {actionChange.audited}곳</strong> 중 준비물·대여 판단이 바뀌는 곳 {actionChange.supplies.count}곳 · 방문·숙소 선택이 바뀌는 곳 {actionChange.visit.count}곳 · 원문에 확인 전화번호가 있는 곳 {actionChange.call.count}곳</a></p>
     <p class="small"><a href={withBase("/findings/")}>발견 자세히 보기 →</a></p>
   </section>
 
@@ -249,6 +276,8 @@ const clientData = {
     import { conditionChips } from "../lib/chips";
     import { computeFamilyPlan, familyCardHtml, parseCombo, withCompanionToggled } from "../lib/family";
     import type { FamilyPlace, PlanState } from "../lib/family";
+    import { comboListHtml, comboSummaryText, comboWarnings } from "../lib/comboWarnings";
+    import type { ListFilter } from "../lib/comboWarnings";
     import {
       addRecentPlace,
       clearList,
@@ -434,6 +463,7 @@ const clientData = {
       state.companions = ["wheelchair"];
       state.plan = { rental: "site", weather: "rain", dogOff: false };
       state.slug = DATA.defaultSlug.wheelchair;
+      listFilter = "all";
       closeSearchList();
       if (searchEl) searchEl.value = DATA.places[state.slug].name;
       safeRender();
@@ -443,9 +473,38 @@ const clientData = {
       try {
         renderTicket();
         renderFamily();
+        renderComboList();
       } catch (err) {
         console.error(err);
         showAppError("정보를 표시하지 못했어요. 페이지를 새로고침하거나 다른 여행지를 골라 주세요.");
+      }
+    }
+
+    // ── v1.6 조합 우선 경고(자료 충돌 · 이용 제한 · 추가 확인만) 요약 + 원클릭 필터 목록 ──
+    const FAMILY_PLACES = Object.values(DATA.places).map((p) => p.fp as FamilyPlace);
+    const PLACE_NAMES: Record<string, string> = Object.fromEntries(Object.values(DATA.places).map((p) => [p.slug, p.name]));
+    const PLACE_LOCS: Record<string, string> = Object.fromEntries(Object.values(DATA.places).map((p) => [p.slug, p.location]));
+    let listFilter: ListFilter = "all";
+    function renderComboList() {
+      const sumEl = $<HTMLElement>("[data-combo-summary]");
+      const listEl = $<HTMLUListElement>("[data-combo-places]");
+      const warnEl = $<HTMLElement>("[data-combo-warn-line]");
+      if (!listEl) return;
+      const sum = comboWarnings(FAMILY_PLACES, state.companions, PLACE_NAMES);
+      if (sumEl) sumEl.textContent = comboSummaryText(sum);
+      if (warnEl) warnEl.textContent = `공개 ${sum.total}곳 중 자료 충돌 ${sum.conflict}곳 · 이용 제한 ${sum.limit}곳 · 추가 확인만 ${sum.checkOnly}곳`;
+      const counts: Record<string, number> = { all: sum.total, conflict: sum.conflict, limit: sum.limit };
+      document.querySelectorAll<HTMLButtonElement>("[data-list-filter]").forEach((b) => {
+        const key = b.dataset.listFilter || "all";
+        b.setAttribute("aria-pressed", key === listFilter ? "true" : "false");
+        const c = b.querySelector<HTMLElement>("[data-filter-count]");
+        if (c && key in counts) c.textContent = String(counts[key]);
+      });
+      listEl.innerHTML = comboListHtml(sum, listFilter, state.slug, PLACE_LOCS);
+      const live = $<HTMLElement>("[data-combo-live]");
+      if (live) {
+        const n = listFilter === "conflict" ? sum.conflict : listFilter === "limit" ? sum.limit : sum.total;
+        live.textContent = listFilter === "conflict" ? `충돌 있는 곳만 ${n}곳을 보여드려요.` : listFilter === "limit" ? `제한 있는 곳만 ${n}곳을 보여드려요.` : `전체 ${n}곳을 보여드려요.`;
       }
     }
 
@@ -757,6 +816,15 @@ const clientData = {
       }
       const saveBtn = t.closest("[data-save-place]");
       if (saveBtn) { toggleSave(state.slug); return; }
+      const filterBtn = t.closest("[data-list-filter]") as HTMLButtonElement | null;
+      if (filterBtn) {
+        const f = filterBtn.dataset.listFilter;
+        listFilter = f === "conflict" ? "conflict" : f === "limit" ? "limit" : "all";
+        renderComboList();
+        return;
+      }
+      const pickBtn = t.closest("[data-select-place]") as HTMLElement | null;
+      if (pickBtn && pickBtn.dataset.selectPlace) { selectPlace(pickBtn.dataset.selectPlace); return; }
       const keepSlugBtn = t.closest("[data-keep-slug]") as HTMLElement | null;
       if (keepSlugBtn && keepSlugBtn.dataset.keepSlug) { selectPlace(keepSlugBtn.dataset.keepSlug); return; }
       const resetSearchBtn = t.closest("[data-reset-search]");

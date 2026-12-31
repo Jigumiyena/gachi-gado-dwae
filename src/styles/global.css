@@ -870,3 +870,58 @@ h2.conflict__title { border-top: 0; padding-top: 0; }
   .fam-where { font-size: 0.88rem; }
   .plan-opt { min-height: 40px; padding: 4px 10px; font-size: 0.86rem; }
 }
+
+/* ── v1.6 (2026-12-31) 추가 계산: 조합 우선 경고 배지·필터 · 행동 변화 집계 · 토글 실효 분포 · 구역별 O/X 표 ── */
+.combo-warn-line { margin: 6px 0 0; font-weight: 650; line-height: 1.5; }
+.combo-warn-line a { font-weight: 750; }
+.combo-list { margin: 22px 0 8px; padding: 14px 14px 10px; border: 1.5px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+.combo-list h2 { margin: 0 0 4px; border-top: 0; padding-top: 0; font-size: 1.12rem; }
+.combo-list__summary { margin: 0 0 8px; font-size: 0.95rem; font-weight: 650; line-height: 1.5; word-break: keep-all; }
+.combo-filter { display: flex; flex-wrap: wrap; gap: 6px; }
+.filter-btn { flex: 1 1 auto; min-height: 44px; padding: 6px 12px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font: inherit; font-size: 0.86rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.filter-btn[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; }
+.filter-btn span { font-variant-numeric: tabular-nums; }
+.combo-list__note { margin: 8px 0; }
+.combo-places { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+@media (min-width: 640px) { .combo-places { grid-template-columns: 1fr 1fr; } }
+.combo-place { margin: 0; }
+.combo-place__btn { display: flex; align-items: center; gap: 6px; width: 100%; min-height: 44px; padding: 6px 10px; border: 1px solid var(--line-soft); border-left: 4px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); font: inherit; font-size: 0.9rem; text-align: left; cursor: pointer; }
+.combo-place__btn:hover, .combo-place__btn[aria-current="true"] { border-color: var(--green); background: var(--green-soft); }
+.combo-place--conflict .combo-place__btn { border-left-color: var(--amber); }
+.combo-place--limit .combo-place__btn { border-left-color: var(--danger); }
+.combo-place--check .combo-place__btn { border-left-color: var(--line); }
+.combo-place--ok .combo-place__btn { border-left-color: var(--green); }
+.combo-place__name { font-weight: 700; flex: 1 1 auto; min-width: 0; }
+.combo-place__loc { font-size: 0.78rem; color: var(--muted); white-space: nowrap; }
+.combo-place__badge { flex: 0 0 auto; font-size: 0.75rem; font-weight: 750; padding: 1px 8px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
+.combo-place__badge--conflict { color: var(--amber); }
+.combo-place__badge--limit { color: var(--danger); }
+.combo-place__badge--check { color: var(--muted); }
+.combo-place__badge--ok { color: var(--green); }
+.combo-place__empty { padding: 10px 4px; color: var(--muted); font-size: 0.9rem; }
+
+.action-change__list { list-style: none; padding: 0; margin: 10px 0; display: grid; gap: 8px; }
+@media (min-width: 640px) { .action-change__list { grid-template-columns: repeat(3, 1fr); } }
+.action-change__item { margin: 0; padding: 10px 12px; border: 1px solid var(--line-soft); border-left: 4px solid var(--green); border-radius: 10px; background: var(--paper); }
+.action-change__item h3 { font-size: 0.95rem; font-weight: 750; margin: 0 0 4px; }
+.action-change__num { font-size: 1.7rem; font-weight: 800; line-height: 1.1; margin: 0; color: var(--green); font-variant-numeric: tabular-nums; }
+.action-change__num span { font-size: 1rem; font-weight: 700; color: var(--muted); }
+.toggle-fx { margin: 8px 0; display: grid; gap: 6px; }
+.zone-guide { margin: 12px 0 4px; }
+.zone-guide h3 { font-size: 1rem; margin: 0 0 4px; }
+.zone-guide__scope { display: inline-block; margin-left: 4px; padding: 1px 9px; border-radius: 999px; border: 1px solid var(--amber); color: var(--amber); font-size: 0.76rem; font-weight: 750; vertical-align: middle; }
+.zone-table { table-layout: fixed; }
+.zone-table th:nth-child(1), .zone-table td:nth-child(1) { width: 30%; }
+.zone-table th:nth-child(2), .zone-table td:nth-child(2) { width: 24%; }
+.zone-table__zone { font-weight: 700; }
+.zone-flag { display: inline-block; padding: 1px 8px; border-radius: 999px; border: 1px solid currentColor; font-size: 0.78rem; font-weight: 750; white-space: nowrap; }
+.zone-flag--yes { color: var(--green); }
+.zone-flag--conditional { color: var(--amber); }
+.zone-flag--no { color: var(--danger); }
+
+@media (max-width: 480px) {
+  .combo-list { padding: 12px 11px 8px; }
+  .combo-place__btn { font-size: 0.86rem; padding: 6px 8px; }
+  .zone-table { font-size: 0.84rem; }
+  .zone-table th, .zone-table td { padding: 6px 4px; }
+}
