@@ -9,7 +9,7 @@
 | **시연 영상 (60초, YouTube 공개)** | https://youtu.be/NqBtv0tThbM |
 | **GenRank.com API v2** | `https://www.genrank.com/api/v2/` — 호출 코드 `scripts/fetch-genrank.mjs` (Node.js) · `scripts/python/grk_fetch.py` (Python) |
 | **데이터 기준** | GenRank.com 한국어 지수 **2026-12-20 측정 주 · methodology v7.2** / 한국관광공사 자료 조회일 **2026-12-26** |
-| **버전** | **v1.3** (2026-12-31) — 예선 지적 보완: GenRank API 호출 코드 노출 · README 화면 스크린샷 · 저장한 장소/최근 본 곳 · 빈 결과·오류·초기화 안내 · 측정 주 갱신 배너 |
+| **버전** | **v1.4** (2026-12-31) — 예선 심사평 보완: 디자인 시스템·모바일 390×844 레이아웃 명세(본문 텍스트) · 데이터 파이프라인 흐름도 · 안정성·오류 처리 안내 · 주간 자동 갱신 GitHub Actions |
 
 ![홈 화면 — 데스크톱 1440×900](docs/screenshots/home-1440x900.png)
 
@@ -62,6 +62,158 @@ GENRANK_API_KEY=... node scripts/fetch-genrank.mjs entities/gyeongbokgung "entit
 - **새 주 측정 데이터 갱신일 · 재확인 안내 배너**: 홈과 장소 페이지에 `측정 주 12월 20일 · 한국어 지수 v7.2 · 자료 조회일 2026-12-26 · 다음 재확인 예정일` 을 표시하고, 측정 주가 7일을 넘기면 “오늘까지 11일 지나 새 측정 주가 아직 반영되지 않았어요” 안내로 바뀝니다(`src/lib/weekNotice.ts`). GenRank.com 새 측정 결과·`갱신 상태`·`갱신 규칙` 링크 포함.
 - **README 최상단**: 라이브·저장소·시연 영상 URL, 실제 화면 스크린샷 5장, GenRank API v2 호출 코드와 엔드포인트를 첫 화면에 배치.
 
+### 이번 보완(v1.4, 2026-12-31) — 예선 심사평 4곳을 본문 텍스트로 보완
+
+- **디자인 시스템 & 모바일 390×844 명세 (§0-1)**: `src/styles/global.css` 의 실제 HEX 색상 토큰 12개, 글꼴 스택·크기, 여백·카드(승차권) 구조, `docs/screenshot-report.json` 실측 좌표를 표로 적었습니다. 이미지가 보이지 않는 텍스트 심사에서도 확인할 수 있게 했습니다.
+- **데이터 파이프라인 흐름도 (§0-2)**: GenRank API v2 응답 → `data/raw` → `match_places.py` · `build_data.py` → `data/release/*.json` → `src/lib/data.ts` → 페이지 → GitHub Pages 까지의 ASCII 흐름과, 대표 10곳 온라인 대조에서 나온 실제 차이 3줄 요약.
+- **안정성·오류 처리 (§0-3)**: 정적 HTML(런타임 API 호출 0)이라 느린 응답·API 오류가 생길 지점이 없다는 구조, 수집 단계의 429/5xx/타임아웃 처리, 화면의 빈 결과·오류·저장 차단·복사 실패 안내.
+- **주간 자동 갱신 GitHub Actions (§0-4)**: `.github/workflows/refresh-genrank.yml` + `scripts/weekly-refresh.mjs` — 매주 월요일 `GET /api/v2/runs?language=ko` 로 새 측정 주를 확인하고, 새 주가 있으면 `data/refresh-status.json` 갱신 + 검토 이슈 생성. `secrets.GENRANK_API_KEY` 가 없으면 건너뛰고 성공(exit 0)으로 끝납니다.
+
+---
+
+## 0-1. 디자인 시스템 & 모바일(390×844) 레이아웃 명세
+
+이미지 없이 README 본문(텍스트)만으로도 화면의 색·글꼴·여백·배치를 확인할 수 있게, `src/styles/global.css` 의 실제 값과 `docs/screenshot-report.json` 실측값을 그대로 적습니다.
+
+### 색상 토큰 — `src/styles/global.css` `:root` (12개, 전부 저채도 종이·먹·녹색 계열)
+
+| 토큰 | HEX (실제 값) | 화면에서 쓰는 곳 |
+| --- | --- | --- |
+| `--paper` | `#fffcf4` | 페이지·승차권 바탕(따뜻한 종이색 — 순백 아님) |
+| `--paper-inner` | `#f2ebdd` | 「출발 전 한마디」 문의 문장 박스, 조건 칩·추가 확인 필요 배지 배경, 측정 주 배너 배경 |
+| `--ink` | `#202820` | 본문 글자(먹색 — 순검정 아님) |
+| `--green` | `#155742` | 링크, `자료 확인` 배지, 기본 버튼(`출발 전 한마디 복사`)·선택된 동행 버튼, 포커스 강조 |
+| `--green-soft` | `#e6efe9` | `자료 확인` 배지 배경, 저장 칩 hover·저장됨 상태 |
+| `--amber` | `#804515` | `조건 확인` 배지, 재확인(stale) 배너, `:focus-visible` 3px 외곽선 |
+| `--amber-soft` | `#f6ead9` | `조건 확인` 배지 배경, 재확인 배너 배경 |
+| `--muted` | `#535b56` | 보조 글자(위치·메타·섹션 제목·출처) |
+| `--danger` | `#893c32` | `이용 제한` 배지, 화면 오류 안내(`role="alert"`) 왼쪽 4px 선 |
+| `--danger-soft` | `#f3e2dd` | `이용 제한` 배지 배경, 오류 안내 배경 |
+| `--line` | `#69736c` | 승차권 1.5px 실선 테두리, 점선 절취선, 입력·보조 버튼 테두리 |
+| `--line-soft` | `#cfc8b8` | 구분선·보조 테두리, 측정 주 배너·안내 상자 테두리 |
+
+**흔한 AI 템플릿을 쓰지 않은 이유(코드로 확인):** CSS 전체에 `linear-gradient`·`radial-gradient` 가 **0건**(`gradient(` 문자열 0), `transition`/`animation` 이 **0건**(`prefers-reduced-motion: reduce` 에서만 해제), `box-shadow` 는 **2건**뿐입니다 — 승차권 밑 1px 종이 그림자 `rgba(32,40,32,0.06)` 와 모바일 고정 바 `rgba(32,40,32,0.08)`. 보라·네온·글로우·유리(blur) 효과는 쓰지 않습니다. 색은 의미(자료 확인=녹색, 조건 확인=호박색, 이용 제한=벽돌색, 추가 확인 필요=회색)에만 쓰고, 배지는 **색 + 아이콘 + 글자**를 함께 표기합니다(색만으로 구분하지 않음).
+
+### 글꼴 — `system-ui` 스택, 웹폰트 다운로드 0
+
+| 항목 | 실제 값 |
+| --- | --- |
+| 글꼴 스택 | `system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif` (페이지 본문) |
+| 웹폰트 파일 | 0개 — 페이지에서 글꼴 다운로드 없음. OG 이미지(`public/og/*.png` 60장)만 Noto Sans CJK KR(OFL)로 글자를 그림 |
+| 기본 크기·행간 | `100%`(16px) · `line-height: 1.65` · `overflow-wrap: anywhere`, 제목은 `word-break: keep-all`(한국어 어절 줄바꿈) |
+| h1 | `clamp(1.625rem, 7.7vw, 2.4rem)` · 750 · 자간 −0.035em / ≤480px `1.45rem` / ≥900px `2.15rem` |
+| h2 · h3 | h2 `1.35rem` 700 · h3 `1.08rem` 700 |
+| 장소명 `.ticket__place` | `1.625rem` · 700 |
+| 판정 헤드라인 `.headline` | `1.25rem` · 650 (홈 승차권 `0.98rem`) |
+| 「출발 전 한마디」 문의 `.inquiry-text` | `1rem` (홈 `0.95rem`, `--paper-inner` 상자에 큰따옴표 장식) |
+| 섹션 제목 `.ticket__section-title` | `0.875rem` · 700 · `--muted` (홈 `0.78rem`) |
+| 조건 칩 `.chip` · 배지 `.badge` | 칩 `0.85rem`/`2px 10px`/radius 999px · 배지 `1rem` 700/`4px 12px` |
+| 기본 버튼 `.primary` | `1.0625rem` 700 · `min-height: 52px` (모바일 고정 바 `48px`) · radius 10px |
+| 동행 버튼 `.companion-btn` | `1rem` 650 · `min-height: 60px` (≤480px 52px, ≥900px 48px 가로 배치) |
+| 작은 글자 `small` | `0.875rem` · `--muted` |
+
+### 여백·카드(승차권) 구조
+
+| 요소 | 실제 값 (CSS) |
+| --- | --- |
+| 본문 폭 | `width: min(100% - 40px, 720px)` 가운데 정렬 → **390px 화면에서 콘텐츠 폭 350px**, 좌우 여백 20px |
+| 본문 세로 여백 | `padding-block: 16px 48px` (≤480px `8px 104px` — 아래 고정 바 높이만큼 확보) |
+| 헤더 | 같은 폭, `min-height: 48px`(≤480px 44px), `--line-soft` 1px 밑선 |
+| 승차권 `.ticket` | `border: 1.5px solid var(--line)` · `border-radius: 16px` · `padding: 20px` (홈 `14px 16px`, ≤480px `12px 14px`) · `box-shadow: 0 1px 0 rgba(32,40,32,0.06)` |
+| 절취선 `.perforation` | `border-top: 1.5px dashed var(--line)` · `margin-block: 18px` (홈 8px) — 승차권 은유 |
+| 문의 상자 `.inquiry-text` | `--paper-inner` 배경 · radius 12px · 홈 `padding: 10px 14px` |
+| 원문 토글 `.cond-details summary` | `min-height: 36px`(모바일 32px) · 「이용 조건 N개 자세히 보기」 |
+| 둥근 칩·배지 | `border-radius: 999px` (알약형) |
+| 터치 영역 | 버튼·동행·탭·검색 결과·소스 링크 `min-height: 44px` 이상 (문단 속 인라인 링크는 WCAG 2.5.8 인라인 예외) |
+| 포커스 | `:focus-visible { outline: 3px solid var(--amber); outline-offset: 4px }` · 본문 바로가기 링크(`.skip-link`) |
+| 기본 간격 | `--gap: 16px`, 동행 버튼 사이 8px, 승차권 안 목록 8px |
+
+### 반응형 분기점과 390×844 실측 (`docs/screenshot-report.json`, checkedAt 2026-12-31T01:23:47Z)
+
+- 분기점: `≤359px`(초소형 압축) · `≤480px`(390 첫 화면 압축: h1 1.45rem, 승차권 12×14px) · `≤640px`(헤더 보조 메뉴 숨김) · `≤899px`(하단 고정 복사 바, 인라인 복사 버튼 숨김) · `≥900px`(데스크톱: 인라인 복사 버튼, 고정 바 없음)
+- 고정 바 `.quick-copy`: `position: fixed; bottom: 0; padding: 8px 16px calc(8px + env(safe-area-inset-bottom))`, 배경 `rgba(255,252,244,0.97)`, 위쪽 1px `--line-soft`, `html.js` 가 있을 때만(JavaScript 없으면 고정 바 없이 동행별 목록 링크). 문의 원문이 화면에 안 보이면 **`출발 전 한마디 보기`**(1탭 스크롤) → 보이면 **`출발 전 한마디 복사`**.
+
+| 390×844 화면 | 승차권 top | 첫 화면에 보이는 것 (y 좌표, px) | 첫 화면 가시 한계 | 하단 고정 바 버튼 |
+| --- | --- | --- | --- | --- |
+| 기본 홈 — 롯데리조트 속초 · 휠체어 | 403 | 문의 원문 **bottom 748** (748 < 779 → 잘리지 않고 완전 노출) | **779** | `출발 전 한마디 복사` · 788~836 (높이 48) |
+| 서울식물원 · 반려견 | 426 | 제한 문장 bottom **645**(무생략) → 칩 5개 bottom **700·729** → `이용 조건 5개 자세히 보기` bottom **765** → 문의 원문 top 803(첫 화면 아래) | 779 | `출발 전 한마디 보기` · 788~836 |
+
+- 첫 화면 가시 한계 779px = 고정 바 위 영역. 문의 원문이 그 안에 들어오면(`inquiry bottom 748 < 779`) 버튼이 바로 「복사」, 803처럼 넘으면 「보기」로 시작합니다(1탭 → 문의가 화면 가운데로 스크롤 → 버튼이 「복사」로 전환).
+- 같은 검증에서: 공개 59페이지를 390px 폭으로 순회해 **가로 넘침 0px · 콘솔 오류 0건**, 홈 90조합(30곳×3동행) 불일치 **0건**, 폭 320~1440 7개와 글씨 200%에서 가로 넘침 0px (`docs/mobile-audit.md`, `docs/screenshot-report.json`).
+
+## 0-2. 데이터 파이프라인 — GenRank API 응답이 화면 자료가 되기까지
+
+```text
+[GenRank.com API v2]  GET https://www.genrank.com/api/v2/
+   runs?language=ko · categories?language=ko&q=여행 · categories/{key}/questions · questions/results?language=ko&slugs={13} · entities/{slug}?language=ko
+        │  scripts/fetch-genrank.mjs (Node 22+ fetch, 추가 의존성 0)  ·  scripts/python/grk_fetch.py (Python)
+        ▼
+data/raw/genrank/  runs.json · questions_results_bulk.json · cat_*.json · entities/*.json      [.gitignore — 공개 저장소 제외]
+        │
+[한국관광공사 공공데이터]  apis.data.go.kr  KorWithService2(15101897 무장애) · KorPetTourService2(15135102 반려동물)
+        │  scripts/python/search_tour.py → collect_entities.py → match_places.py → fetch_details.py
+        ▼
+data/raw/tour/search/<with|pet>/<slug>.json · data/raw/tour/detail/<with|pet>/<common|detail>/<contentId>.json   [.gitignore]
+        │
+        ├─ scripts/python/match_places.py   → data/matched.json (132곳 등급 A/B/C/D) · data/candidates_filtered.json (keep 132 · 제외 24)
+        └─ scripts/python/build_data.py     → 원문 → Fact 분류(출입구 / 출입구까지 접근로 / 내부 이동 / 층간 이동) · 배지 · 조건 칩 · 문의 문장 · 발견 지표
+        ▼
+data/release/*.json   snapshot · places · questions · categories · findings      ← 공개 저장소에 커밋되는 유일한 데이터(최소 가공)
+        │  src/lib/data.ts (빌드 타임 import) · badge.ts · inquiry.ts · chips.ts · findings.ts · weekNotice.ts
+        ▼
+src/pages/*.astro   index · with/[companion] · places/[slug] · questions/[slug] · categories/[key] · findings · method · sources · status · accessibility · about · 404
+        │  astro build (SSG)  → dist/*.html 60쪽 + public/og/*.png 60장(1200×630) + sitemap.xml · robots.txt  (scripts/postbuild.mjs)
+        ▼
+GitHub Pages  https://jigumiyena.github.io/gachi-gado-dwae/     ← 브라우저 런타임 외부 API 호출 0 (데이터는 HTML 안에 인라인 JSON)
+```
+
+**숫자로 따라가는 한 줄:** 질문 13개 → AI 서비스 6곳 응답 78개 → `role=answer` 상위 1~3위 엔티티 언급 207 → 고유 156 → 제외 24 → 국내 후보 **132곳** → 자동 매칭 A **30곳 공개** → 한국관광공사 자료 대조(무장애 29곳 · 유모차 19곳 · 반려동물 7곳) → 대표 10곳은 온라인 자료로 사람 검수.
+
+**대표 10곳 온라인 대조(2026-12-30)에서 실제로 나온 차이 — 3줄 요약**
+
+1. **3곳 일치 · 7곳 차이·보완** — 경복궁·서울식물원·카멜리아힐은 공공자료와 공식 홈페이지가 일치했고, 국립현대미술관 서울·한국민속촌·레고랜드 코리아 리조트·대천해수욕장·부산 송도해수욕장·롯데리조트 속초·경기도어린이박물관은 공공자료와 공식 안내가 달라 장소 페이지 상단에 차이를 표시했습니다.
+2. **공공자료에 없던 반려동물 불가 안내** — 한국민속촌 공식 “반려동물 입장 불가(안내견 제외)”, 롯데리조트 속초 공식 “반려동물 동반 입실 불가”, 대천해수욕장 펫비치는 2026년 7/24~8/9(17일)·갈매기광장 앞 80m만 운영.
+3. **대여·주차 수치가 공공자료와 다름** — 국립현대미술관 서울 휠체어 수동 5·전동 2대 vs 공식 2·1대, 장애인 주차 15면 vs 14면 / 경기도어린이박물관은 공공자료에 휠체어 2대·유모차 25대 대여가 있으나 공식 FAQ 는 “유모차와 휠체어는 대여하지 않습니다” / 롯데리조트 속초는 공공자료 “확인 필요”였지만 공식은 유모차·휠체어 무료 대여(현장 선착순).
+
+## 0-3. 안정성 · 오류 처리 — 느린 응답·API 오류가 생길 지점을 없앤 구조
+
+- **브라우저 런타임 외부 API 호출 0 (정적 HTML)**: 60쪽 모두 Astro SSG 로 빌드된 HTML 이고, 첫 화면에 필요한 데이터(공개 30곳·동행별 판정·문의 문장)는 HTML 안의 인라인 JSON(`places-data` · `place-data` · `application/ld+json`)에 들어 있습니다. 그래서 “API가 느리다 / 응답이 없다”로 화면이 비는 경우가 없고, 서버·로그인·결제도 없습니다. 화면이 서버 응답을 기다리는 단계가 없습니다(즉시 표시).
+- **수집 단계 오류 처리 — `scripts/fetch-genrank.mjs` `requestGenRank()`** (`scripts/python/grk_fetch.py` 도 같은 규칙)
+
+| 상황 | 처리 (오류 코드 · 메시지) |
+| --- | --- |
+| 키 없음 | `GENRANK_API_KEY_MISSING` — 요청 없이 즉시 중단(CLI exit 3), 키 값은 어디에도 출력하지 않음 |
+| 20초 무응답 | `AbortSignal.timeout(20000)` → `GENRANK_TIMEOUT: 20000ms 안에 응답이 오지 않았습니다` |
+| 호출 한도(HTTP 429) | `GENRANK_RATE_LIMITED: HTTP 429 — 분당/일일 호출 한도를 넘었습니다 (retry-after=…). 잠시 뒤 다시 실행하세요.` |
+| 그 밖의 4xx·5xx | `GENRANK_HTTP_ERROR: HTTP <status>` |
+| 네트워크 실패 | `GENRANK_NETWORK_ERROR: GenRank.com 에 연결하지 못했습니다` |
+| 성공 | HTTP 상태와 `x-quota-remaining` 등 안전한 헤더만 기록 (`*headers.json`) |
+
+- **실패해도 배포되지 않음**: `.github/workflows/deploy.yml` 은 `npm test` → `npm run build` → `npm run validate` 를 모두 통과해야 GitHub Pages 에 배포합니다. 수집이 실패해 새 데이터가 비어도 사이트는 저장소에 커밋된 `data/release/*.json` 으로 그대로 빌드되고, `npm run validate` 가 링크·필수 문구·분모·금지 문구를 검사해 통과하지 못하면 배포가 멈춥니다(이전 배포 유지).
+- **화면(클라이언트) 오류 처리**:
+
+| 상황 | 화면이 하는 일 |
+| --- | --- |
+| 검색 결과 0곳 | `‘검색어’ 검색 결과가 없어요. 다른 이름이나 지역으로 찾아보세요.` + `검색어 지우고 전체 30곳 보기` · `{동행} 안내가 있는 여행지 목록 보기` 버튼, `aria-live` 로 `검색 결과가 없어요` 안내 |
+| 화면을 그리다 실패 | 상단 오류 안내 `role="alert"` — `정보를 표시하지 못했어요. 페이지를 새로고침하거나 다른 여행지를 골라 주세요.`(누르면 닫힘) · `동행 · 검색 처음 상태로` 버튼으로 기본 화면(휠체어 · 롯데리조트 속초) 복귀 |
+| 저장(localStorage) 차단 — 시크릿 모드 등 | 저장 없이 모든 기능 그대로 동작 + `이 브라우저에서는 저장이 제한돼요(시크릿 모드 등). 저장 없이도 모든 기능을 그대로 쓸 수 있어요.` |
+| 복사(clipboard) 차단 | 문의 원문 `<details>` 자동 펼침 + `자동 복사가 되지 않았어요. 아래 문장을 길게 눌러 복사해 주세요.` |
+| 그 동행의 자료 없음 | `이번 자료에서는 이 장소의 반려견 동반 조건을 확인하지 못했어요. 이용이 제한된다는 뜻은 아니에요.` + 다른 여행지 N곳 보기 버튼 |
+| JavaScript 없음 | 고정 바·인라인 숨김 미적용, `<noscript>` 동행별 목록 링크 제공 |
+| 새 측정 주 미반영 | 측정 주가 7일을 넘기면 배너가 `새 측정 주가 아직 반영되지 않았어요`(호박색 stale)로 바뀌고 GenRank.com 새 측정 결과·갱신 상태 링크 안내 (`src/lib/weekNotice.ts`) |
+| 데이터가 모르는 값 | `확인하지 못했어요`로 표시하고 추정하지 않음(오류를 숨기지 않음) |
+
+## 0-4. 주간 자동 갱신 — GitHub Actions `.github/workflows/refresh-genrank.yml`
+
+- **언제**: 매주 **월요일 07:17 KST**(cron `17 22 * * 0`, UTC 일요일 22:17)와 **12:17 KST**(cron `17 3 * * 1`, 재확인) + 수동 실행 `workflow_dispatch`.
+- **무엇을**: `node scripts/weekly-refresh.mjs` 가 `GET https://www.genrank.com/api/v2/runs?language=ko` 를 호출해 완료(`status=completed`)된 가장 최근 측정 주를 고르고(같은 주 실행이 여럿이면 완료 질문이 많은 쪽), `data/release/snapshot.json` 의 `weekStart`·`methodologyVersion` 과 비교합니다.
+- **키**: `secrets.GENRANK_API_KEY` 로만 주입합니다(워크플로·코드에 키 값 0건). **시크릿이 없으면** `Check GENRANK_API_KEY secret` 단계가 `present=false` 를 남기고 나머지 단계는 모두 건너뛰어 **성공(exit 0)으로 끝납니다** — 아무 요청도 하지 않습니다.
+- **새 측정 주가 없으면**: `data/refresh-status.json` 도 바뀌지 않아 커밋하지 않습니다.
+- **새 측정 주가 있으면**: ① `data/refresh-status.json` 에 `latestCompletedWeek · methodology · newWeekAvailable · methodologyChanged · status` 를 기록하고 값이 바뀐 경우에만 커밋(`chore(refresh): 주간 GenRank 확인 — …`) ② 검토 이슈를 하나 엽니다(`새 GenRank 측정 주 YYYY-MM-DD 감지 — 자료 갱신 후보 검토`; 같은 주 이슈가 이미 열려 있으면 생략).
+- **화면 데이터(`data/release/*.json`)는 자동으로 덮어쓰지 않습니다** — 새 주는 `npm test` · `npm run validate` 를 통과하고 사람 검수까지 마친 뒤에만 반영합니다(방법론 버전이 바뀐 주는 해석 검토 먼저).
+- **현재 기록** (`data/refresh-status.json`, 2026-12-31 확인): 사이트 반영 `2026-12-20 · v7.2` / API 최신 완료 `2026-12-27 · v7.3 · 완료 질문 2,939` → `status: new_week_available`, `methodologyChanged: true` (검토 대상으로 남김).
+- 수동 실행: `npm run refresh:check` (= `node scripts/weekly-refresh.mjs`, `--dry-run` 이면 파일을 쓰지 않고 확인만) · GitHub Actions 탭에서 “Weekly GenRank refresh check” → Run workflow.
+
 ## 데이터 처리 원칙
 
 - 개별 AI 응답의 추천 대상과 등장 순서를 사용합니다.
@@ -99,11 +251,11 @@ GENRANK_API_KEY=... node scripts/fetch-genrank.mjs entities/gyeongbokgung "entit
 | 발견 ⑤ AI 추천 문맥 ↔ 반려견 동반 조건 (v1.1.1 신규) | **1 / 1** — ‘비 오는 날 실내 명소’ 공개 5곳 중 반려견 자료 확인 1곳(서울식물원) = 실내·온실주제원 동반 제한 |
 | 정적 페이지 | **60개** (홈 1 · 동행 3 · 장소 30 · 질문 13 · 카테고리 6 · 안내 6 · 404 1) |
 | OG 이미지 | 60장 (1200×630 PNG, 글자·벡터만) |
-| 단위 테스트 | **184 passed** (Vitest 12 files) — `badge 23 · inquiry 19 · data 7 · v11 24 · v111 22 · v12 24 · v121 24 · p07 6 · v13 11 · snapshot-v72 5 · ics 8 · match 11` |
+| 단위 테스트 | **204 passed** (Vitest 13 files) — `badge 23 · inquiry 19 · data 7 · v11 24 · v111 22 · v12 24 · v121 24 · p07 6 · v13 11 · v14 20 · snapshot-v72 5 · ics 8 · match 11` |
 | 빌드 검증 `npm run validate` | 오류 0 · 금지 문구 0 · 근거 없는 문의 0 · 전제 오류 0 · 제한 생략 0 · 조건 생략 0 · 분모 불일치 0 · 깨진 내부 링크 0 · 깨진 외부 URL 0 (루트·하위 경로 `BASE_PATH` 양쪽) |
 | 브라우저 검증 | Playwright 59페이지 390px 순회 콘솔 오류 0 · 가로 넘침 0px · **홈 90조합(30곳×3동행) 불일치 0건** · 무리로드 전환 55회 + **복합 전환 순서(호텔→식물원→해변→호텔)** · **ICS 고유 UID 90/90** · 여행지 검색 키보드·클릭 선택 · `#evidence-pet` 직행 · 복사 실패 대체 동선 · 질문·카테고리 `?with=` 유지 확인 |
 | 모바일 7개 폭 | 320~1440 가로 넘침 0px · 글씨 200% 넘침 0px · 콘솔 오류 0 (`docs/mobile-audit.md`: 주 버튼(복사)이 **모든 폭에서 첫 화면 완전 노출** — 모바일은 하단 고정 바, 데스크톱은 인라인) |
-| 390×844 첫 화면 가독성 실측 | 기본 홈: 문의 원문 611~726px · 복사 버튼 788~836px / 서울식물원·반려견: 제한 598~623px(무생략) · 칩 5개 652~712px · `자세히 보기` 716~752px · 복사 버튼 788~836px (`docs/screenshot-report.json`) |
+| 390×844 첫 화면 가독성 실측 | 기본 홈: 승차권 top 403 · 문의 원문 bottom **748** < 첫 화면 한계 **779**(완전 노출) · 복사 버튼(고정 바) 788~836px(높이 48) / 서울식물원·반려견: 승차권 top 426 · 제한 bottom **645**(무생략) · 칩 5개 bottom **700·729** · `이용 조건 5개 자세히 보기` bottom **765** · 문의 원문 top 803(아래 → `보기` 1탭) (`docs/screenshot-report.json`, 2026-12-31 01:23Z · 자세히 §0-1) |
 
 ## 4. 실행 방법
 요구 런타임: Node.js ≥ 22.12 (제작 환경 24.11.0), Python 3.12 (데이터 가공·OG 스크립트).
@@ -113,9 +265,10 @@ GENRANK_API_KEY=... node scripts/fetch-genrank.mjs entities/gyeongbokgung "entit
 npm ci             # package-lock.json 기준 설치
 npm run build      # astro build → postbuild(sitemap.xml · robots.txt)
 npm run preview    # http://localhost:4321
-npm test           # vitest run (184 tests)
+npm test           # vitest run (204 tests)
 npm run validate   # dist 메타·OG·링크·sitemap·금지 문구·문의·분모 검사
 npm run check      # test + build + validate
+npm run refresh:check  # 주간 갱신 확인 (GENRANK_API_KEY 가 없으면 SKIP·exit 0, --dry-run 이면 파일 안 씀)
 ```
 
 하위 경로(GitHub Pages 프로젝트 저장소)로 배포할 때:
@@ -152,19 +305,21 @@ work/genrank-together/
 │   ├── release/        공개용 최소 가공 JSON (snapshot · places · questions · categories · findings)
 │   ├── review/         [.gitignore] approved(A) · queue(B/C/D) · rejected(제외 24) — 검수 내부 자료
 │   ├── matched.json    매칭 판정 기록 (132곳) · candidates_filtered.json (keep 132 · excluded 24)
+│   ├── refresh-status.json  주간 자동 갱신 확인 기록 (latestCompletedWeek · methodology · status) — 워크플로가 갱신
 │   └── raw/            [.gitignore] 실제 API 원본 응답 (커밋 금지, ZIP 제외)
 ├── scripts/
 │   ├── fetch-genrank.mjs  GenRank.com API v2 호출 (Node 22+ fetch) — runs · categories · questions/results · entities
+│   ├── weekly-refresh.mjs 주간 자동 갱신 확인 — GET /runs?language=ko → data/refresh-status.json (키 없으면 SKIP·exit 0)
 │   ├── python/         grk_fetch · search_tour · collect_entities · match_places · fetch_details · build_data · og_images
 │   ├── postbuild.mjs · validate.mjs · screenshot.mjs · audit-mobile.mjs
-├── .github/workflows/  deploy.yml — GitHub Pages 배포 (test → build → validate → deploy)
+├── .github/workflows/  deploy.yml — GitHub Pages 배포 (test → build → validate → deploy) · refresh-genrank.yml — 주간 자동 갱신 확인 (월요일 cron + workflow_dispatch)
 ├── src/
 │   ├── lib/            types · badge · inquiry · ics · links · format · match · findings · data · homepage · chips · safeJson · localStore · weekNotice
 │   ├── components/     Icon · Badge · PlaceTicket · SourceBlock · WeekBanner
 │   ├── layouts/Base.astro
 │   ├── pages/          index · with/[companion] · places/[slug] · questions/[slug] · categories/[key] · findings · method · sources · accessibility · status · about · 404
 │   └── styles/global.css
-├── tests/              badge · inquiry · ics · match · data · snapshot-v72 · v11 · v111 · v12 · v121 · p07 · v13 (184 tests)
+├── tests/              badge · inquiry · ics · match · data · snapshot-v72 · v11 · v111 · v12 · v121 · p07 · v13 · v14 (204 tests)
 ├── public/og/          60 OG PNG · favicon.svg
 ├── docs/               data-method · api-usage · rights · ai-usage · mobile-audit · release-checklist · screenshot-report.json
 └── review/             [.gitignore] ChatGPT 검수용 요약 패키지 (v1.0 · v1.1 · v1.1.1 · v1.2 · v1.2.1 변경 명세) — 공개 저장소 제외, 로컬 유지
@@ -180,6 +335,7 @@ work/genrank-together/
 6. `scripts/python/build_data.py` — 원문→Fact 분류(출입구/접근로/내부 이동/층간 이동 분리), 배지, 문의 문장, 발견 지표, 질문별 제외 상태 → `data/release/*.json`, `data/review/*.json`. `data/raw` 만 있으면 네트워크 없이 재실행됩니다.
 7. `scripts/python/og_images.py` — OG 이미지 60장.
 8. `npm run check` — 테스트·빌드·검증.
+9. `npm run refresh:check` — 주간 갱신 확인: `GET /runs?language=ko` → `data/refresh-status.json` (새 측정 주가 있으면 이슈로 검토, 화면 데이터는 검증 뒤에만 반영).
 
 자세한 규칙·한계는 `docs/data-method.md`, API 호출 수는 `docs/api-usage.md`.
 
@@ -232,6 +388,7 @@ work/genrank-together/
 - 홈페이지 필드는 `http(s)://` URL 만 남기고, 그 외 설명·SNS·기관명이 섞인 문자열은 버립니다(낙산공원 → 링크 없음, 하이커 그라운드 → `http://hikr.visitkorea.or.kr/`, 안목해변 → `https://visitgangneung.net/`). 공개 30곳 중 **22곳 주소 있음 / 8곳 없음**. `homepageVerified`는 “열 수 있는 URL 형식이 추출됐다”는 뜻일 뿐이며 화면에는 “공공자료에 등록된 홈페이지”라고만 씁니다. 없으면 시설에 홈페이지가 없다고 단정하지 않고 지도 검색으로 안내합니다.
 - 빌드 산출물·소스에 64자리 hex 인증키 문자열이 없는지 스캔 완료(0건).
 - 2026-12-30 P0-7: 공개 push 전 후보 파일 전체 grep으로 API 키·Authorization 값 0건 확인, `data/raw/`·`data/review/`·`review/`·`preview/`·`__pycache__` 는 `.gitignore` 로 제외.
+- 2026-12-31 v1.4: 오류 처리 상세(수집 단계 오류 코드 · 화면의 빈 결과/오류/저장 차단 안내)는 §0-3. 주간 자동 갱신 워크플로는 `secrets.GENRANK_API_KEY` 가 없으면 skip(exit 0), 키 값은 워크플로·스크립트에 없음(§0-4).
 
 ## 9. 라이선스·출처
 - 시설 정보: 한국관광공사 무장애 여행 정보(15101897) · 반려동물 동반여행 서비스(15135102), 공공데이터포털 이용허락범위 제한 없음 (사진 미사용).
@@ -239,6 +396,6 @@ work/genrank-together/
 - 자세한 내용: `docs/rights.md`.
 
 ## 10. 아직 하지 않은 것
-- 자동 갱신 Actions — 새 측정 주 수집은 아직 수동(스크립트 실행)이며, 측정 주가 7일을 넘기면 화면 배너로 재확인을 안내합니다.
+- 자동 갱신 Actions(v1.4, `.github/workflows/refresh-genrank.yml`)는 새 측정 주를 **확인 · 기록(`data/refresh-status.json`) · 검토 이슈 생성**까지 자동입니다. 화면 데이터 반영은 테스트·검증·사람 검수 뒤에 수동으로 합니다 — 2026-12-27 주(methodology 7.3)는 `new_week_available` 로 감지됐고 아직 반영 전(검토 대상)입니다.
 - 사람 검수(온라인 자료 대조) 나머지 20곳 · B/C 등급 검토 · 애견 숙소 9개 별칭 재검색 · v7.3 스냅샷.
 - 갤럭시 Z 폴드5 실기기 확인, axe 자동 접근성 감사.

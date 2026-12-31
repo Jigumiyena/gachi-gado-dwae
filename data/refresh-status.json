@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "source": "GenRank.com API v2 GET https://www.genrank.com/api/v2/runs?language=ko",
+  "checkedAt": "2026-12-31T01:41:38.686Z",
+  "snapshotWeek": "2026-12-20",
+  "snapshotMethodologyVersion": "7.2",
+  "latestCompletedWeek": "2026-12-27",
+  "latestCompletedRunId": "1bc83040-ed46-4b02-b541-5e011d9175a6",
+  "latestCompletedQuestions": 2939,
+  "latestMethodologyVersion": "7.3",
+  "newWeekAvailable": true,
+  "methodologyChanged": true,
+  "status": "new_week_available"
+}

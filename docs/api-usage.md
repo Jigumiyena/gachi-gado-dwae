@@ -71,3 +71,9 @@ SITE_ORIGIN=https://<user>.github.io BASE_PATH=/<repo> npm run build && SITE_ORI
 - 질문 일괄 수집(`GET /api/v2/questions/results?slugs=…`)으로 13문항을 한 번에 받으며, 엔티티 상세는 매칭 전에 수집한다.
 - 상세 수집(`fetch_details.py`)은 매칭(`match_places.py`) 뒤에 실행한다 — 상세 조회 대상 content id 가 매칭 결과에서 나오기 때문이다.
 - `collectedAt` 은 `data/raw` 파일의 가장 늦은 수정 시각으로 계산한다(하드코딩 없음).
+
+## 주간 자동 갱신 확인 (v1.4, 2026-12-31) — `.github/workflows/refresh-genrank.yml`
+- 매주 월요일 07:17·12:17 KST(cron 2개) + 수동 `workflow_dispatch` 로 `node scripts/weekly-refresh.mjs` 가 `GET /api/v2/runs?language=ko` **1회**만 호출합니다 (주 약 2회, 월 약 8~9회 — 30/분·1,000/일 한도와 무관한 수준).
+- 응답의 `runs[]` 에서 `status=completed` 인 가장 최근 `week_start` 를 골라 `data/release/snapshot.json` 의 `weekStart`·`methodologyVersion` 과 비교하고, `data/refresh-status.json` 에 기록합니다.
+- `secrets.GENRANK_API_KEY` 가 없으면 호출 없이 건너뛰고 성공(exit 0)으로 끝납니다. 새 측정 주가 있으면 검토 이슈를 열고, 화면 데이터(`data/release/*.json`)는 테스트·검증 뒤에만 수동으로 반영합니다.
+- 2026-12-31 첫 확인 결과: 스냅샷 `2026-12-20 · v7.2` / API 최신 완료 `2026-12-27 · v7.3 · 완료 질문 2,939` → `new_week_available` (방법론 변경 감지, 반영 보류).
