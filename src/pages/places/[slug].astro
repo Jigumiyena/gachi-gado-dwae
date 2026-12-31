@@ -26,6 +26,7 @@ import {
 } from "../../lib/format";
 import { categoryPath, placePath, questionPath, questionUrl, withBase } from "../../lib/links";
 import { jsonForScript } from "../../lib/safeJson";
+import { conflictsForPlace } from "../../lib/conflicts";
 import type { Companion, FactState } from "../../lib/types";
 
 export function getStaticPaths() {
@@ -33,6 +34,7 @@ export function getStaticPaths() {
 }
 
 const p = placeBySlug.get(Astro.params.slug as string)!;
+const conflicts = conflictsForPlace(p.slug);
 const idx = places.findIndex((x) => x.slug === p.slug);
 const prev = places[(idx - 1 + places.length) % places.length];
 const next = places[(idx + 1) % places.length];
@@ -83,6 +85,33 @@ const catOf = (slug: string) => categories.filter((c) => c.questions.includes(sl
     {p.homepageVerified && <><a href={p.homepage} target="_blank" rel="noopener" data-homepage-link>공공자료에 등록된 홈페이지 <Icon name="external" size={12} /></a> · </>}
     공공데이터 대조: <Badge badge="confirmed" label="이름과 지역이 일치해요" small />
   </p>
+
+  {conflicts.length > 0 && (
+    <section class="conflict conflict--place" aria-label="자료 충돌 — 결정 안내" data-conflict-place>
+      {conflicts.map((c, i) => (
+        <div class="conflict__case">
+          <p class="conflict__kicker">자료가 서로 다릅니다 · {c.kindLabel}</p>
+          {i === 0 ? <h2 class="conflict__title">{c.headline}</h2> : <h3 class="conflict__title">{c.headline}</h3>}
+          <p class="conflict__lead">{c.lead}</p>
+          <div class="conflict__sides">
+            <div class="conflict__side conflict__side--left">
+              <p class="conflict__side-label">{c.left.label}</p>
+              <p class="conflict__side-value">{c.left.value}</p>
+              <p class="conflict__side-date small">{c.left.date}</p>
+            </div>
+            <div class="conflict__side conflict__side--right">
+              <p class="conflict__side-label">{c.right.label}</p>
+              <p class="conflict__side-value">{c.right.value}</p>
+              <p class="conflict__side-date small">{c.right.date}</p>
+            </div>
+          </div>
+          <p class="conflict__rule"><strong>판정 규칙</strong> {c.rule}</p>
+          <p class="conflict__now"><strong>그래서 이렇게 하세요.</strong> {c.action}</p>
+        </div>
+      ))}
+      <p class="small"><a href="#online-audit">↓ 아래 ‘온라인 자료 대조’ 표에서 출처 링크와 항목별 비교를 볼 수 있어요</a></p>
+    </section>
+  )}
 
   {p.onlineAudit && (
     <div class={`audit-banner audit-banner--${p.onlineAudit.status}`} data-field="online-audit-banner" data-audit-status={p.onlineAudit.status}>

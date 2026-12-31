@@ -1,0 +1,164 @@
+---
+/**
+ * v1.5 P0-1 — 홈 첫 화면의 자료 충돌 스포트라이트.
+ * 대표 사례 1건을 바로 보여 주고, '두 자료 직접 비교하기'로 양쪽 출처·확인일·판정 규칙을 펼친다.
+ * 다른 사례는 누르면 같은 패널에서 바뀐다 (JS 없으면 장소 페이지 #online-audit 로 이동).
+ */
+import { CONFLICT_CASES, spotlightConflicts } from "../lib/conflicts";
+import { places } from "../lib/data";
+import { placePath } from "../lib/links";
+import { jsonForScript } from "../lib/safeJson";
+
+const { primary, others } = spotlightConflicts();
+const audited = places.filter((p) => p.onlineAudit);
+const diffCount = audited.filter((p) => p.onlineAudit!.status === "diff").length;
+const placeNameOf = (slug: string) => places.find((p) => p.slug === slug)?.name ?? slug;
+const hrefOf = (slug: string) => `${placePath(slug)}#online-audit`;
+
+type ClientConflict = {
+  id: string; placeName: string; href: string; kindLabel: string; headline: string; lead: string;
+  left: { label: string; value: string; date: string; sources: { label: string; url: string }[] };
+  right: { label: string; value: string; date: string; sources: { label: string; url: string }[] };
+  rule: string; action: string;
+};
+const toClient = (c: typeof primary): ClientConflict => ({
+  id: c.id, placeName: placeNameOf(c.placeSlug), href: hrefOf(c.placeSlug), kindLabel: c.kindLabel,
+  headline: c.headline, lead: c.lead, left: c.left, right: c.right, rule: c.rule, action: c.action,
+});
+const clientCases = CONFLICT_CASES.map(toClient);
+const primaryPath = hrefOf(primary.placeSlug);
+---
+<section class="conflict" aria-labelledby="conflict-heading" data-conflict-root data-conflict-primary={primary.id}>
+  <p class="conflict__kicker">출발 전에 다시 볼 것 · 공공자료와 공식 안내 대조</p>
+  <h2 id="conflict-heading" class="conflict__title" data-conflict-heading tabindex="-1">{primary.headline}</h2>
+  <p class="conflict__lead" data-conflict-lead>{primary.lead}</p>
+  <p class="conflict__now" data-conflict-now><strong>그래서 이렇게 하세요.</strong> {primary.action}</p>
+  <button type="button" class="primary conflict__btn" data-conflict-open aria-expanded="false" aria-controls="conflict-panel">두 자료 직접 비교하기</button>
+
+  <div class="conflict__panel" id="conflict-panel" data-conflict-panel hidden>
+    <p class="conflict__case-meta">
+      <span class="conflict__kind" data-conflict-kind>{primary.kindLabel}</span>
+      <span data-conflict-place-name>{placeNameOf(primary.placeSlug)}</span>
+    </p>
+    <div class="conflict__sides">
+      <div class="conflict__side conflict__side--left">
+        <p class="conflict__side-label" data-conflict-left-label>{primary.left.label}</p>
+        <p class="conflict__side-value" data-conflict-left-value>{primary.left.value}</p>
+        <p class="conflict__side-date small" data-conflict-left-date>{primary.left.date}</p>
+        <p class="conflict__side-sources small" data-conflict-left-sources>
+          출처: {primary.left.sources.map((s, i) => (
+            <>{i > 0 && " · "}<a href={s.url} target="_blank" rel="noopener">{s.label} ↗</a></>
+          ))}
+        </p>
+      </div>
+      <div class="conflict__side conflict__side--right">
+        <p class="conflict__side-label" data-conflict-right-label>{primary.right.label}</p>
+        <p class="conflict__side-value" data-conflict-right-value>{primary.right.value}</p>
+        <p class="conflict__side-date small" data-conflict-right-date>{primary.right.date}</p>
+        <p class="conflict__side-sources small" data-conflict-right-sources>
+          출처: {primary.right.sources.map((s, i) => (
+            <>{i > 0 && " · "}<a href={s.url} target="_blank" rel="noopener">{s.label} ↗</a></>
+          ))}
+        </p>
+      </div>
+    </div>
+    <p class="conflict__rule"><strong>판정 규칙</strong> <span data-conflict-rule>{primary.rule}</span></p>
+    <p class="small"><a data-conflict-place-link href={primaryPath}>장소 페이지에서 전체 대조표·근거 원문 보기 →</a></p>
+  </div>
+
+  <details class="conflict__more">
+    <summary class="conflict__more-label">다른 사례 {others.length}개 — 눌러서 바로 비교</summary>
+    <ul class="conflict__list" data-conflict-list>
+      {others.map((c) => (
+        <li>
+          <a class="conflict__chip" href={hrefOf(c.placeSlug)} data-conflict-case={c.id}>
+            <span class="conflict__chip-place">{placeNameOf(c.placeSlug)}</span>
+            <span class="conflict__chip-kind">{c.kindLabel}</span>
+            <span class="conflict__chip-head">{c.headline}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </details>
+
+  <p class="conflict__note small">
+    AI 추천 여행지 중 직접 대조한 {audited.length}곳에서 {diffCount}곳의 안내에 차이 또는 추가 확인 사항이 있었습니다. 선정한 {audited.length}곳은 전체 여행지를 대표하는 무작위 표본이 아닙니다.
+  </p>
+
+  <script type="application/json" id="conflict-data" is:inline set:html={jsonForScript(clientCases)}></script>
+  <script>
+    type Src = { label: string; url: string };
+    type Side = { label: string; value: string; date: string; sources: Src[] };
+    type CC = { id: string; placeName: string; href: string; kindLabel: string; headline: string; lead: string; left: Side; right: Side; rule: string; action: string };
+
+    const dataEl = document.getElementById("conflict-data");
+    const root = document.querySelector<HTMLElement>("[data-conflict-root]");
+    if (dataEl && root) {
+      let cases: CC[] = [];
+      try { cases = JSON.parse(dataEl.textContent || "[]") as CC[]; } catch { cases = []; }
+      const q = <T extends Element>(sel: string) => root.querySelector<T>(sel);
+      const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c] as string));
+      const panel = q<HTMLElement>("[data-conflict-panel]");
+      const openBtn = q<HTMLButtonElement>("[data-conflict-open]");
+      const heading = q<HTMLElement>("[data-conflict-heading]");
+      const sourcesHtml = (sources: Src[]) =>
+        "출처: " + sources.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)} ↗</a>`).join(" · ");
+
+      let activeId = root.dataset.conflictPrimary || (cases[0]?.id ?? "");
+
+      function setOpen(open: boolean) {
+        if (!panel || !openBtn) return;
+        panel.hidden = !open;
+        openBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        openBtn.textContent = open ? "비교 접기" : "두 자료 직접 비교하기";
+      }
+
+      function setActive(id: string) {
+        const c = cases.find((x) => x.id === id);
+        if (!c) return;
+        activeId = id;
+        const text = (sel: string, value: string) => { const el = q<HTMLElement>(sel); if (el) el.textContent = value; };
+        text("[data-conflict-heading]", c.headline);
+        text("[data-conflict-lead]", c.lead);
+        text("[data-conflict-now]", "");
+        const now = q<HTMLElement>("[data-conflict-now]");
+        if (now) now.innerHTML = `<strong>그래서 이렇게 하세요.</strong> ${esc(c.action)}`;
+        text("[data-conflict-kind]", c.kindLabel);
+        text("[data-conflict-place-name]", c.placeName);
+        text("[data-conflict-left-label]", c.left.label);
+        text("[data-conflict-left-value]", c.left.value);
+        text("[data-conflict-left-date]", c.left.date);
+        const ls = q<HTMLElement>("[data-conflict-left-sources]"); if (ls) ls.innerHTML = sourcesHtml(c.left.sources);
+        text("[data-conflict-right-label]", c.right.label);
+        text("[data-conflict-right-value]", c.right.value);
+        text("[data-conflict-right-date]", c.right.date);
+        const rs = q<HTMLElement>("[data-conflict-right-sources]"); if (rs) rs.innerHTML = sourcesHtml(c.right.sources);
+        text("[data-conflict-rule]", c.rule);
+        const link = q<HTMLAnchorElement>("[data-conflict-place-link]"); if (link) link.href = c.href;
+        root!.querySelectorAll<HTMLAnchorElement>("[data-conflict-case]").forEach((a) => {
+          if (a.dataset.conflictCase === id) a.setAttribute("aria-current", "true");
+          else a.removeAttribute("aria-current");
+        });
+      }
+
+      openBtn?.addEventListener("click", () => setOpen(panel?.hidden ?? true));
+
+      root.addEventListener("click", (ev) => {
+        const a = (ev.target as HTMLElement).closest<HTMLAnchorElement>("[data-conflict-case]");
+        if (!a) return;
+        ev.preventDefault();
+        const id = a.dataset.conflictCase || "";
+        setActive(id);
+        setOpen(true);
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        heading?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+        heading?.focus({ preventScroll: true });
+      });
+
+      // 초기 상태 표시
+      root.querySelectorAll<HTMLAnchorElement>("[data-conflict-case]").forEach((a) => {
+        if (a.dataset.conflictCase === activeId) a.setAttribute("aria-current", "true");
+      });
+    }
+  </script>
+</section>

@@ -49,6 +49,9 @@ const FORBIDDEN = [
   "GenRank 인증 여행지",
   "GenRank 공식 추천 여행지",
   "한국관광공사 인증 여행지",
+  "AI 추천 여행지의 70%",
+  "70% 틀렸",
+  "무장애 여행 정보의 70%",
 ];
 const BADGE_LABELS = new Set(["자료 확인", "조건 확인", "추가 확인 필요", "이용 제한"]);
 let forbiddenHits = 0;
@@ -526,6 +529,79 @@ for (const f of htmlFiles) {
       errors.push(`${path.relative(DIST, f)}: missing asset ${p}`);
     }
   }
+}
+
+// ── v1.5 (2026-12-31): P0-1 자료 충돌 스포트라이트 · P0-2 가족 전체 확인 카드 · 장소 상세 결정 안내 ──
+{
+  const raw = await readFile(path.join(DIST, "index.html"), "utf8");
+  const vis = stripScripts(raw);
+  for (const needle of [
+    "data-conflict-root", "data-conflict-open", "data-conflict-panel", "data-conflict-case",
+    "data-family", "data-family-body", "data-plan-toggles", "data-combo-line",
+  ]) if (!raw.includes(needle)) errors.push(`home v1.5: missing ${needle}`);
+  for (const needle of [
+    "엄마는 휠체어, 아이는 유모차,",
+    "우리 가족 모두 같은 곳에",
+    "유모차 25대를 빌릴 수 있다고요?",
+    "공공자료엔 유모차 25대·휠체어 2대를 대여한다고 나옵니다",
+    "두 자료 직접 비교하기",
+    "그래서 이렇게 하세요.",
+    "현장 대여를 계획했다면 출발 전에 준비물을 다시 확인하세요",
+    "직접 대조한 10곳에서 7곳의 안내에 차이 또는 추가 확인 사항이 있었습니다",
+    "전체 여행지를 대표하는 무작위 표본이 아닙니다",
+    "가족 전체 확인 결과",
+    "해결된 문제",
+    "아직 남은 문제",
+    "다음 행동",
+    "공공자료와 공식 안내가 다른 조건이 1개 있어요.",
+    "선택한 동행: 휠체어 · 1개",
+  ]) if (!vis.includes(needle) && !vis.includes(escapeHtml(needle))) errors.push(`home v1.5 visible: missing "${needle}"`);
+
+  const m = /<script type="application\/json" id="conflict-data"[^>]*>([\s\S]*?)<\/script>/.exec(raw);
+  if (!m) errors.push("home v1.5: conflict-data JSON missing");
+  else {
+    const cases = JSON.parse(m[1]);
+    if (cases.length !== 9) errors.push(`home v1.5: conflict-data expected 9 cases, got ${cases.length}`);
+    for (const c of cases) {
+      if (!c.left?.sources?.length || !c.right?.sources?.length) errors.push(`conflict ${c.id}: sources missing`);
+      if (!c.left?.date || !c.right?.date) errors.push(`conflict ${c.id}: date missing`);
+      if (!c.rule || !c.action || !c.headline || !c.lead) errors.push(`conflict ${c.id}: rule/action/headline missing`);
+      for (const s of [...(c.left?.sources ?? []), ...(c.right?.sources ?? [])]) {
+        if (!/^https?:\/\/[\x21-\x7e]+$/.test(s.url)) errors.push(`conflict ${c.id}: bad source url ${s.url}`);
+      }
+    }
+    if (cases[0]?.id !== "gyeonggi-childrens-museum-rental") errors.push("home v1.5: primary conflict is not 경기도어린이박물관");
+  }
+
+  const pm = /<script type="application\/json" id="places-data"[^>]*>([\s\S]*?)<\/script>/.exec(raw);
+  if (!pm) errors.push("home v1.5: places-data JSON missing");
+  else {
+    const cd = JSON.parse(pm[1]);
+    let fpOk = 0;
+    for (const p of places) {
+      const e = cd.places[p.slug];
+      if (!e?.fp?.evidence || !e?.fp?.assessments?.wheelchair || !e?.fp?.assessments?.stroller || !e?.fp?.assessments?.dog) {
+        errors.push(`home v1.5: fp missing for ${p.slug}`);
+      } else fpOk++;
+    }
+    if (fpOk !== places.length) errors.push(`home v1.5: fp count ${fpOk} != ${places.length}`);
+    // 기본 카드(롯데리조트 속초 · 휠체어)에 동행 행 1개 · 조건 토글 · 다음 행동 1~3개
+    if ((raw.match(/data-family-row="/g) || []).length !== 1) errors.push("home v1.5: default family card should show 1 companion row");
+    if (!raw.includes('data-plan-toggle="rental"')) errors.push("home v1.5: default family card should offer rental toggle");
+    const actionCount = (raw.match(/<ol class="fam-actions" data-family-actions>([\s\S]*?)<\/ol>/) || ["", ""])[1].match(/<li>/g)?.length ?? 0;
+    if (actionCount < 1 || actionCount > 3) errors.push(`home v1.5: default actions count ${actionCount}`);
+  }
+}
+for (const slug of ["gyeonggi-childrens-museum", "korean-folk-village", "lotte-resort-sokcho", "mmca-seoul", "daecheon-beach", "songdo-beach-busan", "legoland-korea-resort", "seoul-botanic-park"]) {
+  const file = path.join(DIST, "places", slug, "index.html");
+  if (!existsSync(file)) continue;
+  const vis = stripScripts(await readFile(file, "utf8"));
+  if (!vis.includes("data-conflict-place")) errors.push(`${slug}: v1.5 conflict decision block missing`);
+  if (!vis.includes("그래서 이렇게 하세요.")) errors.push(`${slug}: v1.5 conflict action missing`);
+}
+{
+  const vis = stripScripts(await readFile(path.join(DIST, "places", "gyeongbokgung", "index.html"), "utf8"));
+  if (vis.includes("data-conflict-place")) errors.push("gyeongbokgung: conflict block should not appear (no conflict case)");
 }
 
 const report = {

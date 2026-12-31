@@ -3,6 +3,9 @@ import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import PlaceTicket from "../components/PlaceTicket.astro";
 import WeekBanner from "../components/WeekBanner.astro";
+import ConflictSpotlight from "../components/ConflictSpotlight.astro";
+import FamilyCard from "../components/FamilyCard.astro";
+import { computeFamilyPlan, DEFAULT_PLAN } from "../lib/family";
 import {
   DEFAULT_DOG_SLUG,
   DEFAULT_SLUG,
@@ -33,6 +36,8 @@ const aiGap = findings.find((f) => f.id === "ai-context-gap")!;
 // 홈 첫 화면 소형 사례 링크 — 발견 ⑤ 사례 이름에서 파생한다 (GPT 89회차 P1-14 부록 · 9-4).
 const caseName = aiGap.case?.badgeLabel?.replace(/\s*사례$/, "") ?? "";
 
+const initialFamily = computeFamilyPlan(defaultPlace, ["wheelchair"], DEFAULT_PLAN);
+
 const summaryByCompanion: Record<Companion, string> = {
   wheelchair: homeSummary("wheelchair"),
   stroller: homeSummary("stroller"),
@@ -54,6 +59,23 @@ function clientEntry(p: Place) {
       reference: x.reference, missing: x.missing, inquiry: x.inquiry,
     };
   }
+  // v1.5 가족 판정용 — assessments·evidence 부분집합을 그대로 넘긴다 (family.ts 가 같은 값으로 계산한다).
+  const fp = {
+    slug: p.slug,
+    name: p.name,
+    assessments: a,
+    evidence: {
+      entrance: p.evidence.entrance,
+      approachRoute: p.evidence.approachRoute,
+      wheelchairRental: p.evidence.wheelchairRental,
+      strollerRental: p.evidence.strollerRental,
+      strollerRoute: p.evidence.strollerRoute,
+      nursingRoom: p.evidence.nursingRoom,
+      petAllowed: p.evidence.petAllowed,
+      petConditions: p.evidence.petConditions,
+    },
+    onlineAudit: p.onlineAudit,
+  };
   return {
     slug: p.slug,
     name: p.name,
@@ -71,6 +93,7 @@ function clientEntry(p: Place) {
     homepageVerified: p.homepageVerified,
     has: { wheelchair: hasCompanionData(p, "wheelchair"), stroller: hasCompanionData(p, "stroller"), dog: hasCompanionData(p, "dog") },
     a,
+    fp,
   };
 }
 
@@ -107,11 +130,14 @@ const clientData = {
 >
   <p class="data-date">{weekShort(snapshot.weekStart)} 측정 주 · AI 서비스 {snapshot.modelCount}곳 · 한국어 지수 v{snapshot.methodologyVersion}</p>
   <p class="app-status" data-app-status role="alert" hidden></p>
-  <h1>AI가 추천한 곳,<br />우리 가족도 갈 수 있을까?</h1>
+  <h1>엄마는 휠체어, 아이는 유모차,<br />강아지도 함께.</h1>
+  <p class="hero-q">우리 가족 모두 같은 곳에 <strong>들어갈 수 있을까요?</strong></p>
+
+  <ConflictSpotlight />
 
   <section class="picker" aria-labelledby="picker-label">
-    <p class="picker__label" id="picker-label">누구와 함께 가세요?</p>
-    <div class="companions" role="group" aria-label="동행 선택">
+    <p class="picker__label" id="picker-label">누구와 함께 가세요? <span class="picker__hint">여러 명이면 모두 선택하세요</span></p>
+    <div class="companions" role="group" aria-label="동행 선택 (복수 선택 가능)">
       {COMPANIONS.map((c, i) => (
         <button type="button" class="companion-btn" data-companion-btn={c} aria-pressed={i === 0 ? "true" : "false"}>
           <Icon name={c === "dog" ? "paw" : c} size={24} />
@@ -119,6 +145,7 @@ const clientData = {
         </button>
       ))}
     </div>
+    <p class="picker__combo small" data-combo-line aria-live="polite">선택한 동행: {COMPANION_LABEL.wheelchair} · 1개</p>
   </section>
 
   <section class="place-search" aria-labelledby="place-search-label">
@@ -149,6 +176,8 @@ const clientData = {
   </section>
 
   <p class="summary-line" data-summary aria-live="polite">{summaryByCompanion.wheelchair}</p>
+
+  <FamilyCard view={initialFamily} />
 
   <div data-ticket-slot>
     <PlaceTicket place={defaultPlace} companion="wheelchair" variant="home" idPrefix="home" />
@@ -218,6 +247,8 @@ const clientData = {
     import { buildIcs } from "../lib/ics";
     import { validHomepage } from "../lib/homepage";
     import { conditionChips } from "../lib/chips";
+    import { computeFamilyPlan, familyCardHtml, parseCombo, withCompanionToggled } from "../lib/family";
+    import type { FamilyPlace, PlanState } from "../lib/family";
     import {
       addRecentPlace,
       clearList,
@@ -243,6 +274,7 @@ const clientData = {
       entityUrl: string; questionUrl: string; questionText: string; categoryUrl: string; categoryPath: string;
       categoryName: string;
       homepage: string; homepageVerified: boolean; has: Record<C, boolean>; a: Record<C, A>;
+      fp: unknown;
     };
     type Data = {
       weekStart: string; methodologyVersion: string; total: number; entranceKnown: number; petKnown: number;
@@ -265,11 +297,16 @@ const clientData = {
     const ICON_BAN = '<svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m6.2 6.2 11.6 11.6"/></svg>';
     const ICON_INFO = '<svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.6" r=".7" fill="currentColor"/></svg>';
 
-    const state: { companion: C; slug: string } = { companion: "wheelchair", slug: DATA.defaultSlug.wheelchair };
+    const state: { companion: C; companions: C[]; slug: string; plan: PlanState } = {
+      companion: "wheelchair", companions: ["wheelchair"], slug: DATA.defaultSlug.wheelchair,
+      plan: { rental: "site", weather: "rain", dogOff: false },
+    };
     const params = new URLSearchParams(location.search);
-    const pWith = params.get("with") as C | null;
+    const pWith = params.get("with");
     const pPlace = params.get("place");
-    if (pWith && ["wheelchair", "stroller", "dog"].includes(pWith)) state.companion = pWith;
+    // v1.5: 복수 동행(?with=wheelchair,stroller) + 이전 단일 ?with=wheelchair 호환
+    const parsedWith = parseCombo(pWith) as C[];
+    if (parsedWith.length) { state.companions = parsedWith; state.companion = parsedWith[parsedWith.length - 1]; }
     if (pPlace && DATA.places[pPlace]) state.slug = pPlace;
 
     const $ = <T extends Element>(sel: string) => document.querySelector(sel) as T | null;
@@ -394,6 +431,8 @@ const clientData = {
     }
     function resetFilters() {
       state.companion = "wheelchair";
+      state.companions = ["wheelchair"];
+      state.plan = { rental: "site", weather: "rain", dogOff: false };
       state.slug = DATA.defaultSlug.wheelchair;
       closeSearchList();
       if (searchEl) searchEl.value = DATA.places[state.slug].name;
@@ -403,10 +442,24 @@ const clientData = {
     function safeRender() {
       try {
         renderTicket();
+        renderFamily();
       } catch (err) {
         console.error(err);
         showAppError("정보를 표시하지 못했어요. 페이지를 새로고침하거나 다른 여행지를 골라 주세요.");
       }
+    }
+
+    // ── v1.5 가족 전체 확인 카드: 복수 동행(7조합) + 조건 바꿔 보기 ──
+    function renderFamily() {
+      const body = $<HTMLElement>("[data-family-body]");
+      const p = DATA.places[state.slug];
+      if (!body || !p) return;
+      const view = computeFamilyPlan(p.fp as FamilyPlace, state.companions, state.plan);
+      body.innerHTML = familyCardHtml(view);
+      const combo = $<HTMLElement>("[data-combo-line]");
+      if (combo) combo.textContent = `선택한 동행: ${view.comboLabel} · ${view.verdicts.length}개`;
+      const live = $<HTMLElement>("[data-family-live]");
+      if (live) live.textContent = `${p.name} · ${view.headline}`;
     }
 
     // ── 원하는 여행지 직접 선택 (v1.2, GPT 88회차 P1-4): 공개 30곳을 검색해 바로 고른다. 서버 호출 없음. ──
@@ -648,10 +701,14 @@ const clientData = {
       if (hpNone) hpNone.hidden = !!hpUrl;
 
       document.querySelectorAll<HTMLButtonElement>("[data-companion-btn]").forEach((b) => {
-        b.setAttribute("aria-pressed", b.dataset.companionBtn === state.companion ? "true" : "false");
+        b.setAttribute("aria-pressed", state.companions.includes(b.dataset.companionBtn as C) ? "true" : "false");
       });
       const summary = $("[data-summary]");
-      if (summary) summary.textContent = DATA.summary[state.companion];
+      if (summary) {
+        summary.textContent = state.companions.length === 1
+          ? DATA.summary[state.companion]
+          : `선택한 동행 ${state.companions.length}개를 한 번에 확인했어요 — 가족 전체의 막히는 조건은 위 ‘가족 전체 확인 결과’에 정리했어요.`;
+      }
       if (searchEl && document.activeElement !== searchEl) searchEl.value = p.name;
 
       // 동행을 바꿔도 장소를 유지한다. 이 장소에 그 동행 자료가 없으면 안내 + 직접 옮기는 선택지를 보여 준다.
@@ -678,7 +735,7 @@ const clientData = {
       }
 
       const url = new URL(location.href);
-      url.searchParams.set("with", state.companion);
+      url.searchParams.set("with", state.companions.join(","));
       url.searchParams.set("place", state.slug);
       history.replaceState(null, "", url.toString());
       updateQuickCopyLabel();
@@ -728,7 +785,32 @@ const clientData = {
       }
       const compBtn = t.closest("[data-companion-btn]") as HTMLButtonElement | null;
       if (compBtn) {
-        state.companion = compBtn.dataset.companionBtn as C;
+        const c = compBtn.dataset.companionBtn as C;
+        const r = withCompanionToggled(state.companions, state.plan, c);
+        state.companions = r.companions;
+        state.plan = r.plan;
+        if (state.companions.includes(c)) state.companion = c;
+        else if (!state.companions.includes(state.companion)) state.companion = state.companions[state.companions.length - 1];
+        safeRender();
+        return;
+      }
+      const planBtn = t.closest("[data-plan-toggle]") as HTMLButtonElement | null;
+      if (planBtn) {
+        const id = planBtn.dataset.planToggle as string;
+        const val = planBtn.dataset.planValue as string;
+        if (id === "rental") state.plan = { ...state.plan, rental: val === "own" ? "own" : "site" };
+        else if (id === "weather") state.plan = { ...state.plan, weather: val === "sunny" ? "sunny" : "rain" };
+        else if (id === "dog") {
+          const wantDog = val === "with";
+          const hasDog = state.companions.includes("dog");
+          if (wantDog !== hasDog && !(!wantDog && state.companions.length === 1)) {
+            const r = withCompanionToggled(state.companions, state.plan, "dog");
+            state.companions = r.companions;
+            state.plan = r.plan;
+            if (wantDog) state.companion = "dog";
+            else if (state.companion === "dog") state.companion = state.companions[state.companions.length - 1];
+          }
+        }
         safeRender();
         return;
       }
@@ -776,7 +858,7 @@ const clientData = {
       if (shareBtn) {
         const p = DATA.places[state.slug];
         const url = new URL(location.href);
-        url.searchParams.set("with", state.companion);
+        url.searchParams.set("with", state.companions.join(","));
         url.searchParams.set("place", state.slug);
         if (navigator.share) {
           navigator.share({ title: `${p.name} — 같이 가도 돼?`, url: url.toString() }).catch(() => {});

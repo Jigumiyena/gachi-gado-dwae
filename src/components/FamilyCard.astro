@@ -1,0 +1,16 @@
+---
+/**
+ * v1.5 P0-2 — 가족 전체 확인 카드 (복수 동행 7조합 + 조건 바꿔 보기).
+ * 첫 카드는 서버에서 그대로 렌더하고, 이후에는 index.astro 스크립트가 같은 함수로 다시 그린다.
+ */
+import { familyCardHtml, type FamilyPlanView } from "../lib/family";
+
+interface Props {
+  view: FamilyPlanView;
+}
+const { view } = Astro.props;
+---
+<section class="family" aria-labelledby="family-heading" data-family data-family-place={view.placeSlug}>
+  <div data-family-body set:html={familyCardHtml(view)}></div>
+  <p class="visually-hidden" role="status" aria-live="polite" data-family-live></p>
+</section>

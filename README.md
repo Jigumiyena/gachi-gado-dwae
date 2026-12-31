@@ -9,19 +9,13 @@
 | **시연 영상 (60초, YouTube 공개)** | https://youtu.be/NqBtv0tThbM |
 | **GenRank.com API v2** | `https://www.genrank.com/api/v2/` — 호출 코드 `scripts/fetch-genrank.mjs` (Node.js) · `scripts/python/grk_fetch.py` (Python) |
 | **데이터 기준** | GenRank.com 한국어 지수 **2026-12-20 측정 주 · methodology v7.2** / 한국관광공사 자료 조회일 **2026-12-26** |
-| **버전** | **v1.4** (2026-12-31) — 예선 심사평 보완: 디자인 시스템·모바일 390×844 레이아웃 명세(본문 텍스트) · 데이터 파이프라인 흐름도 · 안정성·오류 처리 안내 · 주간 자동 갱신 GitHub Actions |
+| **버전** | **v1.5** (2026-12-31) — P0-1 자료 충돌 스포트라이트(공공자료↔공식 안내 양쪽 출처·확인일·판정 규칙·다음 행동) · P0-2 복수 동행 7조합 + 조건 바꿔 보기(해결된 문제/남은 문제 즉시 계산) |
+
+![홈 화면 — 모바일 390×844: 홈 첫 화면의 자료 충돌 스포트라이트](docs/screenshots/home-390x844.png)
+
+![복수 동행(휠체어 + 유모차) + 조건 바꿔 보기 — '직접 준비'로 바꾼 뒤](docs/screenshots/v15-family-toggle-390x844.png)
 
 ![홈 화면 — 데스크톱 1440×900](docs/screenshots/home-1440x900.png)
-
-![홈 화면 — 모바일 390×844](docs/screenshots/home-390x844.png)
-
-**저장한 장소 · 최근 본 곳 · 측정 주 갱신 안내** (브라우저 `localStorage`, 서버 전송 없음)
-
-![저장한 장소·최근 본 곳·측정 주 갱신 안내](docs/screenshots/features-saved-recent-banner-1440x900.png)
-
-**빈 검색 결과 안내 + 검색어 초기화** (모바일 390×844)
-
-![빈 검색 결과 안내](docs/screenshots/features-empty-search-390x844.png)
 
 ---
 
