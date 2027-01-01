@@ -1,0 +1,310 @@
+{
+ "checkedAt": "2027-01-01T17:43:08.003Z",
+ "viewportBase": "http://127.0.0.1:4393/gachi-gado-dwae",
+ "passed": 54,
+ "failed": 0,
+ "total": 54,
+ "errors": [],
+ "metrics": {
+  "first390": {
+   "h1": "내일 가족 여행,뭘 챙겨야 할까요?",
+   "heroQ": "AI가 추천한 여행지, 예약하기 전에 우리 가족의 준비물을 바꿔 보세요.",
+   "cta": "우리 가족 준비표 만들기",
+   "ctaBox": {
+    "top": 481,
+    "bottom": 533,
+    "height": 52,
+    "width": 350
+   },
+   "picker": {
+    "top": 211,
+    "bottom": 372,
+    "height": 162,
+    "width": 350
+   },
+   "search": {
+    "top": 426,
+    "bottom": 471,
+    "height": 44,
+    "width": 350
+   },
+   "revisitHidden": true,
+   "prepSummary": "0개 완료 · 4개 남음",
+   "quick": {
+    "top": 779,
+    "bottom": 844,
+    "height": 65,
+    "width": 390
+   },
+   "doc": 390,
+   "win": 390
+  },
+  "family390": {
+   "combo": "선택한 동행: 휠체어 + 유모차 · 2개",
+   "headline": "공공자료와 공식 안내가 다른 조건이 2개 있어요.",
+   "rows": [
+    "휠체어 이용 가족자료 차이현장 대여 불가 안내 — 직접 준비 필요",
+    "유모차 이용 가족자료 차이현장 대여 불가 안내 — 직접 준비 필요"
+   ],
+   "rental": [
+    "site:true",
+    "own:false"
+   ]
+  },
+  "ownPrep390": {
+   "place": "경기도어린이박물관 · 휠체어 + 유모차",
+   "summary": "0개 완료 · 4개 남음",
+   "edge": "체크 표시는 내가 한 일을 적어 두는 것이고, 시설 이용이 공식 확인되는 것은 아니에요.",
+   "cats": [
+    {
+     "key": "bring",
+     "count": 2
+    },
+    {
+     "key": "change",
+     "count": 0
+    },
+    {
+     "key": "ask",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "id": "bring:wheelchair:gyeonggi-childrens-museum-rental",
+     "cat": "bring",
+     "title": "개인 휠체어 준비",
+     "basis": "공식 자료 확인",
+     "state": "준비 전",
+     "checked": "false"
+    },
+    {
+     "id": "bring:stroller:gyeonggi-childrens-museum-rental",
+     "cat": "bring",
+     "title": "개인 유모차 준비",
+     "basis": "공식 자료 확인",
+     "state": "준비 전",
+     "checked": "false"
+    },
+    {
+     "id": "ask:qa8k357",
+     "cat": "ask",
+     "title": "주출입구에서 전시실까지 계단 없이 이동할 수 있을까요?",
+     "basis": "미확인",
+     "state": "확인 전",
+     "checked": "false"
+    },
+    {
+     "id": "ask:q9ersjq",
+     "cat": "ask",
+     "title": "입구부터 전시실까지 유모차를 접지 않고 이동할 수 있을까요?",
+     "basis": "미확인",
+     "state": "확인 전",
+     "checked": "false"
+    }
+   ],
+   "status": ""
+  },
+  "afterCheck390": {
+   "place": "경기도어린이박물관 · 휠체어 + 유모차",
+   "summary": "1개 완료 · 3개 남음",
+   "edge": "체크 표시는 내가 한 일을 적어 두는 것이고, 시설 이용이 공식 확인되는 것은 아니에요.",
+   "cats": [
+    {
+     "key": "bring",
+     "count": 2
+    },
+    {
+     "key": "change",
+     "count": 0
+    },
+    {
+     "key": "ask",
+     "count": 2
+    }
+   ],
+   "items": [
+    {
+     "id": "bring:wheelchair:gyeonggi-childrens-museum-rental",
+     "cat": "bring",
+     "title": "개인 휠체어 준비",
+     "basis": "공식 자료 확인",
+     "state": "내가 준비함",
+     "checked": "true"
+    },
+    {
+     "id": "bring:stroller:gyeonggi-childrens-museum-rental",
+     "cat": "bring",
+     "title": "개인 유모차 준비",
+     "basis": "공식 자료 확인",
+     "state": "준비 전",
+     "checked": "false"
+    },
+    {
+     "id": "ask:qa8k357",
+     "cat": "ask",
+     "title": "주출입구에서 전시실까지 계단 없이 이동할 수 있을까요?",
+     "basis": "미확인",
+     "state": "확인 전",
+     "checked": "false"
+    },
+    {
+     "id": "ask:q9ersjq",
+     "cat": "ask",
+     "title": "입구부터 전시실까지 유모차를 접지 않고 이동할 수 있을까요?",
+     "basis": "미확인",
+     "state": "확인 전",
+     "checked": "false"
+    }
+   ],
+   "status": ""
+  },
+  "copy": {
+   "copied": "안녕하세요. 휠체어를 이용하는 가족과 유모차를 사용하는 아이가 함께 방문하려고 합니다. 휠체어와 유모차는 직접 가져갑니다. 입구부터 전시실까지 유모차를 접지 않고 이동할 수 있을까요?",
+   "copyStatus": "직접 확인한 질문을 뺀 나머지 질문을 복사했어요. 예약처나 문의 창에 붙여 넣어 보세요."
+  },
+  "ics": {
+   "filename": "gyeonggi-childrens-museum-wheelchair+stroller-2027-01-03-prep.ics",
+   "hasSummary": true,
+   "hasInquiry": true
+  },
+  "overlap390": {
+   "btnBottom": 371,
+   "barTop": 779,
+   "barVisible": true
+  },
+  "revisit390": {
+   "hidden": false,
+   "title": "내일 여행 준비가 2개 남았습니다.",
+   "meta": "경기도어린이박물관 · 휠체어 + 유모차",
+   "items": [
+    "개인 유모차 준비",
+    "입구부터 전시실까지 유모차를 접지 않고 이동할 수 있을까요?"
+   ],
+   "buttons": [
+    "이어서 준비하기",
+    "다른 여행지 찾기"
+   ]
+  },
+  "w320": {
+   "o1": {
+    "doc": 320,
+    "win": 320
+   },
+   "o2": {
+    "doc": 320,
+    "win": 320
+   }
+  },
+  "zoom200": {
+   "o1": {
+    "doc": 415,
+    "win": 415
+   },
+   "o2": {
+    "doc": 415,
+    "win": 415
+   }
+  },
+  "w1440": {
+   "cats": [
+    {
+     "top": 1652,
+     "left": 377,
+     "width": 219
+    },
+    {
+     "top": 1652,
+     "left": 610,
+     "width": 219
+    },
+    {
+     "top": 1652,
+     "left": 844,
+     "width": 219
+    }
+   ],
+   "quickDisplay": "none",
+   "doc": 1440,
+   "win": 1440
+  },
+  "longName": {
+   "name": "레고랜드 코리아 리조트",
+   "height": 35,
+   "scrollWidth": 686,
+   "clientWidth": 686,
+   "doc": 1440,
+   "win": 1440
+  },
+  "focus": {
+   "reached": true,
+   "outlineWidth": "3px",
+   "outlineStyle": "solid",
+   "h": 52,
+   "order": [
+    "본문으로 바로가기",
+    "같이 가도 돼?",
+    "이용 안내",
+    "wheelchair",
+    "stroller",
+    "dog",
+    "목록에서 보기",
+    "비 오는 날, 반려견과 서울식물원에 ",
+    "place-search",
+    "우리 가족 준비표 만들기"
+   ]
+  }
+ },
+ "shots": [
+  {
+   "name": "v17-home-390x844",
+   "docsPath": "/workspace/work/genrank-together/docs/screenshots/v17-home-390x844.png",
+   "outPath": "/workspace/downloads/genrank_v17_home_390x844.png"
+  },
+  {
+   "name": "v17-family-390x844",
+   "docsPath": "",
+   "outPath": "/workspace/downloads/genrank_v17_family_390x844.png"
+  },
+  {
+   "name": "v17-prep-390x844",
+   "docsPath": "/workspace/work/genrank-together/docs/screenshots/v17-prep-390x844.png",
+   "outPath": "/workspace/downloads/genrank_v17_prep_390x844.png"
+  },
+  {
+   "name": "v17-prep-checked-390x844",
+   "docsPath": "/workspace/work/genrank-together/docs/screenshots/v17-prep-checked-390x844.png",
+   "outPath": "/workspace/downloads/genrank_v17_prep_checked_390x844.png"
+  },
+  {
+   "name": "v17-revisit-390x844",
+   "docsPath": "/workspace/work/genrank-together/docs/screenshots/v17-revisit-390x844.png",
+   "outPath": "/workspace/downloads/genrank_v17_revisit_390x844.png"
+  },
+  {
+   "name": "v17-home-320x568",
+   "docsPath": "/workspace/work/genrank-together/docs/screenshots/v17-home-320x568.png",
+   "outPath": "/workspace/downloads/genrank_v17_home_320x568.png"
+  },
+  {
+   "name": "v17-prep-320x568",
+   "docsPath": "/workspace/work/genrank-together/docs/screenshots/v17-prep-320x568.png",
+   "outPath": "/workspace/downloads/genrank_v17_prep_320x568.png"
+  },
+  {
+   "name": "v17-prep-zoom200-390x844",
+   "docsPath": "/workspace/work/genrank-together/docs/screenshots/v17-prep-zoom200-390x844.png",
+   "outPath": "/workspace/downloads/genrank_v17_prep_zoom200_390x844.png"
+  },
+  {
+   "name": "v17-home-1440x900",
+   "docsPath": "/workspace/work/genrank-together/docs/screenshots/v17-home-1440x900.png",
+   "outPath": "/workspace/downloads/genrank_v17_home_1440x900.png"
+  },
+  {
+   "name": "v17-prep-1440x900",
+   "docsPath": "/workspace/work/genrank-together/docs/screenshots/v17-prep-1440x900.png",
+   "outPath": "/workspace/downloads/genrank_v17_prep_1440x900.png"
+  }
+ ]
+}

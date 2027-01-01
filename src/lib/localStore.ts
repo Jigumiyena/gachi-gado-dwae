@@ -104,3 +104,88 @@ export function addRecentPlace(items: RecentPlaceEntry[], place: { slug: string;
   const next: RecentPlaceEntry = { slug: place.slug, name: place.name, viewedAt: now };
   return [next, ...items.filter((x) => x.slug !== place.slug)].slice(0, MAX_RECENT_PLACES);
 }
+
+// ── v1.7 (2027-01-02): 「우리 가족 출발 준비표」 저장 — 이 브라우저 localStorage 에만 남긴다 ──
+export const PREP_SHEETS_KEY = "gachi-gado-dwae:v1:prep-sheets";
+export const MAX_PREP_SHEETS = 10;
+
+export type PrepCompanion = "wheelchair" | "stroller" | "dog";
+export type StoredPrepPlan = { rental: "site" | "own"; weather: "rain" | "sunny"; dogOff: boolean };
+export type StoredPrepSheet = {
+  slug: string;
+  name: string;
+  /** 정렬된 동행 키 (예: wheelchair+stroller) — 같은 장소라도 동행 조합별로 따로 저장한다 */
+  comboKey: string;
+  companions: PrepCompanion[];
+  plan: StoredPrepPlan;
+  visitDate: string;
+  /** 자료 기준(측정 주 + 방법론 버전) — 바뀌면 이전 체크를 최신 확인으로 간주하지 않는다 */
+  version: string;
+  checks: Record<string, true>;
+  updatedAt: number;
+};
+
+function isPrepCompanion(v: unknown): v is PrepCompanion {
+  return v === "wheelchair" || v === "stroller" || v === "dog";
+}
+
+function normalizePrepSheet(raw: unknown): StoredPrepSheet | null {
+  if (!raw || typeof raw !== "object") return null;
+  const e = raw as Record<string, unknown>;
+  if (typeof e.slug !== "string" || !e.slug.trim() || typeof e.name !== "string" || !e.name.trim()) return null;
+  if (typeof e.comboKey !== "string" || !e.comboKey.trim()) return null;
+  if (!Array.isArray(e.companions) || e.companions.length === 0 || !e.companions.every(isPrepCompanion)) return null;
+  const p = (e.plan ?? {}) as Record<string, unknown>;
+  const plan: StoredPrepPlan = {
+    rental: p.rental === "own" ? "own" : "site",
+    weather: p.weather === "sunny" ? "sunny" : "rain",
+    dogOff: p.dogOff === true,
+  };
+  const checks: Record<string, true> = {};
+  if (e.checks && typeof e.checks === "object" && !Array.isArray(e.checks)) {
+    for (const [k, v] of Object.entries(e.checks as Record<string, unknown>)) if (v === true && k.length > 0) checks[k] = true;
+  }
+  const updatedAt = typeof e.updatedAt === "number" && Number.isFinite(e.updatedAt) ? e.updatedAt : 0;
+  return {
+    slug: e.slug,
+    name: e.name,
+    comboKey: e.comboKey,
+    companions: e.companions,
+    plan,
+    visitDate: typeof e.visitDate === "string" ? e.visitDate : "",
+    version: typeof e.version === "string" ? e.version : "",
+    checks,
+    updatedAt,
+  };
+}
+
+/** 준비표 목록을 읽는다. 저장소를 못 쓰거나 값이 깨졌으면 ok=false 와 빈 목록. */
+export function loadPrepSheets(storage: StorageLike | null): LoadResult<StoredPrepSheet> {
+  if (!storage) return { ok: false, items: [] };
+  try {
+    const raw = storage.getItem(PREP_SHEETS_KEY);
+    if (!raw) return { ok: true, items: [] };
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return { ok: false, items: [] };
+    const out: StoredPrepSheet[] = [];
+    const seen = new Set<string>();
+    for (const item of parsed) {
+      const s = normalizePrepSheet(item);
+      if (!s) continue;
+      const key = `${s.slug}::${s.comboKey}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push(s);
+      if (out.length >= MAX_PREP_SHEETS) break;
+    }
+    return { ok: true, items: out };
+  } catch {
+    return { ok: false, items: [] };
+  }
+}
+
+/** 같은 장소·동행 조합의 준비표를 바꾸고 맨 앞에 둔다(최대 10개). 원본 배열은 바꾸지 않는다. */
+export function upsertPrepSheet(items: StoredPrepSheet[], sheet: StoredPrepSheet): StoredPrepSheet[] {
+  const rest = items.filter((x) => !(x.slug === sheet.slug && x.comboKey === sheet.comboKey));
+  return [sheet, ...rest].sort((a, b) => b.updatedAt - a.updatedAt).slice(0, MAX_PREP_SHEETS);
+}

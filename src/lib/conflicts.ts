@@ -70,8 +70,8 @@ export const CONFLICT_CASES: ConflictCase[] = [
     placeSlug: "gyeonggi-childrens-museum",
     kind: "opposite",
     kindLabel: "반대되는 안내",
-    headline: "유모차 25대를 빌릴 수 있다고요?",
-    lead: "공공자료엔 유모차 25대·휠체어 2대를 대여한다고 나옵니다. 그런데 박물관 공식 FAQ엔 유모차와 휠체어를 대여하지 않는다고 적혀 있습니다.",
+    headline: "유모차 25대가 있다는데, 가져가야 할까요?",
+    lead: "공공자료에는 25대가 있습니다. 박물관 공식 안내에서는 대여하지 않습니다. 직접 가져갈 준비물에 추가하세요.",
     left: {
       label: "공공자료 · 한국관광공사 무장애 여행 정보",
       value: "유모차 대여가능(24개월 이하, 25대 구비) · 휠체어 대여 가능(2대/안내데스크)",

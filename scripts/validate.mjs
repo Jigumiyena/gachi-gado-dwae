@@ -540,11 +540,12 @@ for (const f of htmlFiles) {
     "data-family", "data-family-body", "data-plan-toggles", "data-combo-line",
   ]) if (!raw.includes(needle)) errors.push(`home v1.5: missing ${needle}`);
   for (const needle of [
-    "엄마는 휠체어, 아이는 유모차,",
-    "우리 가족 모두 같은 곳에",
-    "유모차 25대를 빌릴 수 있다고요?",
-    "공공자료엔 유모차 25대·휠체어 2대를 대여한다고 나옵니다",
-    "두 자료 직접 비교하기",
+    "내일 가족 여행,",
+    "뭘 챙겨야 할까요?",
+    "AI가 추천한 여행지,",
+    "유모차 25대가 있다는데, 가져가야 할까요?",
+    "공공자료에는 25대가 있습니다. 박물관 공식 안내에서는 대여하지 않습니다. 직접 가져갈 준비물에 추가하세요.",
+    "두 자료 비교하기",
     "그래서 이렇게 하세요.",
     "현장 대여를 계획했다면 출발 전에 준비물을 다시 확인하세요",
     "직접 대조한 10곳에서 7곳의 안내에 차이 또는 추가 확인 사항이 있었습니다",
@@ -638,7 +639,7 @@ for (const slug of ["gyeonggi-childrens-museum", "korean-folk-village", "lotte-r
   }
   // v1.6.1 P0-2: 대표 사례에 장소명 · 동행 선택/검색이 대표 사례보다 먼저 · 승차권 배지 묶음 · 갱신 안내 축약
   if (!raw.includes('data-field="badges"')) errors.push("home v1.6.1: missing ticket badges container");
-  if (!vis.includes("· 실제 자료 대조")) errors.push("home v1.6.1: missing conflict place label");
+  if (!vis.includes("· 실제 대조 사례")) errors.push("home v1.6.1: missing conflict place label");
   if (!vis.includes("자료 사용 중")) errors.push("home v1.6.1: missing compact week banner summary");
   const pickerAt = raw.indexOf('id="picker-label"');
   const conflictAt = raw.indexOf("data-conflict-root");
@@ -681,6 +682,34 @@ for (const slug of ["gyeonggi-childrens-museum", "korean-folk-village", "lotte-r
   }
   const tables = (vis.match(/data-zone-table/g) || []).length;
   if (tables !== 4) errors.push(`findings v1.6: expected 4 zone tables, got ${tables}`);
+}
+
+// ── v1.7 (2027-01-02): 우리 가족 출발 준비표 · 첫 화면 정체성 전환 · 재방문 배너 ──
+{
+  const raw = await readFile(path.join(DIST, "index.html"), "utf8");
+  const vis = stripScripts(raw);
+  for (const needle of [
+    "data-build-prep", "data-prep", "data-prep-body", "data-prep-check", "data-prep-copy", "data-prep-date", "data-prep-ics",
+    "data-revisit", "data-revisit-resume", "data-revisit-dismiss",
+    "우리 가족 준비표 만들기",
+    "우리 가족 출발 준비표",
+    "직접 가져갈 준비물",
+    "변경할 계획",
+    "출발 전 확인할 질문",
+    "남은 질문만 복사하기",
+    "전날 일정에 담기 (.ics)",
+    "내일 가족 여행,",
+    "뭘 챙겨야 할까요?",
+    "예약하기 전에 우리 가족의 준비물을 바꿔 보세요.",
+    "data-prep-item=",
+  ]) if (!vis.includes(needle) && !raw.includes(needle)) errors.push(`home v1.7: missing "${needle}"`);
+  if (!vis.includes("우리 가족 준비표 만들기")) errors.push("home v1.7: missing prep CTA");
+  if (!raw.includes("role=\"checkbox\"") || !raw.includes('aria-checked="false"')) errors.push("home v1.7: prep checklist checkbox missing");
+  for (const needle of ["공식 자료 확인", "미확인", "시설 이용이 공식 확인되는 것은 아니에요"]) {
+    if (!vis.includes(needle) && !vis.includes(escapeHtml(needle))) errors.push(`home v1.7 prep status: missing "${needle}"`);
+  }
+  if (!raw.includes('aria-labelledby="revisit-heading"') || !raw.includes("hidden")) errors.push("home v1.7: revisit banner should start hidden");
+  if (/undefined|NaN/.test(vis)) errors.push("home v1.7: visible text contains undefined/NaN");
 }
 
 const report = {

@@ -102,9 +102,10 @@ describe("v1.5 P0-1. 자료 충돌 사례 — 사람 검수(2026-12-30) 원문�
     expect(diff).toContain("유모차와 휠체어는 대여하지 않습니다");
     expect(diff).toContain("2024-11-06");
     expect(p.onlineAudit!.summary).toContain("031-270-8600");
-    expect(c.headline).toBe("유모차 25대를 빌릴 수 있다고요?");
-    expect(c.lead).toContain("25대·휠체어 2대");
-    expect(c.lead).toContain("대여하지 않는다");
+    expect(c.headline).toBe("유모차 25대가 있다는데, 가져가야 할까요?");
+    expect(c.lead).toContain("공공자료에는 25대가 있습니다");
+    expect(c.lead).toContain("대여하지 않습니다");
+    expect(c.lead).toContain("직접 가져갈 준비물에 추가하세요");
     expect(c.action).toContain("현장 대여를 계획했다면 출발 전에 준비물을 다시 확인하세요");
     expect(c.action).toContain("031-270-8600");
   });
@@ -304,8 +305,8 @@ describe("v1.5 P0-2. 가족 전체 확인 — 누가 어디서 막히는지 + �
 describe("v1.5. 홈·장소 상세 템플릿 연결", () => {
   it("홈: 새 슬로건 · 자료 충돌 스포트라이트 · 복수 동행 선택 · 가족 카드", () => {
     const idx = src("src/pages/index.astro");
-    expect(idx).toContain("엄마는 휠체어, 아이는 유모차,");
-    expect(idx).toContain("우리 가족 모두 같은 곳에 <strong>들어갈 수 있을까요?</strong>");
+    expect(idx).toContain("내일 가족 여행,<br />뭘 챙겨야 할까요?");
+    expect(idx).toContain("AI가 추천한 여행지, <strong>예약하기 전에 우리 가족의 준비물을 바꿔 보세요.</strong>");
     expect(idx).toContain('import ConflictSpotlight from "../components/ConflictSpotlight.astro";');
     expect(idx).toContain('import FamilyCard from "../components/FamilyCard.astro";');
     expect(idx).toContain("<ConflictSpotlight />");
@@ -326,7 +327,7 @@ describe("v1.5. 홈·장소 상세 템플릿 연결", () => {
   it("자료 충돌 스포트라이트: 대표 사례 + '두 자료 직접 비교하기' + 다른 사례 + 양쪽 출처·확인일·규칙", () => {
     const c = src("src/components/ConflictSpotlight.astro");
     for (const needle of [
-      "data-conflict-root", "data-conflict-open", "두 자료 직접 비교하기", "data-conflict-panel",
+      "data-conflict-root", "data-conflict-open", "두 자료 비교하기", "data-conflict-panel",
       "data-conflict-left-value", "data-conflict-right-value", "data-conflict-left-date", "data-conflict-right-date",
       "data-conflict-left-sources", "data-conflict-right-sources", "data-conflict-rule", "data-conflict-now",
       "data-conflict-case", "data-conflict-heading", "그래서 이렇게 하세요",

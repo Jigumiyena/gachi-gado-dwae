@@ -962,3 +962,56 @@ h2.conflict__title { border-top: 0; padding-top: 0; }
   .zone-table { font-size: 0.84rem; }
   .zone-table th, .zone-table td { padding: 6px 4px; }
 }
+
+/* ── v1.7 (2027-01-02) P0-1 우리 가족 출발 준비표 · 재방문 남은 항목 · 첫 화면 CTA ── */
+.prep-cta { margin: 10px 0 10px; }
+.prep-cta__btn { width: 100%; }
+
+.revisit { border: 1.5px solid var(--green); background: var(--green-soft); border-radius: var(--radius); padding: 12px 14px; margin: 10px 0 4px; }
+.revisit[hidden] { display: none; }
+.revisit__title { font-size: 1.12rem; font-weight: 800; line-height: 1.4; margin: 0 0 2px; color: var(--ink); word-break: keep-all; }
+.revisit__meta { margin: 0 0 4px; font-weight: 650; font-size: 0.92rem; }
+.revisit__items { margin: 0 0 8px; padding-left: 1.2rem; font-size: 0.92rem; line-height: 1.5; }
+.revisit__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.revisit__actions .primary { flex: 1 1 160px; min-height: 48px; font-size: 1rem; }
+.revisit__actions .btn-secondary { flex: 1 1 120px; }
+
+.prep { border: 1.5px solid var(--line); border-radius: var(--radius); background: var(--paper); padding: 14px 16px; margin: 0 0 14px; }
+.prep__head h2 { margin: 0 0 2px; font-size: 1.2rem; }
+.prep__place { margin: 0 0 2px; font-size: 0.95rem; font-weight: 650; word-break: keep-all; }
+.prep__summary { margin: 0 0 4px; font-weight: 750; color: var(--green); font-variant-numeric: tabular-nums; }
+.prep__note { margin: 0 0 8px; }
+.prep-cat { padding-top: 10px; margin-top: 10px; border-top: 1px dashed var(--line-soft); }
+.prep-cat:first-child { border-top: 0; margin-top: 0; padding-top: 0; }
+.prep-cat__title { font-size: 1rem; font-weight: 800; margin: 0 0 6px; display: flex; align-items: center; gap: 6px; line-height: 1.4; }
+.prep-cat__count { display: inline-flex; min-width: 20px; justify-content: center; padding: 0 6px; border-radius: 999px; background: var(--paper-inner); border: 1px solid var(--line-soft); font-size: 0.78rem; font-weight: 750; }
+.prep-cat__empty { margin: 0 0 4px; }
+.prep-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.prep-check { display: flex; align-items: flex-start; gap: 10px; width: 100%; min-height: 52px; padding: 10px 12px; text-align: left; border: 1.5px solid var(--line-soft); border-radius: 10px; background: var(--paper); color: var(--ink); font: inherit; }
+.prep-check:hover { border-color: var(--green); background: var(--paper-inner); }
+.prep-check__box { flex: 0 0 auto; width: 26px; height: 26px; margin-top: 1px; display: inline-flex; align-items: center; justify-content: center; border: 2px solid var(--line); border-radius: 6px; background: #fff; color: #fff; }
+.prep-check[aria-checked="true"] .prep-check__box { background: var(--green); border-color: var(--green); }
+.prep-item__body { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1 1 auto; }
+.prep-item__title { font-weight: 700; font-size: 0.98rem; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
+.prep-item__detail { line-height: 1.5; }
+.prep-item__states { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+.prep-state { font-size: 0.75rem; font-weight: 750; padding: 1px 8px; border-radius: 999px; border: 1px solid currentColor; background: var(--paper); white-space: nowrap; }
+.prep-state--official { color: var(--green); }
+.prep-state--public { color: var(--muted); }
+.prep-state--unconfirmed { color: var(--amber); }
+.prep-state--done { color: #fff; background: var(--green); border-color: var(--green); }
+.prep-state--todo { color: var(--muted); border-style: dashed; }
+.prep-item--done { border-color: var(--green); background: var(--green-soft); }
+.prep-item--done .prep-item__title { color: var(--green); }
+.prep__actions { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line-soft); }
+.prep__visit { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin-top: 8px; }
+.prep__visit label { font-size: 0.875rem; color: var(--muted); display: block; flex: 1 1 100%; }
+.prep__visit input[type="date"] { font: inherit; min-height: 44px; padding: 6px 10px; border: 1.5px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); flex: 1 1 150px; }
+.prep__visit .btn-secondary { flex: 1 1 180px; }
+@media (min-width: 900px) {
+  .prep__cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .prep-cat { border-top: 0; margin-top: 0; padding-top: 0; }
+}
+@media (max-width: 480px) {
+  .prep { padding: 12px 12px 10px; }
+}

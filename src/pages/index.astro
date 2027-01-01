@@ -7,6 +7,7 @@ import ConflictSpotlight from "../components/ConflictSpotlight.astro";
 import FamilyCard from "../components/FamilyCard.astro";
 import { computeFamilyPlan, DEFAULT_PLAN } from "../lib/family";
 import type { FamilyPlace } from "../lib/family";
+import { computePrepSheet, prepSheetHtml } from "../lib/prepSheet";
 import { auditActionSummary } from "../lib/actionChange";
 import { comboListHtml, comboSummaryText, comboWarnings } from "../lib/comboWarnings";
 import { comboWarnLine } from "../lib/comboWarnings";
@@ -41,6 +42,9 @@ const aiGap = findings.find((f) => f.id === "ai-context-gap")!;
 const caseName = aiGap.case?.badgeLabel?.replace(/\s*사례$/, "") ?? "";
 
 const initialFamily = computeFamilyPlan(defaultPlace, ["wheelchair"], DEFAULT_PLAN);
+// v1.7 P0-1 — 첫 화면 ‘우리 가족 출발 준비표’(서버 렌더 기본값: 휠체어 · 첫 장소 · 기본 계획)
+const DATA_VERSION = `${snapshot.weekStart}|v${snapshot.methodologyVersion}`;
+const initialPrep = computePrepSheet(defaultPlace as FamilyPlace, ["wheelchair"], DEFAULT_PLAN, { version: DATA_VERSION });
 
 // v1.6 — 선택한 동행 조합의 우선 경고(자료 충돌 · 이용 제한 · 추가 확인만)와 필터 목록,
 // 대표 10곳 대조로 행동이 바뀌는 곳 집계. 모두 데이터에서 계산한다.
@@ -114,6 +118,7 @@ function clientEntry(p: Place) {
 const clientData = {
   weekStart: snapshot.weekStart,
   methodologyVersion: snapshot.methodologyVersion,
+  dataVersion: DATA_VERSION,
   total: entrance.denominator,
   entranceKnown: entrance.numerator,
   petKnown: pet.denominator,
@@ -138,14 +143,26 @@ const clientData = {
 };
 ---
 <Base
-  title="같이 가도 돼? | 휠체어·유모차·반려견 여행지 확인"
-  description="AI 답변에 등장한 국내 여행지를 한국관광공사 자료와 대조합니다. 휠체어 접근로, 유모차 이용 정보, 반려견 동반 조건과 방문 전에 물어볼 문장을 확인하세요."
+  title="같이 가도 돼? | 내일 가족 여행, 뭘 챙겨야 할까요?"
+  description="AI가 추천한 여행지의 이용 조건을 한국관광공사 자료·시설 공식 안내와 대조해, 우리 가족이 직접 가져갈 준비물·변경할 계획·출발 전 확인할 질문을 출발 준비표로 정리합니다."
   ogPath="/og/home.png"
 >
   <p class="data-date">{weekShort(snapshot.weekStart)} 측정 주 · AI 서비스 {snapshot.modelCount}곳 · 한국어 지수 v{snapshot.methodologyVersion}</p>
   <p class="app-status" data-app-status role="alert" hidden></p>
-  <h1>엄마는 휠체어, 아이는 유모차,<br />강아지도 함께.</h1>
-  <p class="hero-q">우리 가족 모두 같은 곳에 <strong>들어갈 수 있을까요?</strong></p>
+
+  {/* v1.7 — 재방문자: 저장해 둔 ‘우리 가족 출발 준비표’의 남은 항목을 첫 화면에 보여 준다 (localStorage) */}
+  <section class="revisit" data-revisit aria-labelledby="revisit-heading" hidden>
+    <p class="revisit__title" id="revisit-heading" data-revisit-title></p>
+    <p class="revisit__meta" data-revisit-meta></p>
+    <ul class="revisit__items" data-revisit-items></ul>
+    <div class="revisit__actions">
+      <button type="button" class="primary" data-revisit-resume>이어서 준비하기</button>
+      <button type="button" class="btn-secondary" data-revisit-dismiss>다른 여행지 찾기</button>
+    </div>
+  </section>
+
+  <h1>내일 가족 여행,<br />뭘 챙겨야 할까요?</h1>
+  <p class="hero-q">AI가 추천한 여행지, <strong>예약하기 전에 우리 가족의 준비물을 바꿔 보세요.</strong></p>
 
   {/* v1.6.1 P0-2 — 모바일 첫 화면: 동행 선택·여행지 검색을 먼저 두고, 대표 사례 카드는 아래에 축약해 놓는다 */}
   <section class="picker" aria-labelledby="picker-label">
@@ -189,11 +206,22 @@ const clientData = {
     </noscript>
   </section>
 
+  {/* v1.7 P0-1 — 현재 동행·장소로 「우리 가족 출발 준비표」를 만들고 준비표로 이동 */}
+  <p class="prep-cta">
+    <a class="primary prep-cta__btn" href="#prep-sheet" data-build-prep><Icon name="check" size={20} /> 우리 가족 준비표 만들기</a>
+  </p>
+
   <p class="summary-line" data-summary aria-live="polite">{summaryByCompanion.wheelchair}</p>
 
   <ConflictSpotlight />
 
   <FamilyCard view={initialFamily} />
+
+  {/* v1.7 P0-1 — 우리 가족 출발 준비표: 직접 가져갈 준비물 · 변경할 계획 · 출발 전 확인할 질문 */}
+  <section class="prep" id="prep-sheet" aria-labelledby="prep-heading" data-prep data-prep-place={initialPrep.slug}>
+    <div data-prep-body set:html={prepSheetHtml(initialPrep)}></div>
+    <p class="visually-hidden" role="status" aria-live="polite" data-prep-live></p>
+  </section>
 
   <div data-ticket-slot>
     <PlaceTicket place={defaultPlace} companion="wheelchair" variant="home" idPrefix="home" />
@@ -277,24 +305,31 @@ const clientData = {
     import { buildIcs } from "../lib/ics";
     import { validHomepage } from "../lib/homepage";
     import { conditionChips } from "../lib/chips";
-    import { computeFamilyPlan, familyCardHtml, parseCombo, withCompanionToggled } from "../lib/family";
+    import { computeFamilyPlan, familyCardHtml, orderCompanions, parseCombo, withCompanionToggled } from "../lib/family";
     import type { FamilyPlace, PlanState } from "../lib/family";
     import { buildFamilyInquiry } from "../lib/familyInquiry";
+    import { computePrepSheet, filterChecksForSheet, prepSheetHtml } from "../lib/prepSheet";
+    import type { PrepSheet } from "../lib/prepSheet";
     import { comboListHtml, comboSummaryText, comboWarnings } from "../lib/comboWarnings";
     import { comboWarnLine } from "../lib/comboWarnings";
     import type { ListFilter } from "../lib/comboWarnings";
     import {
       addRecentPlace,
       clearList,
+      loadPrepSheets,
       loadRecentPlaces,
       loadSavedPlaces,
+      PREP_SHEETS_KEY,
       RECENT_PLACES_KEY,
       SAVED_PLACES_KEY,
       toggleSavedPlace,
+      upsertPrepSheet,
       writeList,
+      type PrepCompanion,
       type RecentPlaceEntry,
       type SavedPlaceEntry,
       type StorageLike,
+      type StoredPrepSheet,
     } from "../lib/localStore";
 
     type C = "wheelchair" | "stroller" | "dog";
@@ -311,7 +346,7 @@ const clientData = {
       fp: unknown;
     };
     type Data = {
-      weekStart: string; methodologyVersion: string; total: number; entranceKnown: number; petKnown: number;
+      weekStart: string; methodologyVersion: string; dataVersion: string; total: number; entranceKnown: number; petKnown: number;
       summary: Record<C, string>; defaultSlug: Record<C, string>; order: Record<C, string[]>;
       otherCount: Record<C, number>; places: Record<string, P>; listPaths: Record<C, string>;
     };
@@ -499,11 +534,218 @@ const clientData = {
       safeRender();
       setKeepStatus("동행과 검색을 처음 상태로 되돌렸어요.");
     }
+    // ── v1.7 P0-1: 우리 가족 출발 준비표 (localStorage 저장 · 사용자 체크 · 재방문 남은 항목) ──
+    let prepSheets: StoredPrepSheet[] = [];
+    let prepCurrentChecks: Record<string, true> = {};
+    let prepVisitDate = "";
+    let prepVersionMismatch = false;
+    let revisitSheet: StoredPrepSheet | null = null;
+
+    function currentComboKey(): string {
+      return comboOf().join("+");
+    }
+    function currentPrepStored(): StoredPrepSheet | undefined {
+      const key = currentComboKey();
+      return prepSheets.find((x) => x.slug === state.slug && x.comboKey === key);
+    }
+    function setPrepStatus(msg: string) {
+      const el = $<HTMLElement>("[data-prep-status]");
+      if (!el) return;
+      el.textContent = msg;
+      window.setTimeout(() => { if (el.textContent === msg) el.textContent = ""; }, 6000);
+    }
+    function setPrepLive(msg: string) {
+      const el = $<HTMLElement>("[data-prep-live]");
+      if (el) el.textContent = msg;
+    }
+    /** 현재 장소·동행·계획에 해당하는 저장 체크와 방문 예정일을 불러온다. 자료 버전이 다르면 체크를 버린다. */
+    function loadPrepForCurrent() {
+      const p = DATA.places[state.slug];
+      const stored = currentPrepStored();
+      prepVersionMismatch = false;
+      if (!stored || !p) { prepCurrentChecks = {}; prepVisitDate = ""; return; }
+      prepVisitDate = stored.visitDate || "";
+      if (stored.version !== DATA.dataVersion) {
+        prepVersionMismatch = true;
+        prepCurrentChecks = {};
+        return;
+      }
+      prepCurrentChecks = filterChecksForSheet(stored.checks, p.fp as FamilyPlace, comboOf() as Companion[], state.plan);
+    }
+    function currentPrepSheet(): PrepSheet | null {
+      const p = DATA.places[state.slug];
+      if (!p) return null;
+      return computePrepSheet(p.fp as FamilyPlace, comboOf() as Companion[], state.plan, {
+        checks: prepCurrentChecks, visitDate: prepVisitDate, version: DATA.dataVersion,
+      });
+    }
+    function renderPrepSheet() {
+      const body = $<HTMLElement>("[data-prep-body]");
+      const root = $<HTMLElement>("[data-prep]");
+      const p = DATA.places[state.slug];
+      if (!body || !root || !p) return;
+      const sheet = currentPrepSheet();
+      if (!sheet) return;
+      root.setAttribute("data-prep-place", state.slug);
+      body.innerHTML = prepSheetHtml(sheet);
+      if (prepVersionMismatch) setPrepStatus("자료 기준이 바뀌어 이전 체크는 지워졌어요. 새 자료로 다시 확인해 주세요.");
+      setPrepLive(`${p.name} · ${sheet.comboLabel} 출발 준비표 · ${sheet.counts.done}개 완료, ${sheet.counts.remaining}개 남음`);
+    }
+    /** 지금 준비표를 localStorage 에 저장한다. 저장이 막힌 브라우저면 false. */
+    function persistPrep(): boolean {
+      const p = DATA.places[state.slug];
+      if (!p) return false;
+      const store = getStorage();
+      if (!store) return false;
+      const dateInput = $<HTMLInputElement>("[data-prep-date]");
+      if (dateInput && dateInput.value !== prepVisitDate) prepVisitDate = dateInput.value;
+      const sheet: StoredPrepSheet = {
+        slug: state.slug, name: p.name, comboKey: currentComboKey(),
+        companions: comboOf() as PrepCompanion[], plan: { ...state.plan },
+        visitDate: prepVisitDate, version: DATA.dataVersion, checks: { ...prepCurrentChecks }, updatedAt: Date.now(),
+      };
+      prepSheets = upsertPrepSheet(prepSheets, sheet);
+      return writeList(store, PREP_SHEETS_KEY, prepSheets);
+    }
+    function buildPrep() {
+      const p = DATA.places[state.slug];
+      if (!p) return;
+      const ok = persistPrep();
+      renderPrepSheet();
+      const sheet = currentPrepSheet();
+      const heading = $<HTMLElement>("#prep-heading");
+      $<HTMLElement>("#prep-sheet")?.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
+      heading?.focus({ preventScroll: true });
+      const msg = sheet
+        ? `우리 가족 출발 준비표를 만들었어요. ${sheet.counts.total}개 항목 중 ${sheet.counts.done}개 완료, ${sheet.counts.remaining}개 남았어요.`
+        : "우리 가족 출발 준비표를 만들었어요.";
+      setPrepStatus(ok ? msg : `${msg} 이 브라우저에서는 저장이 제한돼 새로고침하면 체크가 사라져요.`);
+      setPrepLive(msg);
+    }
+    function togglePrepCheck(id: string) {
+      if (prepCurrentChecks[id]) delete prepCurrentChecks[id];
+      else prepCurrentChecks[id] = true;
+      const ok = persistPrep();
+      renderPrepSheet();
+      const sheet = currentPrepSheet();
+      const btn = document.querySelector<HTMLElement>(`[data-prep-check="${id}"]`);
+      btn?.focus({ preventScroll: true });
+      if (sheet) setPrepLive(`${sheet.counts.done}개 완료, ${sheet.counts.remaining}개 남음`);
+      if (!ok) setPrepStatus("이 브라우저에서는 저장이 제한돼요(시크릿 모드 등). 체크는 이 화면에서만 유지되고 나머지 기능은 그대로 동작해요.");
+    }
+    function findRevisitSheet(): { stored: StoredPrepSheet; sheet: PrepSheet } | null {
+      const sorted = [...prepSheets].sort((a, b) => b.updatedAt - a.updatedAt);
+      for (const s of sorted) {
+        const p = DATA.places[s.slug];
+        if (!p) continue;
+        if (s.version !== DATA.dataVersion) continue; // 자료 기준이 바뀐 저장은 남은 개수로 세지 않는다
+        const compat = s.companions as C[];
+        const checks = filterChecksForSheet(s.checks, p.fp as FamilyPlace, compat as Companion[], s.plan);
+        const sheet = computePrepSheet(p.fp as FamilyPlace, compat as Companion[], s.plan, { checks, visitDate: s.visitDate, version: s.version });
+        if (sheet.counts.remaining > 0) return { stored: s, sheet };
+      }
+      return null;
+    }
+    function isTomorrowIso(iso: string): boolean {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return false;
+      const [y, m, d] = iso.split("-").map(Number);
+      const now = new Date();
+      const t = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      return y === t.getFullYear() && m === t.getMonth() + 1 && d === t.getDate();
+    }
+    function showRevisitBanner() {
+      const banner = $<HTMLElement>("[data-revisit]");
+      if (!banner) return;
+      const found = findRevisitSheet();
+      if (!found) { banner.hidden = true; revisitSheet = null; return; }
+      revisitSheet = found.stored;
+      const { sheet } = found;
+      const n = sheet.counts.remaining;
+      const title = $<HTMLElement>("[data-revisit-title]");
+      if (title) title.textContent = isTomorrowIso(sheet.visitDate) ? `내일 여행 준비가 ${n}개 남았습니다.` : `여행 준비가 ${n}개 남았습니다.`;
+      const meta = $<HTMLElement>("[data-revisit-meta]");
+      if (meta) meta.textContent = `${sheet.placeName} · ${sheet.comboLabel}`;
+      const ul = $<HTMLUListElement>("[data-revisit-items]");
+      if (ul) {
+        ul.innerHTML = sheet.categories.flatMap((c) => c.items).filter((i) => !i.done).slice(0, 3)
+          .map((i) => `<li>${escapeHtml(i.title)}</li>`).join("");
+      }
+      banner.hidden = false;
+    }
+    function resumeRevisit() {
+      const s = revisitSheet;
+      if (!s) return;
+      const p = DATA.places[s.slug];
+      if (!p) return;
+      const next = orderCompanions(s.companions as C[]) as C[];
+      state.companions = next.length ? next : ["wheelchair"];
+      state.companion = state.companions[state.companions.length - 1];
+      state.slug = s.slug;
+      state.plan = { ...s.plan };
+      const banner = $<HTMLElement>("[data-revisit]");
+      if (banner) banner.hidden = true;
+      safeRender();
+      const heading = $<HTMLElement>("#prep-heading");
+      $<HTMLElement>("#prep-sheet")?.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
+      heading?.focus({ preventScroll: true });
+      setPrepStatus(`저장해 둔 ‘${p.name}’ 준비표를 이어서 열었어요.`);
+    }
+    function dismissRevisit() {
+      const banner = $<HTMLElement>("[data-revisit]");
+      if (banner) banner.hidden = true;
+      const search = $<HTMLInputElement>("[data-place-search]");
+      search?.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "center" });
+      search?.focus({ preventScroll: true });
+      search?.select();
+    }
+    async function copyRemainingQuestions() {
+      const sheet = currentPrepSheet();
+      if (!sheet) return;
+      const ok = await copyText(sheet.remainingInquiry);
+      setPrepStatus(ok
+        ? (sheet.excludedQuestionIds.length ? "직접 확인한 질문을 뺀 나머지 질문을 복사했어요. 예약처나 문의 창에 붙여 넣어 보세요." : "남은 질문을 복사했어요. 예약처나 문의 창에 붙여 넣어 보세요.")
+        : "복사하지 못했어요. 문장을 길게 눌러 직접 복사해 주세요.");
+    }
+    function downloadPrepIcs() {
+      const p = DATA.places[state.slug];
+      if (!p) return;
+      const dateInput = $<HTMLInputElement>("[data-prep-date]");
+      if (!dateInput || !dateInput.value) {
+        setPrepStatus("방문 예정일을 먼저 골라 주세요.");
+        dateInput?.focus();
+        return;
+      }
+      prepVisitDate = dateInput.value;
+      const sheet = currentPrepSheet();
+      if (!sheet) return;
+      const combo = comboOf();
+      const ics = buildIcs({
+        placeName: p.name,
+        companionLabel: combo.map((c) => COMPANION_KO[c]).join(" + "),
+        visitDate: dateInput.value,
+        inquiry: sheet.remainingInquiry,
+        url: new URL(withParams(p.placePath, combo, state.plan), location.origin).toString(),
+        weekStart: DATA.weekStart,
+        methodologyVersion: DATA.methodologyVersion,
+      });
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = `${p.slug}-${combo.join("+")}-${dateInput.value}-prep.ics`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      const ok = persistPrep();
+      setPrepStatus(ok ? "방문 전날 확인 일정 파일을 만들었어요. 준비표도 이 브라우저에 저장했어요." : "일정 파일을 만들었어요. 다만 이 브라우저에는 저장하지 못했어요.");
+    }
+
     function safeRender() {
       try {
         renderTicket();
         renderFamily();
         renderComboList();
+        loadPrepForCurrent();
+        renderPrepSheet();
       } catch (err) {
         console.error(err);
         showAppError("정보를 표시하지 못했어요. 페이지를 새로고침하거나 다른 여행지를 골라 주세요.");
@@ -952,6 +1194,19 @@ const clientData = {
         // 바깥 클릭으로 검색을 닫으면 입력값을 현재 선택 장소로 복원한다 (GPT 89회차 P1-13).
         cancelPlaceSearch(false);
       }
+      // v1.7 — 우리 가족 출발 준비표
+      const buildPrepBtn = t.closest("[data-build-prep]");
+      if (buildPrepBtn) { ev.preventDefault(); buildPrep(); return; }
+      const prepCheckBtn = t.closest("[data-prep-check]") as HTMLElement | null;
+      if (prepCheckBtn && prepCheckBtn.dataset.prepCheck) { togglePrepCheck(prepCheckBtn.dataset.prepCheck); return; }
+      const prepCopyBtn = t.closest("[data-prep-copy]");
+      if (prepCopyBtn) { void copyRemainingQuestions(); return; }
+      const prepIcsBtn = t.closest("[data-prep-ics]");
+      if (prepIcsBtn) { downloadPrepIcs(); return; }
+      const resumeBtn = t.closest("[data-revisit-resume]");
+      if (resumeBtn) { resumeRevisit(); return; }
+      const dismissBtn = t.closest("[data-revisit-dismiss]");
+      if (dismissBtn) { dismissRevisit(); return; }
       const saveBtn = t.closest("[data-save-place]");
       if (saveBtn) { toggleSave(state.slug); return; }
       const filterBtn = t.closest("[data-list-filter]") as HTMLButtonElement | null;
@@ -1149,8 +1404,30 @@ const clientData = {
     window.addEventListener("unhandledrejection", () => showAppError("처리하지 못한 요청이 있어요. 페이지를 새로고침해 주세요."));
     window.addEventListener("storage", (ev) => {
       if (ev.key === SAVED_PLACES_KEY || ev.key === RECENT_PLACES_KEY) initKeep();
+      if (ev.key === PREP_SHEETS_KEY) {
+        const r = loadPrepSheets(getStorage());
+        if (r.ok) prepSheets = r.items;
+        loadPrepForCurrent();
+        renderPrepSheet();
+        showRevisitBanner();
+      }
+    });
+    // 준비표 방문 예정일 입력 — 저장해 둔 준비표의 방문일을 갱신한다
+    document.addEventListener("change", (ev) => {
+      const t = ev.target as HTMLElement;
+      if (t.matches("[data-prep-date]")) {
+        const input = t as HTMLInputElement;
+        prepVisitDate = input.value;
+        persistPrep();
+        if (prepVisitDate) setPrepStatus("방문 예정일을 저장했어요. 전날 일정에 담기로 .ics 파일을 만들 수 있어요.");
+      }
     });
     initKeep();
+    {
+      const ps = loadPrepSheets(getStorage());
+      if (ps.ok) prepSheets = ps.items;
+    }
     safeRender();
+    showRevisitBanner();
   </script>
 </Base>

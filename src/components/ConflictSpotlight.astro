@@ -31,10 +31,10 @@ const clientCases = CONFLICT_CASES.map(toClient);
 const primaryPath = hrefOf(primary.placeSlug);
 ---
 <section class="conflict conflict--compact" aria-labelledby="conflict-heading" data-conflict-root data-conflict-primary={primary.id}>
-  <p class="conflict__place" data-conflict-place-label><strong>{placeNameOf(primary.placeSlug)}</strong> · 실제 자료 대조</p>
+  <p class="conflict__place" data-conflict-place-label><strong>{placeNameOf(primary.placeSlug)}</strong> · 실제 대조 사례</p>
   <h2 id="conflict-heading" class="conflict__title" data-conflict-heading tabindex="-1">{primary.headline}</h2>
   <p class="conflict__lead" data-conflict-lead>{primary.lead}</p>
-  <button type="button" class="primary conflict__btn" data-conflict-open aria-expanded="false" aria-controls="conflict-panel">두 자료 직접 비교하기</button>
+  <button type="button" class="primary conflict__btn" data-conflict-open aria-expanded="false" aria-controls="conflict-panel">두 자료 비교하기</button>
 
   <div class="conflict__panel" id="conflict-panel" data-conflict-panel hidden>
     <p class="conflict__case-meta">
@@ -113,7 +113,7 @@ const primaryPath = hrefOf(primary.placeSlug);
         if (!panel || !openBtn) return;
         panel.hidden = !open;
         openBtn.setAttribute("aria-expanded", open ? "true" : "false");
-        openBtn.textContent = open ? "비교 접기" : "두 자료 직접 비교하기";
+        openBtn.textContent = open ? "비교 접기" : "두 자료 비교하기";
       }
 
       function setActive(id: string) {

@@ -93,8 +93,10 @@ function rentalStatement(detail: FamilyPlanDetail): string | null {
   return `${combineWithAnd(labels)}${hasBatchim(last) ? "은" : "는"} 직접 가져갑니다.`;
 }
 
-function unansweredQuestions(detail: FamilyPlanDetail, fp: FamilyPlace, areas: string): string[] {
-  const qs: string[] = [];
+type RawQuestion = { text: string; companion?: Companion };
+
+function unansweredQuestions(detail: FamilyPlanDetail, fp: FamilyPlace, areas: string): RawQuestion[] {
+  const qs: RawQuestion[] = [];
   // familyInquiry 가 읽는 필드는 FamilyEvidence 에 모두 들어 있다 (entrance·approachRoute·strollerRental·petAllowed·petConditions)
   const ev = fp.evidence as Evidence;
 
@@ -104,22 +106,22 @@ function unansweredQuestions(detail: FamilyPlanDetail, fp: FamilyPlace, areas: s
 
     if (c === "wheelchair") {
       // 대여 질문은 아래에서 한 번만 합쳐 묻는다
-      if (mine.some((i) => !isRentalIssue(i))) qs.push(...wheelchairMoveQuestions(ev, areas));
+      if (mine.some((i) => !isRentalIssue(i))) qs.push(...wheelchairMoveQuestions(ev, areas).map((text) => ({ text, companion: c })));
     } else if (c === "stroller") {
       const nodata = mine.some((i) => i.id.startsWith("nodata:"));
       if (nodata) {
         // 유모차 자료 자체가 없는 곳 — 이동 통행과 수유실을 함께 묻는다 (기존 템플릿과 같은 범위)
-        qs.push(strollerMoveQuestion(areas));
-        qs.push("수유실이 있는지 궁금합니다.");
+        qs.push({ text: strollerMoveQuestion(areas), companion: c });
+        qs.push({ text: "수유실이 있는지 궁금합니다.", companion: c });
       } else {
-        if (mine.some((i) => !isRentalIssue(i) && !isNursingIssue(i))) qs.push(strollerMoveQuestion(areas));
-        if (mine.some(isNursingIssue)) qs.push("수유실이 있는지 궁금합니다.");
+        if (mine.some((i) => !isRentalIssue(i) && !isNursingIssue(i))) qs.push({ text: strollerMoveQuestion(areas), companion: c });
+        if (mine.some(isNursingIssue)) qs.push({ text: "수유실이 있는지 궁금합니다.", companion: c });
       }
     } else {
       const conflict = mine.find((i) => i.id.startsWith("conflict:"));
       const caseId = conflict ? /^conflict:(.+):(?:wheelchair|stroller|dog)$/.exec(conflict.id)?.[1] : undefined;
-      if (caseId && DOG_CONFLICT_QUESTIONS[caseId]) qs.push(DOG_CONFLICT_QUESTIONS[caseId]);
-      else qs.push(dogQuestion(ev, fp.venue).text);
+      if (caseId && DOG_CONFLICT_QUESTIONS[caseId]) qs.push({ text: DOG_CONFLICT_QUESTIONS[caseId], companion: c });
+      else qs.push({ text: dogQuestion(ev, fp.venue).text, companion: c });
     }
   }
 
@@ -129,27 +131,52 @@ function unansweredQuestions(detail: FamilyPlanDetail, fp: FamilyPlace, areas: s
   );
   if (rentalComps.length === 1) {
     const c = rentalComps[0];
-    if (c === "wheelchair") qs.push("휠체어 대여도 가능한지 궁금합니다.");
-    else qs.push(strollerRentalQuestion(ev) ?? "방문 예정일에도 유모차를 대여할 수 있을까요?");
+    if (c === "wheelchair") qs.push({ text: "휠체어 대여도 가능한지 궁금합니다.", companion: c });
+    else qs.push({ text: strollerRentalQuestion(ev) ?? "방문 예정일에도 유모차를 대여할 수 있을까요?", companion: c });
   } else if (rentalComps.length > 1) {
-    qs.push("휠체어와 유모차 대여가 가능한지 궁금합니다.");
+    qs.push({ text: "휠체어와 유모차 대여가 가능한지 궁금합니다." });
   }
 
   // 같은 문장이 두 번 들어가지 않게 순서를 지켜 중복만 제거한다
-  return qs.filter((v, i, a) => v.length > 0 && a.indexOf(v) === i);
+  return qs.filter((v, i, a) => v.text.length > 0 && a.findIndex((x) => x.text === v.text) === i);
 }
 
-/** 선택한 동행 전체·현재 계획 기준의 「출발 전 한마디」 문의 문장 */
-export function buildFamilyInquiry(fp: FamilyPlace, selectionInput: Companion[], planInput: PlanState): string {
+/** 질문 문장 하나를 가리키는 안정적인 짧은 ID — 준비표 체크(localStorage)와 문의 문장 제외에 함께 쓴다. */
+export function inquiryQuestionId(text: string): string {
+  let h = 0;
+  for (let i = 0; i < text.length; i++) h = (h * 31 + text.charCodeAt(i)) | 0;
+  return `q${Math.abs(h).toString(36)}`;
+}
+
+export type FamilyInquiryQuestion = { id: string; text: string; companion?: Companion };
+export type FamilyInquiryParts = {
+  head: string;
+  statement: string | null;
+  questions: FamilyInquiryQuestion[];
+};
+
+/** 「출발 전 한마디」 문의 문장을 머리말 · 직접 가져간다는 문장 · 질문 목록으로 나눠 돌려준다 (v1.7 준비표가 질문별로 체크한다). */
+export function familyInquiryParts(fp: FamilyPlace, selectionInput: Companion[], planInput: PlanState): FamilyInquiryParts {
   const detail = familyPlanDetail(fp, selectionInput, planInput);
   const stay = Boolean(fp.venue?.stay);
   const areas = fp.venue?.areas ?? "주요 이용 구역";
   const head = comboHead(detail.selection, stay);
   const statement = rentalStatement(detail);
-  const questions = unansweredQuestions(detail, fp, areas);
-  const parts = [head, ...(statement ? [statement] : []), ...questions];
+  const questions = unansweredQuestions(detail, fp, areas).map((q) => ({ id: inquiryQuestionId(q.text), text: q.text, companion: q.companion }));
+  return { head, statement, questions };
+}
+
+/** 질문 목록에서 제외할 ID(사용자가 ‘직접 확인함’으로 체크한 질문)를 뺀 문의 문장을 만든다. */
+export function joinFamilyInquiry(parts: FamilyInquiryParts, excludeQuestionIds: string[] = []): string {
+  const questions = parts.questions.filter((q) => !excludeQuestionIds.includes(q.id)).map((q) => q.text);
+  const out = [parts.head, ...(parts.statement ? [parts.statement] : []), ...questions];
   if (questions.length === 0) {
-    parts.push("확인된 범위 안에서 추가로 확인할 조건은 없어, 방문 전에 최신 운영 안내만 다시 확인하고 싶습니다.");
+    out.push("확인된 범위 안에서 추가로 확인할 조건은 없어, 방문 전에 최신 운영 안내만 다시 확인하고 싶습니다.");
   }
-  return parts.join(" ");
+  return out.join(" ");
+}
+
+/** 선택한 동행 전체·현재 계획 기준의 「출발 전 한마디」 문의 문장 */
+export function buildFamilyInquiry(fp: FamilyPlace, selectionInput: Companion[], planInput: PlanState): string {
+  return joinFamilyInquiry(familyInquiryParts(fp, selectionInput, planInput));
 }
